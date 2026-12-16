@@ -30,3 +30,13 @@ idf.py -DPROJECT_VER=4ef6b54 build
 ~~~
 
 Le test hôte nécessite GCC natif. L'application est build/t-display-p4.bin. Les six fichiers du moteur proviennent de [gat45/p4](https://github.com/gat45/p4/tree/1879c1c/firmware/orbe-tft/main/orbe).
+
+### Produire une image USB unique hors ligne
+
+Télécharger dualmesh-launcher-merged.bin depuis la [publication officielle v0.2.0](https://github.com/Mikhail-Za/DualMesh-Boot-Launcher-for-LilyGo-T-Display-P4/releases/tag/v0.2.0). Depuis le répertoire firmware/meck-orbe-tft/dist, utiliser Python 3.
+
+~~~sh
+python assemble_dualmesh.py dualmesh-launcher-merged.bin DualMesh-Meck-Orbe-TFT-usb.bin
+~~~
+
+Le script vérifie les empreintes des deux entrées et du résultat. Il ne flashe rien. L’image obtenue est pour USB à 0x0 sur P4 v1.x à flash 16 Mio, jamais pour un slot. Son installation écrase le firmware, la table de partitions et les paramètres NVS. Le lanceur est dans factory, Meck dans le slot 0. Le C6 est indépendant.
