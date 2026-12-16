@@ -32,10 +32,10 @@ esp_lcd_panel_handle_t tft_init(void)
     };
     ESP_ERROR_CHECK(i2c_master_bus_add_device(i2c, &xl, &power));
 
-    // XL9535 bank 0. Enable the TFT rail and pulse reset without changing other pins.
-    const uint8_t rail = 1u << 0, reset = 1u << 2;
-    xl_update(power, 2, rail | reset, rail | reset);
-    xl_update(power, 6, rail | reset, 0);
+    // XL9535 bank 0. LilyGO 3V3 enable is active low, 5V enable is active high.
+    const uint8_t rail = 1u << 0, boost = 1u << 6, reset = 1u << 2;
+    xl_update(power, 2, rail | boost | reset, boost | reset);
+    xl_update(power, 6, rail | boost | reset, 0);
     vTaskDelay(pdMS_TO_TICKS(20));
     xl_update(power, 2, reset, 0);
     vTaskDelay(pdMS_TO_TICKS(20));

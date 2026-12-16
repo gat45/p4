@@ -7,6 +7,7 @@
 #include "nvs_flash.h"
 #include "nvs.h"
 #include "tft.h"
+#include "orbe_audio.h"
 #include "orb_flow.h"
 #include "orb_memory.h"
 #include "orb_world.h"
@@ -99,6 +100,7 @@ void app_main(void)
     uint16_t *image = heap_caps_malloc(IMAGE * IMAGE * sizeof(*image), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     ESP_ERROR_CHECK(image ? ESP_OK : ESP_ERR_NO_MEM);
 
+    orbe_audio_start();
     const unsigned ram_caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
     const unsigned psram_caps = MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT;
     float angle = 0;
@@ -108,8 +110,11 @@ void app_main(void)
     for (unsigned tick = 0;; tick++) {
         const TickType_t deadline = xTaskGetTickCount();
         int64_t start = esp_timer_get_time();
+        const uint32_t audio = orbe_audio_state();
+        const unsigned mode = audio >> 8;
+        const float envelope = (audio & 255) / 255.f;
         WorldSample sample = {
-            .ms = (uint32_t)(start / 1000), .phase = tick == 0 ? WM_BOOT : WM_IDLE,
+            .ms = (uint32_t)(start / 1000), .phase = tick == 0 ? WM_BOOT : mode == AUDIO_MIC ? WM_LISTEN : mode == AUDIO_PLAY ? WM_SPEAK : WM_IDLE,
             .value = {
                 heap_caps_get_free_size(ram_caps), heap_caps_get_largest_free_block(MALLOC_CAP_DMA),
                 heap_caps_get_free_size(psram_caps), heap_caps_get_largest_free_block(psram_caps),
@@ -121,13 +126,21 @@ void app_main(void)
             orb_clip(previous_us / 100000.f),
             1.f - orb_clip(sample.value[WM_RAM] / (float)heap_caps_get_total_size(ram_caps)),
             1.f - orb_clip(sample.value[WM_PSRAM] / (float)heap_caps_get_total_size(psram_caps)),
-            orb_clip(prediction.expected[WM_COMPUTE] / 100000.f),
+            mode ? envelope : orb_clip(prediction.expected[WM_COMPUTE] / 100000.f),
         };
         orb_step(&brain, input);
         spikes += snapshot();
         angle = remainderf(angle + .7f * flow.turn, 6.2831853f);
         memset(grid, 0, sizeof(grid));
         scene(angle);
+        if (mode) {
+            uint16_t color = mode == AUDIO_MIC ? 0x07ff : 0xfda0;
+            int width = 3 + (int)(70 * envelope);
+            for (int dx=-width;dx<=width;dx++) {
+                light_at(96+dx,179,color,255);
+                light_at(96+dx,180,color,255);
+            }
+        }
         if (flow.burst > .08f) {
             int radius = 19 + (int)(26 * (1 - flow.burst));
             for (int d = 0; d < 192; d++) {
