@@ -56,7 +56,7 @@ esp_lcd_panel_handle_t tft_init(void)
     ESP_ERROR_CHECK(esp_lcd_new_panel_io_dbi(dsi, &dbi, &io));
     const esp_lcd_dpi_panel_config_t dpi = {
         .virtual_channel = 0, .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
-        .dpi_clock_freq_mhz = 60, .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565, .num_fbs = 1,
+        .dpi_clock_freq_mhz = 60, .pixel_format = LCD_COLOR_PIXEL_FORMAT_RGB565, .num_fbs = 2,
         .video_timing = {
             .h_size = TFT_WIDTH, .v_size = TFT_HEIGHT,
             .hsync_pulse_width = 28, .hsync_back_porch = 26, .hsync_front_porch = 20,

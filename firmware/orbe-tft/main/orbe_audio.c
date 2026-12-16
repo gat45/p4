@@ -1,10 +1,12 @@
-// LilyGO T-Display P4 v1, ES8311 + NS4150B. Local push-to-talk self test.
+// LilyGO T-Display P4 v1, ES8311 + NS4150B. Local and Muse push-to-talk.
 #include "orbe_audio.h"
 #include <math.h>
 #include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
 #include "driver/gpio.h"
+#include "driver/uart.h"
+#include "esp_rom_crc.h"
 #include "driver/i2c_master.h"
 #include "driver/i2s_std.h"
 #include "esp_check.h"
@@ -78,7 +80,7 @@ static esp_err_t play(const int16_t *pcm, int count, float gain) {
         int peak=0;
         for (int j=0;j<BLOCK;j++) {
             int k=base+j;
-            float v=pcm ? pcm[k]*gain : 3900.f*sinf(6.2831853f*(k<3200 ? 523.f : 784.f)*k/RATE);
+            float v=pcm ? (k<count ? pcm[k]*gain : 0.f) : 3900.f*sinf(6.2831853f*(k<3200 ? 523.f : 784.f)*k/RATE);
             int pos=pcm?k:k%3200;
             int remain=pcm?count-k:3200-pos;
             v*=fminf(1, fminf(pos,remain)/240.f);
@@ -95,7 +97,77 @@ static esp_err_t play(const int16_t *pcm, int count, float gain) {
     return ESP_OK;
 }
 
-static esp_err_t capture(int16_t *pcm) {
+
+// Only an explicit host lease plus physical BOOT hold can send microphone PCM.
+// A probe always uses a locally generated tone, even while the button is down.
+static bool bridge;
+static int64_t armed_until;
+static bool poll_bridge(void) {
+    if (!bridge) return false;
+    static uint32_t cmd;
+    uint8_t c;
+    for (int i=0;i<64 && uart_read_bytes(UART_NUM_0,&c,1,0)==1;i++) {
+        cmd=(cmd<<8)|c;
+        if(cmd==0x4d553121) armed_until=esp_timer_get_time()+3500000; // MU1!
+        if(cmd==0x4d55313f) { armed_until=0; return true; } // MU1?
+    }
+    return false;
+}
+static bool receive(void *dst,size_t n,int64_t deadline) {
+    size_t done=0;
+    while(done<n && esp_timer_get_time()<deadline) {
+        int got=uart_read_bytes(UART_NUM_0,(uint8_t*)dst+done,
+                                n-done>1024?1024:n-done,pdMS_TO_TICKS(100));
+        if(got<0) return false;
+        done+=got;
+    }
+    return done==n;
+}
+static esp_err_t exchange(int16_t *pcm,int n,bool probe) {
+    level(AUDIO_WAIT,9000);
+    armed_until=0;
+    uart_flush_input(UART_NUM_0);
+    uint32_t id=(uint32_t)esp_timer_get_time();
+    uint32_t hdr[]={probe?0x54534554:0x3143494d,id,n*2,
+                    esp_rom_crc32_le(0,(uint8_t*)pcm,n*2)};
+    // Let in-flight periodic console messages finish before the binary packet.
+    vTaskDelay(pdMS_TO_TICKS(30));
+    if(uart_write_bytes(UART_NUM_0,hdr,sizeof hdr)!=sizeof hdr ||
+       uart_write_bytes(UART_NUM_0,pcm,n*2)!=n*2) return ESP_FAIL;
+    int64_t deadline=esp_timer_get_time()+60000000;
+    uint32_t magic=0;
+    uint8_t byte;
+    do {
+        if(!receive(&byte,1,deadline)) return ESP_ERR_TIMEOUT;
+        magic=(magic>>8)|((uint32_t)byte<<24);
+    } while(magic!=0x32505352); // RSP2
+    uint32_t reply[3];
+    if(!receive(reply,sizeof reply,deadline)) return ESP_ERR_TIMEOUT;
+    unsigned bytes=reply[1];
+    if(reply[0]!=id || !bytes || bytes%2 || bytes>RATE*2*30) return ESP_ERR_INVALID_RESPONSE;
+    int16_t *voice=heap_caps_malloc(bytes,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+    if(!voice) return ESP_ERR_NO_MEM;
+    esp_err_t err=ESP_ERR_TIMEOUT;
+    // Credit one packet smaller than the hardware FIFO at a time.
+    unsigned pos=0;
+    deadline=esp_timer_get_time()+120000000;
+    while(pos<bytes && esp_timer_get_time()<deadline) {
+        unsigned chunk=bytes-pos>96?96:bytes-pos;
+        if(uart_write_bytes(UART_NUM_0,"+",1)!=1 ||
+           !receive((uint8_t*)voice+pos,chunk,esp_timer_get_time()+2000000)) break;
+        pos+=chunk;
+    }
+    if(pos==bytes) {
+        err=esp_rom_crc32_le(0,(uint8_t*)voice,bytes)==reply[2] ?
+            play(voice,bytes/2,1) : ESP_ERR_INVALID_CRC;
+    }
+    for(unsigned i=0;i<bytes/2;i++) ((volatile int16_t*)voice)[i]=0;
+    free(voice);
+    ESP_LOGI(TAG,"Muse %s reply_samples=%u %s",probe?"probe":"voice",bytes/2,esp_err_to_name(err));
+    return err;
+}
+
+static esp_err_t capture(int16_t *pcm,bool online) {
     TRY(reg(0x0e,2));
     TRY(i2s_channel_enable(rx));
     int n=0, peak=0;
@@ -120,7 +192,10 @@ static esp_err_t capture(int16_t *pcm) {
     if(stop!=ESP_OK || err!=ESP_OK || n==0 || peak==0) return ESP_FAIL;
     level(AUDIO_IDLE,0);
     while(!gpio_get_level(BUTTON)) vTaskDelay(pdMS_TO_TICKS(20));
-    return play(pcm,n,fminf(6,14000.f/peak));
+    float gain=fminf(6,14000.f/peak);
+    if(!online) return play(pcm,n,gain);
+    for(int i=0;i<n;i++) pcm[i]=(int16_t)(pcm[i]*gain);
+    return exchange(pcm,n,false);
 }
 
 static void audio_worker(void *arg) {
@@ -129,20 +204,33 @@ static void audio_worker(void *arg) {
         vTaskDelete(NULL);
         return;
     }
+    uart_wait_tx_idle_polling(UART_NUM_0);
+    bridge=uart_driver_install(UART_NUM_0,16384,0,0,NULL,0)==ESP_OK &&
+           uart_set_baudrate(UART_NUM_0,460800)==ESP_OK &&
+           uart_set_rx_full_threshold(UART_NUM_0,32)==ESP_OK;
+    ESP_LOGI(TAG,"Muse USB bridge=%d",bridge);
     ESP_LOGI(TAG,"ready 16kHz, tap BOOT for tones, hold for mic");
     for(;;) {
         while(!gpio_get_level(BUTTON)) vTaskDelay(pdMS_TO_TICKS(20));
-        while(gpio_get_level(BUTTON)) vTaskDelay(pdMS_TO_TICKS(20));
+        bool probe=false;
+        while(gpio_get_level(BUTTON)) {
+            if(poll_bridge()) {probe=true;break;}
+            vTaskDelay(pdMS_TO_TICKS(20));
+        }
+        bool online=esp_timer_get_time()<armed_until;
         int64_t start=esp_timer_get_time();
-        do {vTaskDelay(pdMS_TO_TICKS(10));}
+        if(!probe) do {vTaskDelay(pdMS_TO_TICKS(10));}
         while(!gpio_get_level(BUTTON) && esp_timer_get_time()-start<350000);
-        if(esp_timer_get_time()-start<30000) continue;
+        if(!probe && esp_timer_get_time()-start<30000) continue;
         esp_err_t result=ESP_ERR_NO_MEM;
-        if(gpio_get_level(BUTTON)) result=play(NULL,6400,1);
+        if(!probe && gpio_get_level(BUTTON)) result=play(NULL,6400,1);
         else {
             int16_t *pcm=heap_caps_malloc(LIMIT*sizeof(*pcm),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
             if(pcm) {
-                result=capture(pcm);
+                if(probe) {
+                    for(int i=0;i<4800;i++) pcm[i]=(int16_t)(1400*sinf(6.2831853f*440*i/RATE));
+                    result=exchange(pcm,4800,true);
+                } else result=capture(pcm,online);
                 for (int i=0;i<LIMIT;++i) ((volatile int16_t *)pcm)[i]=0;
                 free(pcm);
             }
@@ -150,6 +238,10 @@ static void audio_worker(void *arg) {
         reg(0x31,0x60);
         reg(0x0e,0x72);
         memset(block,0,sizeof(block));
+        if(result!=ESP_OK) {
+            level(AUDIO_ERROR,14000);
+            vTaskDelay(pdMS_TO_TICKS(1000));
+        }
         level(AUDIO_IDLE,0);
         ESP_LOGI(TAG,"test done %s",esp_err_to_name(result));
         vTaskDelay(pdMS_TO_TICKS(150));
