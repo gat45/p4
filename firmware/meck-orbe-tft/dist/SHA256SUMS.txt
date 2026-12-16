@@ -1,0 +1,3 @@
+82e4572e80f1197ab37935a62a7195f00db7f26a67f468bb064ed84af4f77466  Meck-Orbe-TFT-HI8561-SX1262-K270-BLE-app.bin
+16c80a2d810d57c4a2663637a82ec99fd7e491c76f1cbe6baffa5faff44a84b6  Meck-Orbe-TFT-HI8561-SX1262-K270-BLE-merged.bin
+8f588e15eb8e5b7a57be8d2ab0addedcb68b4512863e5764b571b6b483823e08  0001-Add-the-neural-Orbe-as-the-last-HI8561-Meck-page-and.patch

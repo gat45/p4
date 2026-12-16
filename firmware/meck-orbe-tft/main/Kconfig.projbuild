@@ -1,0 +1,312 @@
+menu "Example Configuration"
+    config LV_DPI_DEF
+        string "Default Dots Per Inch (in px/inch)"
+        default "300"
+
+    config LV_DEF_REFR_PERIOD
+        string "Default refresh period (ms)"
+        default "30"
+
+    config LV_MEM_SIZE_KILOBYTES
+        string "Size of the memory used by `lv_malloc()` in kilobytes (>= 2kB)"
+        default "300"
+
+    config LV_FS_STDIO_LETTER
+        string "Set an upper cased letter on which the drive will accessible (e.g. 65 for 'A')"
+        default "65"
+
+    # 外部解码图片缓冲空间设置大小为：宽度 × 高度 × 4
+    config LV_CACHE_DEF_SIZE
+        string "Default image cache size. 0 to disable caching"
+        # # H0405S002T002-V0
+        # default "2522880"
+        # H0410S001AMT001-V0
+        default "2799104"
+
+    config EXAMPLE_ENABLE_MIPI_CSI_CAM_SENSOR
+        bool "Enable MIPI CSI Camera Sensor"
+        default y
+        depends on SOC_MIPI_CSI_SUPPORTED
+
+    if EXAMPLE_ENABLE_MIPI_CSI_CAM_SENSOR
+        config EXAMPLE_MIPI_CSI_SCCB_I2C_PORT
+            int "MIPI CSI SCCB I2C Port Number"
+            default 1
+            range 0 1
+
+        config EXAMPLE_MIPI_CSI_SCCB_I2C_SCL_PIN
+            int "MIPI CSI SCCB I2C SCL Pin"
+            default 21
+            range -1 56
+
+        config EXAMPLE_MIPI_CSI_SCCB_I2C_SDA_PIN
+            int "MIPI CSI SCCB I2C SDA Pin"
+            default 20
+            range -1 56
+
+        config EXAMPLE_MIPI_CSI_SCCB_I2C_FREQ
+            int "MIPI CSI SCCB I2C Frequency"
+            default 100000
+            range 50000 400000
+            help
+                Increasing this value can reduce the initialization time of the camera sensor.
+                Please refer to the relevant instructions of the camera sensor to adjust the value.
+
+        config EXAMPLE_MIPI_CSI_CAM_SENSOR_RESET_PIN
+            int "MIPI CSI Camera Sensor Reset Pin"
+            default -1
+            range -1 56
+
+        config EXAMPLE_MIPI_CSI_CAM_SENSOR_PWDN_PIN
+            int "MIPI CSI Camera Sensor Power Down Pin"
+            default -1
+            range -1 56
+    endif
+
+    config EXAMPLE_USE_MEMORY_MAPPING
+        bool "Use Memory Mapping for Buffer Allocation"
+        default n
+        help
+        Enable this option if you want to allocate memory using memory mapping.
+        This is typically useful for performance optimization or when working
+        with hardware that requires mapped memory access
+
+    config EXAMPLE_CAM_BUF_COUNT
+        int "Camera Buffer Count"
+        default 2
+        range 2 3
+
+    choice
+        prompt "Select the camera type"
+        default CAMERA_TYPE_OV2710
+            config CAMERA_TYPE_SC2336
+                bool "SC2336"
+            config CAMERA_TYPE_OV2710
+                bool "OV2710"
+            config CAMERA_TYPE_OV5645
+                bool "OV5645"
+    endchoice
+
+    choice
+        prompt "Select the screen type"
+        default SCREEN_TYPE_HI8561
+            config SCREEN_TYPE_HI8561
+                bool "HI8561"
+            config SCREEN_TYPE_RM69A10
+                bool "RM69A10"
+    endchoice
+
+    config ENABLE_USB_DISPLAY
+        bool "Enable USB Display"
+        default n
+
+    config ENABLE_PPA_SCREEN_ROTATION
+        bool "Enable ppa screen rotation"
+        default y
+
+    choice
+        prompt "Select the color format of the screen"
+        default SCREEN_PIXEL_FORMAT_RGB565
+            config SCREEN_PIXEL_FORMAT_RGB565
+                bool "RGB565"
+            config SCREEN_PIXEL_FORMAT_RGB888
+                bool "RGB888"
+    endchoice
+
+    choice MECK_RADIO
+        prompt "Meck: LoRa radio fitted"
+        default MECK_RADIO_SX1262
+        help
+            Which LoRa transceiver the T-Display P4 carries. The SX1262 is the
+            standard board (driven through LilyGo's cpp_bus_driver). The LR2021
+            is LilyGo's LR2021 variant, driven through RadioLib; see
+            components/meshcore/P4LR2021Radio.h for the board constants.
+        config MECK_RADIO_SX1262
+            bool "Semtech SX1262 (standard T-Display P4)"
+        config MECK_RADIO_LR2021
+            bool "Semtech LR2021 (T-Display P4 LR2021 variant)"
+    endchoice
+
+    config MECK_C6_ESP_HOSTED_TEST
+        bool "Meck: ESP-Hosted C6 test build"
+        default n
+        help
+            Test build for a board whose C6 has been flashed with the ESP-Hosted
+            2.0.17 firmware. The C6 is started through ESP-Hosted instead of
+            LilyGo's AT driver. One boot log line starting "C6:" says whether the
+            ESP-Hosted link came up and which firmware version the C6 reports.
+            WiFi Companion, the Web Reader and the BLE keyboard are off in this
+            build, because they send AT commands to the C6.
+
+    config MECK_BLE_GARMIN
+        bool "Meck: Garmin watch support (BLE companion without a PIN)"
+        depends on MECK_C6_ESP_HOSTED_TEST && BT_NIMBLE_ENABLED
+        default n
+        help
+            Lets a Garmin watch running the Meck Connect IQ app use the BLE
+            companion, as the BLE_GARMIN builds on the garmin branch of
+            MeshCore and Meck's meck_max_ble_garmin build do:
+            - pairing without a PIN (an encrypted link with no passkey).
+              Phones also pair without a PIN while this is on.
+            - frames go as tagged 20-byte slices to and from a peer that keeps
+              the smallest Bluetooth packet size, as the watch does.
+            - the P4 also advertises as a heart-rate sensor, so the watch's
+              Sensors & Accessories menu can pair with it. No heart-rate data
+              is ever sent.
+            - a relaxed connection interval for the watch, the fast one for
+              phones.
+            - the watch's favourites list and contact-name lookup commands.
+            Only for the ESP-Hosted C6 test build with NimBLE switched on.
+
+    config MECK_LORAFISH
+        bool "Meck: LoRaGotchi (aquarium home page, Games > LoRaGotchi)"
+        default n
+        help
+            The LoRaGotchi build: LoRagotchi-DX's virtual pet (Water edition)
+            inside Meck, as the Meck and Meck Watch fish builds.
+            - an aquarium home page between Timezones and Hibernate (Left
+              from the home tiles), drawn in the style of DrToxic's
+              LoRagotchi-Aquarium; a long press cleans the tank, or opens
+              the fish screen when an egg or a new pet is waiting;
+            - LoRaGotchi's menus (stats, DX visits, options) under
+              Games > LoRaGotchi;
+            - joins the #loragotchi-dx channel at boot when a slot is free.
+            The pet's files live on the SD card under /sdcard/meshcore/
+            (lorafish.dat, lorafish.cfg, lfegg0.dat, lfegg1.dat); its DX
+            visit state is in NVS ("lfgdx").
+
+    config MECK_USB_DRIVE
+        bool
+        default y
+        select TINYUSB_MSC_ENABLED
+        select TINYUSB_NO_DEFAULT_TASK
+        help
+            Always on, not shown in menuconfig. Switches on the USB mass
+            storage support that Settings > Experimental Features > USB drive
+            mode needs (the SD card shown to a computer on the middle USB-C
+            port), so every build has it without a menuconfig step. USB stays
+            off until that row is switched on.
+            TINYUSB_NO_DEFAULT_TASK: esp_tinyusb would create its task with
+            the stack in internal RAM, which has no 4 KB block to spare by
+            the time the row is used ("create TinyUSB main task failed" on
+            hardware); MeckUsbDrive.cpp creates it with the stack in PSRAM.
+
+    choice BOARD_TYPE
+        prompt "Board type"
+        default BOARD_TYPE_T_DISPLAY_P4
+        config BOARD_TYPE_T_DISPLAY_P4
+            bool "t_display_p4"
+        config BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            bool "t_display_p4_keyboard"
+    endchoice
+
+    choice
+        prompt "Select the example to build"
+        default EXAMPLE_BUILD_LVGL_9_UI
+            config EXAMPLE_BUILD_AW86224
+                bool "aw86224"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_BQ27220
+                bool "bq27220"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_DEEP_SLEEP
+                bool "deep_sleep"
+                depends on BOARD_TYPE_T_DISPLAY_P4 || BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_ES8311
+                bool "es8311"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_ES8311_SD_WAV
+                bool "es8311_sd_wav"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_ESP32C6_AT_HOST_SDIO_UART
+                bool "esp32c6_at_host_sdio_uart"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_ESP32C6_AT_HOST_SDIO_WIFI
+                bool "esp32c6_at_host_sdio_wifi"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SCREEN_CAMERA
+                bool "screen_camera"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SCREEN_LVGL
+                bool "screen_lvgl"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SCREEN_LVGL_TOUCH_DRAW
+                bool "screen_lvgl_touch_draw"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_ICM20948
+                bool "icm20948"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_IIC_SCAN
+                bool "iic_scan"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_L76K
+                bool "l76k"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_LVGL_9_UI
+                bool "lvgl_9_ui"
+                depends on BOARD_TYPE_T_DISPLAY_P4 || BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_CMDMODE_TEST
+                bool "cmdmode_test (RM69A10 command-mode/GRAM probe)"
+                depends on BOARD_TYPE_T_DISPLAY_P4 || BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_GBC_BENCH_TEST
+                bool "gbc_bench_test (Game Boy Color emulator CPU feasibility probe)"
+                depends on BOARD_TYPE_T_DISPLAY_P4 || BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_PCF8563
+                bool "pcf8563"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SGM38121
+                bool "sgm38121"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SX1262_GFSK_SEND_RECEIVE
+                bool "sx1262_gfsk_send_receive"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SX1262_LORA_SEND_RECEIVE
+                bool "sx1262_lora_send_receive"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_SX1262_TX_CONTINUOUS_WAVE
+                bool "sx1262_tx_continuous_wave"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_TUSB_SERIAL_DEVICE
+                bool "tusb_serial_device"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_XL9535
+                bool "xl9535"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_AFE
+                bool "afe"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_RADIOLIB_SX1262_SEND_RECEIVE
+                bool "radiolib_sx1262_send_receive"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_ESP_HOSTED_MCU_SDIO_WIFI
+                bool "esp_hosted_mcu_sdio_wifi"
+                depends on BOARD_TYPE_T_DISPLAY_P4
+            config EXAMPLE_BUILD_XL9555
+                bool "xl9555"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_TCA8418
+                bool "tca8418"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_RADIOLIB_CC1101_SEND_RECEIVE
+                bool "radiolib_cc1101_send_receive"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_RADIOLIB_NRF24L01_SEND_RECEIVE
+                bool "radiolib_nrf24l01_send_receive"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_ST25R3916
+                bool "st25r3916"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_SCREEN_TCA8418_LVGL_TOUCH_DRAW
+                bool "screen_tca8418_lvgl_touch_draw"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+            config EXAMPLE_BUILD_BQ25896
+                bool "bq25896"
+                depends on BOARD_TYPE_T_DISPLAY_P4_KEYBOARD
+    endchoice
+
+    # config ESP_HOSTED_SDIO_GPIO_RESET_SLAVE
+    #     int "CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE"
+    #     default -1
+    #     range -1 -1
+
+endmenu

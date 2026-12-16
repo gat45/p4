@@ -1,0 +1,43 @@
+dependencies:
+  lvgl/lvgl:
+    version: 9.3.0
+
+  espressif/esp_tinyusb:
+    version: 1.7.6~1
+    # Meck-P4: local copy of esp_tinyusb 1.7.6~1 (espressif/esp-usb release
+    # commit 402c2cd, test folders left out) that never formats the SD card
+    # when USB drive mode hands it back (the only change, _mount() in
+    # tusb_msc_storage.c)
+    override_path: "../overrides/esp_tinyusb"
+
+  # esp_video:
+  #   version: "0.9.*"
+
+  espressif/esp-sr:
+    version: ^2.1.3
+
+  espressif/esp_hosted:
+    version: 2.0.17
+    # Meck-P4: local copy of ESP-Hosted 2.0.17 with its task stacks moved
+    # to PSRAM (the only change, in host/port/esp/freertos/src/os_wrapper.c)
+    override_path: "../overrides/esp_hosted"
+
+  espressif/esp_wifi_remote:
+    version: ^1.1
+
+  espressif/esp_lcd_usb_display:
+    version: ^1.0.0
+    matches:
+    - if: $CONFIG{ENABLE_USB_DISPLAY} == True
+
+  # Audio backend (Meck).
+  # chmorgan/esp-audio-player pulls in chmorgan/esp-libhelix-mp3
+  # transitively for MP3 decoding. Pinned to ^1.0.0 (latest v1.0.x);
+  # v1.1.x switched to a mixer/streams API that's overkill for a
+  # single-stream player.
+#   chmorgan/esp-audio-player:
+#     version: "~1.0.0"
+
+  # ES8311 codec register driver — used by components/meshcore/meck_es8311.c
+  # to configure the codec at runtime.
+  espressif/zlib: ^1.3.1
