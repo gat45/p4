@@ -1,0 +1,14 @@
+import urllib.request,json,concurrent.futures as cf,pathlib
+def get(path):
+ req=urllib.request.Request('https://api.github.com/'+path,headers={'User-Agent':'p4-integration'})
+ return json.load(urllib.request.urlopen(req,timeout=22))
+def page(i):
+ try:
+  r=get('repos/facebookincubator/muse-gadget-sdk/forks?per_page=100&sort=newest&page='+str(i))
+  print(i,len(r),flush=True)
+  return [{k:e[k] for k in ['full_name','default_branch','description','size','pushed_at','created_at','stargazers_count']} for e in r]
+ except Exception as e: print(i,e);return []
+with cf.ThreadPoolExecutor(3) as pool:
+ items={v['full_name']:v for vs in pool.map(page,range(1,10)) for v in vs}
+pathlib.Path('muse-inventory.json').write_text(json.dumps(list(items.values())))
+print('total',len(items))

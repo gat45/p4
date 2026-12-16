@@ -1,0 +1,5 @@
+H:/memllm/projects/p4/ARCHITECTURE_FINAL_REPORT.md:15:*   **Locality Mémoire :** Usage exclusif de `DRAM_ATTR` pour les buffers de bus pour éliminer la contention PSRAM.
+H:/memllm/projects/p4/LYLYGO_FULL_SYSTEM_MAP.md:11:  - t_display_p4_board.h     # Pin mapping (Golden Reference)
+H:/memllm/projects/p4/REPO_HEALTH_REPORT.md:16:| [#739](https://github.com/espressif/esp-hosted/issues/739) | **sdio_mempool_create assert** avec CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM sur P4+C5 (probablement aussi C6) | **BLOQUANT** — peut empêcher PSRAM |
+H:/memllm/projects/p4/REPO_HEALTH_REPORT.md:36:| [#203](https://github.com/espressif/esp-sr/issues/203) | **P4 v1.3 eco2 : WakeNet create_from_config hang dans flash_model_info (hufzip) → TASK_WDT reset** — Le P4 de T-Display P4 est un v1.3 (pas v3.0+). `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y` requis mais hufzip boucle infiniment. **Aucune solution connue** | **BLOQUANT** — Phase 1 impossible |
+H:/memllm/projects/p4/REPO_HEALTH_REPORT.md:106:| [#330](https://github.com/bmorcelli/Launcher/issues/330) | Tulip partitions not installing properly (Lilygo T-Deck) | partition bug |

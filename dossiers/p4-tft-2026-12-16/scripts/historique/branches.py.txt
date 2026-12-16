@@ -1,0 +1,9 @@
+import json,re,concurrent.futures as cf,urllib.request as u
+def read(r):
+ url="https://github.com/"+r['full_name']+".git/info/refs?service=git-upload-pack"
+ try:
+  with u.urlopen(u.Request(url,headers={'User-Agent':'git/2.49.0','Git-Protocol':'version=0'}),timeout=10) as f:b=f.read(500000)
+  return [r['full_name'],re.findall(r'([a-f0-9]{40}) refs/heads/([^\x00\n ]+)',b.decode(errors='replace'))]
+ except Exception as e:return [r['full_name'],str(e)]
+with cf.ThreadPoolExecutor(7) as pool,open('branches.jsonl','w') as f:
+ for v in pool.map(read,[x for x in json.load(open('../muse-inventory.json')) if x['pushed_at']>x['created_at']]):print(json.dumps(v),file=f,flush=True)

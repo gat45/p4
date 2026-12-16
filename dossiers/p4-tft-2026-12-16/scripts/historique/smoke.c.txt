@@ -1,0 +1,84 @@
+#include <stdbool.h>
+#include <stdio.h>
+#include <assert.h>
+#include "orb_flow.h"
+#include "orb_memory.h"
+#include "orb_world.h"
+enum { GRID = 192, IMAGE = 512 };
+static const char *TAG = "orbe";
+static Orb brain;
+static OrbFlow flow;
+static OrbWorld world;
+static uint16_t grid[GRID * GRID];
+static struct {
+    float rates[11], potential;
+    uint8_t active[200], charge[200];
+    unsigned n, pulse;
+} view;
+
+static uint16_t rgb565(uint32_t color, float light)
+{
+    unsigned r = ((color >> 16) & 255) * light;
+    unsigned g = ((color >> 8) & 255) * light;
+    unsigned b = (color & 255) * light;
+    return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
+}
+#include "scene.h"
+
+static unsigned snapshot(void)
+{
+    const OrbNet *net = &brain.net[brain.large];
+    const OrbCell *cells = brain.cells + 100 * brain.large;
+    view.n = 100 + 100 * brain.large;
+    view.pulse = brain.pulse;
+    view.potential = 0;
+    memcpy(view.rates, net->rates, sizeof(view.rates));
+    float x = 0, z = 0;
+    unsigned spikes = 0;
+    for (unsigned i = 0; i < view.n; i++) {
+        const OrbCell *cell = &cells[i];
+        bool fired = brain.fired[brain.large][i >> 3] & (1u << (i & 7));
+        const float potential = cell->v / (1 + cell->a);
+        view.active[i] = fired || cell->refractory;
+        view.potential += orb_clip(fabsf(potential)) / view.n;
+        view.charge[i] = (uint8_t)(255 * orb_clip(potential));
+        if (fired) {
+            spikes++;
+            x += orb_pos[3 * i];
+            z += orb_pos[3 * i + 2];
+        }
+    }
+    orb_flow(&flow, x, z, spikes, view.n);
+    return spikes;
+}
+
+
+int main(void) {
+    unsigned fired=0, pos=0, neg=0, active=0, bright=0;
+    float angle=0;
+    for(unsigned t=0;t<500;t++) {
+        WorldSample s={.phase=WM_IDLE,.ms=t*100,.value={200000,130000,30000000,28000000,2500+t%50}};
+        WorldPrediction p=world_step(&world,&s);
+        float input[]={.025f+(t%50)*.00001f,.45f,.13f,p.expected[WM_COMPUTE]/100000.f};
+        orb_step(&brain,input);
+        fired+=snapshot();
+        pos+=flow.turn>0;
+        neg+=flow.turn<0;
+        active+=flow.burst>.08f;
+        angle=remainderf(angle+.7f*flow.turn,6.2831853f);
+        memset(grid,0,sizeof grid);
+        scene(angle);
+    }
+    for(unsigned i=0;i<GRID*GRID;i++) bright+=grid[i]!=0;
+    OrbMemory storage;
+    Orb next={0};
+    assert(orb_pack(&storage,&brain));
+    assert(orb_restore(&next,&storage));
+    assert(!memcmp(next.net[next.large].w,brain.net[brain.large].w,sizeof(storage.w)));
+    world.memory.version=WORLD_SCHEMA;
+    world.memory.checksum=world_checksum(&world.memory);
+    assert(world_valid(&world.memory));
+    printf("500 frames: %u spikes, %u clockwise / %u counter-clockwise, %u pulse frames, %u lit pixels, %u predictions scored\n",
+           fired,pos,neg,active,bright,world.scored);
+    assert(fired && pos && neg && active && bright && world.scored);
+}

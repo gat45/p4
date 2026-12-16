@@ -1,0 +1,11 @@
+import json,re,urllib.request as u,concurrent.futures as cf,pathlib
+def get(r):
+ a,h,k=r
+ try:
+  url=f'https://api.github.com/repos/{a}/git/trees/{h}?recursive=1'
+  j=json.load(u.urlopen(url,timeout=12))
+  pathlib.Path(k+'.tree.json').write_text(json.dumps(j))
+  paths=[q['path'] for q in j['tree'] if re.search('p4|hi8561|sdio|esp.at|lilygo',q['path'],re.I) and not re.search('wave|camera|\\.mp4|lilygo.*s3|ip4|s3.*lilygo',q['path'],re.I)]
+  print(k,len(paths),paths[:10],flush=True)
+ except Exception as e:print(k,e)
+with cf.ThreadPoolExecutor(4) as pool:list(pool.map(get,[(a,h,k) for a,b in map(json.loads,open('branches.jsonl')) if isinstance(b,list) for h,k in b if 'p4' in k.lower()]))

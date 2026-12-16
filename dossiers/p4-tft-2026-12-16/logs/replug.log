@@ -1,0 +1,768 @@
+  0.02 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  0.07 I (48) boot: Partition Table:
+  0.29 I (289) hex_psram: vendor id    : 0x0d (AP)
+  0.30 I (289) hex_psram: Latency      : 0x01 (Fixed)
+  0.30 I (289) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  0.31 I (290) hex_psram: dev id       : 0x03 (generation 4)
+  0.32 I (295) hex_psram: density      : 0x07 (256 Mbit)
+  0.32 I (299) hex_psram: good-die     : 0x06 (Pass)
+  0.32 I (303) hex_psram: SRF          : 0x02 (Slow Refresh)
+  0.33 I (308) hex_psram: BurstType    : 0x00 ( Wrap)
+  0.33 I (312) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  0.34 I (317) hex_psram: BitMode      : 0x01 (X16 Mode)
+  0.34 I (321) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  0.34 I (326) hex_psram: DriveStrength: 0x00 (1/1)
+  0.35 I (330) MSPI Timing: Enter psram timing tuning
+  0.35 I (502) esp_psram: Found 32MB PSRAM device
+  0.51 I (502) esp_psram: Speed: 200MHz
+  0.52 I (503) hex_psram: psram CS IO is dedicated
+  0.90 I (1016) esp_psram: SPI SRAM memory test OK
+  1.05 I (1032) app_init: Project name:     dualmesh-launcher
+  1.06 I (1037) app_init: App version:      ed47ef2-dirty
+  1.09 I (1067) heap_init: Initializing. RAM available for dynamic allocation:
+  1.09 I (1073) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+  1.10 I (1079) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  1.10 I (1084) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  1.11 I (1089) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  1.11 I (1095) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  1.12 I (1100) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  1.15 I (1150) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  1.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  1.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  1.28 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  1.29 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  1.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+  1.32 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+  1.78 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  1.83 I (48) boot: Partition Table:
+  2.06 I (289) hex_psram: vendor id    : 0x0d (AP)
+  2.06 I (289) hex_psram: Latency      : 0x01 (Fixed)
+  2.07 I (289) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  2.07 I (290) hex_psram: dev id       : 0x03 (generation 4)
+  2.08 I (295) hex_psram: density      : 0x07 (256 Mbit)
+  2.08 I (299) hex_psram: good-die     : 0x06 (Pass)
+  2.08 I (303) hex_psram: SRF          : 0x02 (Slow Refresh)
+  2.09 I (308) hex_psram: BurstType    : 0x00 ( Wrap)
+  2.10 I (312) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  2.10 I (317) hex_psram: BitMode      : 0x01 (X16 Mode)
+  2.10 I (321) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  2.11 I (326) hex_psram: DriveStrength: 0x00 (1/1)
+  2.11 I (330) MSPI Timing: Enter psram timing tuning
+  2.11 I (502) esp_psram: Found 32MB PSRAM device
+  2.28 I (502) esp_psram: Speed: 200MHz
+  2.28 I (503) hex_psram: psram CS IO is dedicated
+  2.66 I (1016) esp_psram: SPI SRAM memory test OK
+  2.82 I (1032) app_init: Project name:     dualmesh-launcher
+  2.82 I (1037) app_init: App version:      ed47ef2-dirty
+  2.85 I (1067) heap_init: Initializing. RAM available for dynamic allocation:
+  2.85 I (1073) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+  2.86 I (1079) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  2.87 I (1084) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  2.87 I (1090) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  2.88 I (1095) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  2.88 I (1100) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  2.91 I (1150) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  3.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  3.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  3.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  3.05 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  3.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+  3.09 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+  3.68 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+  3.70 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+  3.71 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+  3.73 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  3.74 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+  3.76 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+  3.79 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  3.81 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  3.83 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  3.84 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  3.87 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+  3.88 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+  3.90 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+  3.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+  3.94 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+  3.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+  3.97 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+  3.98 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+  4.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+  4.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+  4.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+  4.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+  4.06 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+  4.08 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+  4.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+  4.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+  4.12 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+  4.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+  4.15 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+  4.33 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  4.34 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  4.36 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  4.37 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  4.39 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+  4.40 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+  4.42 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+  4.48 [launcher] screen=1 touch=1 sd=1 type=1
+  5.19 slot0: t-display-p4  4ef6b54
+  5.23 slot1: (empty)
+  5.23 [launcher] verifying + switching to slot0...
+  6.02 [launcher] rebooting into slot0
+  6.35 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  6.41 I (56) boot: Partition Table:
+  7.63 I (1289) hex_psram: vendor id    : 0x0d (AP)
+  7.63 I (1290) hex_psram: Latency      : 0x01 (Fixed)
+  7.64 I (1290) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  7.64 I (1291) hex_psram: dev id       : 0x03 (generation 4)
+  7.65 I (1296) hex_psram: density      : 0x07 (256 Mbit)
+  7.65 I (1300) hex_psram: good-die     : 0x06 (Pass)
+  7.66 I (1304) hex_psram: SRF          : 0x02 (Slow Refresh)
+  7.66 I (1309) hex_psram: BurstType    : 0x00 ( Wrap)
+  7.67 I (1313) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  7.67 I (1318) hex_psram: BitMode      : 0x01 (X16 Mode)
+  7.67 I (1322) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  7.68 I (1328) hex_psram: DriveStrength: 0x00 (1/1)
+  7.68 I (1332) MSPI Timing: Enter psram timing tuning
+  7.69 I esp_psram: Found 32MB PSRAM device
+  7.85 I esp_psram: Speed: 200MHz
+  8.23 I (2005) mmu_psram: .rodata xip on psram
+  8.35 I (2149) mmu_psram: .text xip on psram
+  8.49 I (2151) hex_psram: psram CS IO is dedicated
+  8.69 I (2529) esp_psram: SPI SRAM memory test OK
+  8.90 I (2545) app_init: Project name:     t-display-p4
+  8.90 I (2550) app_init: App version:      4ef6b54
+  8.93 I (2580) heap_init: Initializing. RAM available for dynamic allocation:
+  8.94 I (2586) heap_init: At 4FF273E0 len 00013BE0 (78 KiB): RETENT_RAM
+  8.94 I (2592) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  8.95 I (2597) heap_init: At 4FF6E3B0 len 00011C50 (71 KiB): RAM
+  8.95 I (2602) heap_init: At 501080A8 len 00007F58 (31 KiB): RTCRAM
+  8.96 I (2608) heap_init: At 301005D0 len 00001A30 (6 KiB): SPM
+  8.97 I (2613) esp_psram: Adding pool of 24000K of PSRAM memory to heap allocator
+  8.97 I (2619) esp_psram: Adding pool of 42K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+  8.98 I (2631) esp_psram: Adding pool of 52K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+  8.99 W (2642) spi_flash: Detected GigaDevice flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_GD_CHIP` in menuconfig
+  9.06 I (2721) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  9.09 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 10.30 Ppa_Screen_Rotation_init success
+ 10.49 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/hi8561_touch.cpp][46 line]: init_address_info success
+ 13.57 E (7211) H_SDIO_DRV: task still writing Rx data to queue!
+ 13.58 E (7221) H_SDIO_DRV: Failed to push data to rx queue
+ 14.01 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 14.06 I (48) boot: Partition Table:
+ 14.31 I (316) hex_psram: vendor id    : 0x0d (AP)
+ 14.32 I (316) hex_psram: Latency      : 0x01 (Fixed)
+ 14.33 I (317) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 14.33 I (317) hex_psram: dev id       : 0x03 (generation 4)
+ 14.34 I (322) hex_psram: density      : 0x07 (256 Mbit)
+ 14.34 I (326) hex_psram: good-die     : 0x06 (Pass)
+ 14.34 I (331) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 14.35 I (335) hex_psram: BurstType    : 0x00 ( Wrap)
+ 14.35 I (340) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 14.36 I (344) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 14.36 I (348) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 14.36 I (353) hex_psram: DriveStrength: 0x00 (1/1)
+ 14.37 I (357) MSPI Timing: Enter psram timing tuning
+ 14.37 I (529) esp_psram: Found 32MB PSRAM device
+ 14.53 I (530) esp_psram: Speed: 200MHz
+ 14.54 I (530) hex_psram: psram CS IO is dedicated
+ 14.92 I (1043) esp_psram: SPI SRAM memory test OK
+ 15.07 I (1059) app_init: Project name:     dualmesh-launcher
+ 15.08 I (1064) app_init: App version:      ed47ef2-dirty
+ 15.11 I (1094) heap_init: Initializing. RAM available for dynamic allocation:
+ 15.11 I (1100) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 15.12 I (1106) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 15.12 I (1111) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 15.13 I (1117) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 15.13 I (1122) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 15.14 I (1128) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 15.17 I (1178) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 15.27 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 15.29 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 15.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 15.32 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 15.33 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 15.35 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 15.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 15.96 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 15.98 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 16.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 16.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 16.02 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 16.06 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 16.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 16.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 16.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 16.14 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 16.15 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 16.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 16.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 16.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 16.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 16.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 16.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 16.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 16.28 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 16.29 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 16.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 16.32 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 16.34 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 16.36 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 16.37 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 16.39 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 16.40 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 16.42 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 16.59 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 16.61 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 16.62 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 16.64 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 16.65 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 16.67 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 16.69 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 16.75 [launcher] screen=1 touch=1 sd=1 type=1
+ 19.72 [launcher] verifying + switching to slot0...
+ 20.50 [launcher] rebooting into slot0
+ 20.84 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 20.90 I (56) boot: Partition Table:
+ 22.11 I (1290) hex_psram: vendor id    : 0x0d (AP)
+ 22.12 I (1290) hex_psram: Latency      : 0x01 (Fixed)
+ 22.12 I (1290) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 22.13 I (1291) hex_psram: dev id       : 0x03 (generation 4)
+ 22.14 I (1296) hex_psram: density      : 0x07 (256 Mbit)
+ 22.14 I (1300) hex_psram: good-die     : 0x06 (Pass)
+ 22.14 I (1305) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 22.15 I (1309) hex_psram: BurstType    : 0x00 ( Wrap)
+ 22.15 I (1314) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 22.16 I (1318) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 22.16 I (1323) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 22.16 I (1328) hex_psram: DriveStrength: 0x00 (1/1)
+ 22.17 I (1332) MSPI Timing: Enter psram timing tuning
+ 22.17 I esp_psram: Found 32MB PSRAM device
+ 22.34 I esp_psram: Speed: 200MHz
+ 22.72 I (2005) mmu_psram: .rodata xip on psram
+ 22.83 I (2150) mmu_psram: .text xip on psram
+ 22.98 I (2151) hex_psram: psram CS IO is dedicated
+ 23.18 I (2529) esp_psram: SPI SRAM memory test OK
+ 23.38 I (2545) app_init: Project name:     t-display-p4
+ 23.38 I (2549) app_init: App version:      4ef6b54
+ 23.42 I (2579) heap_init: Initializing. RAM available for dynamic allocation:
+ 23.42 I (2586) heap_init: At 4FF273E0 len 00013BE0 (78 KiB): RETENT_RAM
+ 23.43 I (2591) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 23.43 I (2597) heap_init: At 4FF6E3B0 len 00011C50 (71 KiB): RAM
+ 23.44 I (2602) heap_init: At 501080A8 len 00007F58 (31 KiB): RTCRAM
+ 23.45 I (2607) heap_init: At 301005D0 len 00001A30 (6 KiB): SPM
+ 23.45 I (2613) esp_psram: Adding pool of 24000K of PSRAM memory to heap allocator
+ 23.46 I (2619) esp_psram: Adding pool of 42K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+ 23.47 I (2630) esp_psram: Adding pool of 52K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+ 23.48 W (2642) spi_flash: Detected GigaDevice flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_GD_CHIP` in menuconfig
+ 23.55 I (2720) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 23.57 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 24.78 Ppa_Screen_Rotation_init success
+ 24.97 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/hi8561_touch.cpp][46 line]: init_address_info success
+ 28.06 E (7210) H_SDIO_DRV: task still writing Rx data to queue!
+ 28.06 E (7220) H_SDIO_DRV: Failed to push data to rx queue
+ 29.95 E (9120) H_SDIO_DRV: Failed to push data to rx queue
+ 35.95 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 36.00 I (48) boot: Partition Table:
+ 36.25 I (316) hex_psram: vendor id    : 0x0d (AP)
+ 36.26 I (317) hex_psram: Latency      : 0x01 (Fixed)
+ 36.26 I (317) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 36.27 I (317) hex_psram: dev id       : 0x03 (generation 4)
+ 36.27 I (322) hex_psram: density      : 0x07 (256 Mbit)
+ 36.27 I (327) hex_psram: good-die     : 0x06 (Pass)
+ 36.28 I (331) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 36.29 I (336) hex_psram: BurstType    : 0x00 ( Wrap)
+ 36.29 I (340) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 36.30 I (344) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 36.30 I (349) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 36.30 I (354) hex_psram: DriveStrength: 0x00 (1/1)
+ 36.31 I (358) MSPI Timing: Enter psram timing tuning
+ 36.31 I (530) esp_psram: Found 32MB PSRAM device
+ 36.47 I (530) esp_psram: Speed: 200MHz
+ 36.48 I (531) hex_psram: psram CS IO is dedicated
+ 36.86 I (1044) esp_psram: SPI SRAM memory test OK
+ 37.01 I (1060) app_init: Project name:     dualmesh-launcher
+ 37.02 I (1065) app_init: App version:      ed47ef2-dirty
+ 37.04 I (1095) heap_init: Initializing. RAM available for dynamic allocation:
+ 37.05 I (1101) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 37.06 I (1107) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 37.06 I (1112) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 37.07 I (1118) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 37.07 I (1123) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 37.08 I (1128) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 37.10 I (1178) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 37.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 37.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 37.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 37.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 37.27 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 37.29 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 37.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 37.90 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 37.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 37.94 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 37.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 37.96 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 38.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 38.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 38.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 38.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 38.08 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 38.09 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 38.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 38.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 38.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 38.16 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 38.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 38.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 38.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 38.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 38.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 38.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 38.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 38.28 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 38.30 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 38.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 38.33 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 38.34 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 38.36 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 38.53 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 38.55 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 38.56 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 38.58 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 38.59 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 38.61 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 38.62 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 38.69 [launcher] screen=1 touch=1 sd=1 type=1
+ 41.65 [launcher] verifying + switching to slot0...
+ 42.44 [launcher] rebooting into slot0
+ 42.77 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 42.83 I (56) boot: Partition Table:
+ 44.05 I (1290) hex_psram: vendor id    : 0x0d (AP)
+ 44.06 I (1290) hex_psram: Latency      : 0x01 (Fixed)
+ 44.06 I (1290) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 44.07 I (1291) hex_psram: dev id       : 0x03 (generation 4)
+ 44.07 I (1296) hex_psram: density      : 0x07 (256 Mbit)
+ 44.07 I (1300) hex_psram: good-die     : 0x06 (Pass)
+ 44.08 I (1305) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 44.09 I (1309) hex_psram: BurstType    : 0x00 ( Wrap)
+ 44.09 I (1314) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 44.10 I (1318) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 44.10 I (1323) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 44.10 I (1328) hex_psram: DriveStrength: 0x00 (1/1)
+ 44.11 I (1332) MSPI Timing: Enter psram timing tuning
+ 44.11 I esp_psram: Found 32MB PSRAM device
+ 44.28 I esp_psram: Speed: 200MHz
+ 44.65 I (2005) mmu_psram: .rodata xip on psram
+ 44.77 I (2150) mmu_psram: .text xip on psram
+ 44.92 I (2152) hex_psram: psram CS IO is dedicated
+ 45.11 I (2527) esp_psram: SPI SRAM memory test OK
+ 45.32 I (2543) app_init: Project name:     t-display-p4
+ 45.32 I (2547) app_init: App version:      4ef6b54
+ 45.35 I (2578) heap_init: Initializing. RAM available for dynamic allocation:
+ 45.36 I (2584) heap_init: At 4FF273E0 len 00013BE0 (78 KiB): RETENT_RAM
+ 45.37 I (2590) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 45.37 I (2595) heap_init: At 4FF6E3B0 len 00011C50 (71 KiB): RAM
+ 45.38 I (2600) heap_init: At 501080A8 len 00007F58 (31 KiB): RTCRAM
+ 45.38 I (2606) heap_init: At 301005D0 len 00001A30 (6 KiB): SPM
+ 45.39 I (2611) esp_psram: Adding pool of 24000K of PSRAM memory to heap allocator
+ 45.39 I (2617) esp_psram: Adding pool of 42K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+ 45.40 I (2629) esp_psram: Adding pool of 52K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+ 45.42 W (2640) spi_flash: Detected GigaDevice flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_GD_CHIP` in menuconfig
+ 45.49 I (2719) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 45.51 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 46.72 Ppa_Screen_Rotation_init success
+ 46.91 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/hi8561_touch.cpp][46 line]: init_address_info success
+ 49.99 E (7209) H_SDIO_DRV: task still writing Rx data to queue!
+ 50.00 E (7219) H_SDIO_DRV: Failed to push data to rx queue
+ 51.89 E (9119) H_SDIO_DRV: Failed to push data to rx queue
+ 58.67 E (16059) transport: Not able to connect with ESP-Hosted slave device
+ 68.25 C6: no ESP-Hosted link to the C6 after 20091 ms, carrying on without it
+ 68.42 using sdmmc peripheral
+ 68.42 W (25659) ldo: The voltage value 0 is out of the recommended range [500, 2700]
+ 68.43 I (25659) sdmmc_periph: sdmmc_host_init: SDMMC host already initialized, skipping init flow
+ 68.49 initialize lvgl
+ 68.49 allocate separate lvgl draw buffers
+ 68.49 register dpi panel event callback for lvgl flush ready notification
+ 68.50 use esp_timer as lvgl tick timer
+ 68.51 lvgl_ui_task start
+ 68.60 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][32 line]: begin fail
+ 68.61 tca8418 init fail
+ 68.61 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][88 line]: write fail
+ 68.62 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][239 line]: read fail
+ 68.63 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][215 line]: write fail
+ 68.69 E (25919) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+ 68.70 st25r3916 init fail (error code: 36)
+ 68.74 E (25959) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+ 68.75 cc1101 init fail (error code: -2)
+ 69.14 cc1101 begin fail (error code: -2)
+ 69.14 E (26379) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+ 69.15 nrf24l01 init fail (error code: -16)
+ 69.25 nrf24l01 begin fail (error code: -16)
+ 69.38 E (26599) bq25896 Driver: Failed to read register 0x14
+ 69.38 E (26599) bq25896 Driver: Failed to read REG14
+ 69.38 E (26609) bq25896 Driver: Failed to read device part number
+ 69.39 bq25896 init fail (error code: 0X105)
+ 70.11 meck_battery_bind: gauge bound
+ 70.40 E (27659) transport: Not able to connect with ESP-Hosted slave device
+ 73.53 meck_l76k_send_nmea: $PCAS04,7*1E
+ 73.53 meck_l76k_send_nmea: $PMTK869,1,1*35
+ 73.63 sx1262 begin success
+ 73.76 config_lora_params finish start sx1262 transmit
+ 73.80 device_battery_health_task start
+ 73.81 meck_radio_attach() � wrapping LilyGo's already-running SX1262
+ 73.83 radio_set_params() � freq=916.575 bw=62.5 sf=7 cr=4/8 sync=0x1424
+ 73.83 radio_set_tx_power() � 22 dBm
+ 73.84 meck_radio_attach() � radio ready on 916.575 MHz, SF7, BW=62.5 kHz
+ 73.84 meck_app_init: starting
+ 73.84 meck_battery_calibrate: start DC=1000 FCC=3000 (target DC=1000 DE=3700 mWh)
+ 73.85 meck_battery_calibrate: remediation required
+ 73.85 meck_battery_calibrate: pre-unseal OperationStatus=0x0024 SEC=2
+ 73.86 meck_battery_calibrate: unseal writes ok=1,1 full-access ok=1,1
+ 73.86 meck_battery_calibrate: post-unseal OperationStatus=0x0024 SEC=2
+ 73.87 meck_battery_calibrate: ENTER_CFG_UPDATE write ok=1
+ 73.88 meck_battery_calibrate: CFG_UPDATE entered (OperationStatus=0x0424 after 20 ms)
+ 73.89 meck_battery_calibrate: [0x92A1] 900 -> 3700
+ 73.90 meck_battery_calibrate: [0x9106] 3700 -> 1000
+ 73.92 meck_battery_calibrate: [0x929D] 3000 -> 1000
+ 73.94 meck_battery_calibrate: EXIT_CFG_UPDATE_REINIT sent, waiting 200 ms
+ 74.13 meck_battery_calibrate: RESET (forces FCC recalculation)
+ 76.02 meck_battery_calibrate: end DC=1000 FCC=1000
+ 76.27 radio_set_tx_power() � 14 dBm
+ 76.28 radio_set_params() � freq=869.618 bw=62.5 sf=8 cr=4/8 sync=0x1424
+ 76.29 meck_app_init: applied prefs to radio: 869.618 MHz, BW=62.5 kHz, SF8, CR=8, TX=14 dBm
+[redacted]
+[redacted]
+ 76.39 meck_app_init: BLE companion protocol handler ready (off in Settings)
+ 76.40 meck_app_init: WARNING � meck_ble_bind not called, BLE disabled
+ 76.40 meck_app_init: Meck stack ready
+ 76.40 MeckVoice: tasks started (cap=0x4ff3aca0 work=0x4ff3ae04)
+ 76.41 meck_task: started
+ 76.41 MeckUI: building home screen
+ 76.41 E (33649) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.42 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.43 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.44 E (33659) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.45 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.46 E (33679) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.46 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 76.48 E (33709) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.49 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 76.50 E (33719) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.51 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.52 E (33749) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.52 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.53 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.54 E (33769) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.55 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.56 E (33779) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.57 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 76.58 E (33809) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.59 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 76.60 E (33829) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.61 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.62 E (33849) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.62 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.63 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.65 E (33869) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.65 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.66 E (33879) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.67 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 76.68 E (33909) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.70 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 76.70 E (33929) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.71 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.72 E (33949) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.73 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.74 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.75 E (33969) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.75 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.76 E (33989) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.77 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 76.79 E (34009) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.80 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 76.81 E (34029) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.81 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.82 E (34059) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.83 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.84 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.85 E (34069) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.86 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.86 E (34089) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.87 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 76.89 E (34119) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.90 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 76.91 E (34129) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.91 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.92 E (34159) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.93 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 76.94 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 76.95 E (34169) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.96 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 76.97 E (34189) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 76.97 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.00 E (34219) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.00 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.01 E (34229) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.02 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.03 E (34259) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.03 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.05 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.05 E (34279) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.06 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.07 E (34289) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.07 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.10 E (34319) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.10 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.11 E (34339) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.12 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.13 E (34359) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.14 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.15 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.16 E (34379) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.16 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.17 E (34399) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.18 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.20 E (34419) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.21 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.21 E (34439) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.22 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.23 E (34459) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.24 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.25 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.26 E (34479) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.26 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.27 E (34499) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.28 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.30 E (34519) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.31 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.32 E (34539) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.32 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.33 E (34569) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.34 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.35 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.36 E (34579) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.37 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.37 E (34599) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.38 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.40 E (34629) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.41 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.42 E (34639) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.42 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.43 E (34669) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.44 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.45 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.46 E (34689) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.47 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.48 E (34699) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.48 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.51 E (34729) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.51 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.52 E (34739) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.53 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.53 E (34769) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.55 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.55 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.56 E (34789) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.57 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.58 E (34799) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.59 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.61 E (34829) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.61 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.62 E (34849) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.63 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.64 E (34869) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.65 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.66 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.67 E (34889) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.67 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.68 E (34909) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.69 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.71 E (34929) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.72 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.72 E (34949) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.73 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.74 E (34979) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.75 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.76 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.77 E (34989) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.77 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.78 E (35009) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.79 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.81 E (35029) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.82 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.83 E (35049) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.83 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.85 E (35079) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.85 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.86 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.87 E (35089) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.88 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.88 E (35109) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.90 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 77.91 E (35139) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.92 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 77.93 E (35149) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.93 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.95 E (35179) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.95 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 77.96 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 77.97 E (35199) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 77.98 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 77.99 E (35209) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 78.00 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][343 line]: write fail
+ 78.01 E (35239) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 78.02 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][409 line]: write fail
+ 78.03 E (35259) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 78.04 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][385 line]: write fail
+ 78.05 E (35279) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 78.06 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][1076 line]: read fail
+ 78.06 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/spi/sx126x.cpp][224 line]: parse error
+ 78.07 E (35299) spi_master: setup_dma_priv_buffer(1215): Failed to allocate priv TX buffer
+ 78.08 abort() was called at PC 0x4ff02507 on core 0
+ 78.45 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 78.51 I (56) boot: Partition Table:
+ 78.74 I (300) hex_psram: vendor id    : 0x0d (AP)
+ 78.74 I (300) hex_psram: Latency      : 0x01 (Fixed)
+ 78.75 I (300) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 78.75 I (301) hex_psram: dev id       : 0x03 (generation 4)
+ 78.76 I (306) hex_psram: density      : 0x07 (256 Mbit)
+ 78.76 I (310) hex_psram: good-die     : 0x06 (Pass)
+ 78.77 I (314) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 78.77 I (319) hex_psram: BurstType    : 0x00 ( Wrap)
+ 78.78 I (323) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 78.78 I (328) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 78.78 I (332) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 78.79 I (337) hex_psram: DriveStrength: 0x00 (1/1)
+ 78.79 I (341) MSPI Timing: Enter psram timing tuning
+ 78.79 I (513) esp_psram: Found 32MB PSRAM device
+ 78.96 I (513) esp_psram: Speed: 200MHz
+ 78.96 I (514) hex_psram: psram CS IO is dedicated
+ 79.35 I (1027) esp_psram: SPI SRAM memory test OK
+ 79.50 I (1043) app_init: Project name:     dualmesh-launcher
+ 79.50 I (1048) app_init: App version:      ed47ef2-dirty
+ 79.53 I (1078) heap_init: Initializing. RAM available for dynamic allocation:
+ 79.54 I (1084) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 79.54 I (1090) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 79.55 I (1095) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 79.55 I (1101) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 79.56 I (1106) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 79.56 I (1111) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 79.59 I (1161) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 79.70 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 79.72 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 79.73 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 79.74 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 79.76 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 79.78 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 80.37 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 80.39 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 80.41 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 80.42 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 80.43 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 80.45 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 80.48 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 80.50 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 80.52 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 80.53 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 80.56 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 80.57 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 80.59 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 80.61 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 80.63 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 80.64 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 80.66 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 80.67 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 80.69 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 80.71 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 80.72 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 80.73 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 80.75 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 80.77 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 80.78 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 80.80 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 80.81 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 80.83 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 80.84 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 81.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 81.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 81.05 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 81.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 81.08 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 81.09 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 81.11 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 81.17 [launcher] screen=1 touch=1 sd=1 type=1
+ 84.13 [launcher] verifying + switching to slot0...
+ 84.93 [launcher] rebooting into slot0
+ 85.26 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 85.32 I (56) boot: Partition Table:
+ 86.54 I (1290) hex_psram: vendor id    : 0x0d (AP)
+ 86.55 I (1290) hex_psram: Latency      : 0x01 (Fixed)
+ 86.55 I (1291) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 86.56 I (1291) hex_psram: dev id       : 0x03 (generation 4)
+ 86.56 I (1296) hex_psram: density      : 0x07 (256 Mbit)
+ 86.56 I (1301) hex_psram: good-die     : 0x06 (Pass)
+ 86.57 I (1305) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 86.57 I (1310) hex_psram: BurstType    : 0x00 ( Wrap)
+ 86.58 I (1314) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 86.58 I (1319) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 86.59 I (1323) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 86.59 I (1328) hex_psram: DriveStrength: 0x00 (1/1)
+ 86.60 I (1332) MSPI Timing: Enter psram timing tuning
+ 86.60 I esp_psram: Found 32MB PSRAM device
+ 86.77 I esp_psram: Speed: 200MHz
+ 87.15 I (2005) mmu_psram: .rodata xip on psram
+ 87.26 I (2150) mmu_psram: .text xip on psram
+ 87.41 I (2152) hex_psram: psram CS IO is dedicated
+ 87.60 I (2527) esp_psram: SPI SRAM memory test OK
+ 87.81 I (2543) app_init: Project name:     t-display-p4
+ 87.81 I (2547) app_init: App version:      4ef6b54
+ 87.84 I (2577) heap_init: Initializing. RAM available for dynamic allocation:
+ 87.85 I (2584) heap_init: At 4FF273E0 len 00013BE0 (78 KiB): RETENT_RAM
+ 87.85 I (2590) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 87.86 I (2595) heap_init: At 4FF6E3B0 len 00011C50 (71 KiB): RAM
+ 87.86 I (2600) heap_init: At 501080A8 len 00007F58 (31 KiB): RTCRAM
+ 87.87 I (2605) heap_init: At 301005D0 len 00001A30 (6 KiB): SPM
+ 87.88 I (2611) esp_psram: Adding pool of 24000K of PSRAM memory to heap allocator
+ 87.88 I (2617) esp_psram: Adding pool of 42K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+ 87.89 I (2628) esp_psram: Adding pool of 52K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+ 87.90 W (2640) spi_flash: Detected GigaDevice flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_GD_CHIP` in menuconfig
+ 87.97 I (2718) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 88.00 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 89.21 Ppa_Screen_Rotation_init success
+ 89.40 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/hi8561_touch.cpp][46 line]: init_address_info success
+ 92.48 E (7208) H_SDIO_DRV: task still writing Rx data to queue!
+ 92.49 E (7218) H_SDIO_DRV: Failed to push data to rx queue
+ 95.37 E (10118) H_SDIO_DRV: Failed to push data to rx queue
+101.22 E (16058) transport: Not able to connect with ESP-Hosted slave device
+110.73 C6: no ESP-Hosted link to the C6 after 20091 ms, carrying on without it
+110.91 using sdmmc peripheral
+110.91 W (25658) ldo: The voltage value 0 is out of the recommended range [500, 2700]
+110.92 I (25658) sdmmc_periph: sdmmc_host_init: SDMMC host already initialized, skipping init flow
+110.97 initialize lvgl
+110.97 allocate separate lvgl draw buffers
+110.98 register dpi panel event callback for lvgl flush ready notification
+110.98 use esp_timer as lvgl tick timer
+111.00 lvgl_ui_task start
+111.09 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][32 line]: begin fail
+111.10 tca8418 init fail
+111.10 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][88 line]: write fail
+111.11 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][239 line]: read fail
+111.12 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][215 line]: write fail
+111.18 E (25918) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+111.19 st25r3916 init fail (error code: 36)
+111.23 E (25958) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+111.23 cc1101 init fail (error code: -2)
+111.63 cc1101 begin fail (error code: -2)
+111.63 E (26378) gpio: gpio_install_isr_service(534): GPIO isr service already installed
+111.64 nrf24l01 init fail (error code: -16)
+111.74 nrf24l01 begin fail (error code: -16)
+111.86 E (26598) bq25896 Driver: Failed to read register 0x14
+111.87 E (26598) bq25896 Driver: Failed to read REG14
+111.87 E (26608) bq25896 Driver: Failed to read device part number
+111.88 bq25896 init fail (error code: 0X105)
+112.79 E (27658) transport: Not able to connect with ESP-Hosted slave device
+116.50 meck_battery_bind: gauge bound
+119.87 meck_l76k_send_nmea: $PCAS04,7*1E
+119.87 meck_l76k_send_nmea: $PMTK869,1,1*35
+119.97 sx1262 begin success

@@ -1,0 +1,15 @@
+import urllib.request,json,concurrent.futures as cf,pathlib,re,hashlib
+items=json.load(open('muse-inventory.json'))
+def fetch(it):
+ repo=it['full_name'];branch=it['default_branch']
+ out={'repo':repo,'branch':branch}
+ for path in ('README.md','esp32/README.md'):
+  try:
+   with urllib.request.urlopen('https://raw.githubusercontent.com/'+repo+'/'+branch+'/'+path,timeout=10) as res: data=res.read(350000)
+   body=data.decode(errors='replace')
+   out[path]=[hashlib.sha256(data).hexdigest(),[x[:220] for x in body.splitlines() if re.search(r'ollama|vllm|llama\.cpp|self[- ]host|local (?:model|llm|gateway|server|backend|inference)|whisper|piper|openai.compat|t.display.p4|hi8561|esp32.p4.*lilygo|lilygo.*esp32.p4',x,re.I)]]
+  except Exception as e:out[path]=str(e)
+ return out
+items=[i for i in items if i['pushed_at']>i['created_at']]
+with cf.ThreadPoolExecutor(6) as pool,open('muse-readmes.jsonl','w',encoding='utf8') as fp:
+ for r in pool.map(fetch,items):print(json.dumps(r),file=fp,flush=True)

@@ -1,0 +1,187 @@
+  0.02 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  0.07 I (48) boot: Partition Table:
+  0.32 I (317) hex_psram: vendor id    : 0x0d (AP)
+  0.33 I (317) hex_psram: Latency      : 0x01 (Fixed)
+  0.33 I (317) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  0.34 I (318) hex_psram: dev id       : 0x03 (generation 4)
+  0.35 I (323) hex_psram: density      : 0x07 (256 Mbit)
+  0.35 I (327) hex_psram: good-die     : 0x06 (Pass)
+  0.35 I (331) hex_psram: SRF          : 0x02 (Slow Refresh)
+  0.36 I (336) hex_psram: BurstType    : 0x00 ( Wrap)
+  0.36 I (340) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  0.37 I (345) hex_psram: BitMode      : 0x01 (X16 Mode)
+  0.37 I (349) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  0.37 I (354) hex_psram: DriveStrength: 0x00 (1/1)
+  0.38 I (358) MSPI Timing: Enter psram timing tuning
+  0.38 I (530) esp_psram: Found 32MB PSRAM device
+  0.54 I (530) esp_psram: Speed: 200MHz
+  0.55 I (531) hex_psram: psram CS IO is dedicated
+  0.94 I (1050) esp_psram: SPI SRAM memory test OK
+  1.09 I (1066) app_init: Project name:     dualmesh-launcher
+  1.09 I (1071) app_init: App version:      b18476e-dirty
+  1.12 I (1101) heap_init: Initializing. RAM available for dynamic allocation:
+  1.13 I (1107) heap_init: At 4FF19E00 len 000211C0 (132 KiB): RETENT_RAM
+  1.13 I (1113) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  1.14 I (1118) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  1.14 I (1124) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  1.15 I (1129) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  1.16 I (1135) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  1.18 I (1185) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  1.20 I (1186) main_task: Calling app_main()
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+  3.04 [launcher] screen=1 touch=1 sd=1 type=1
+  3.42 I (3544) main_task: Returned from app_main()
+  6.04 [launcher] verifying + switching to slot0...
+  6.58 [launcher] rebooting into slot0
+  6.91 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  6.92 Core0 Saved PC:0x4ff0a154
+  6.92 Core1 Saved PC:0x4ff04804
+  6.97 I (56) boot: Partition Table:
+  7.88 I (974) hex_psram: vendor id    : 0x0d (AP)
+  7.88 I (974) hex_psram: Latency      : 0x01 (Fixed)
+  7.89 I (975) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  7.89 I (975) hex_psram: dev id       : 0x03 (generation 4)
+  7.90 I (980) hex_psram: density      : 0x07 (256 Mbit)
+  7.90 I (984) hex_psram: good-die     : 0x06 (Pass)
+  7.90 I (988) hex_psram: SRF          : 0x02 (Slow Refresh)
+  7.91 I (993) hex_psram: BurstType    : 0x00 ( Wrap)
+  7.92 I (997) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  7.92 I (1002) hex_psram: BitMode      : 0x01 (X16 Mode)
+  7.92 I (1006) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  7.93 I (1012) hex_psram: DriveStrength: 0x00 (1/1)
+  8.11 I (1199) esp_psram: Found 32MB PSRAM device
+  8.11 I (1199) esp_psram: Speed: 200MHz
+  8.12 I (1200) hex_psram: psram CS IO is dedicated
+  8.49 I (1720) esp_psram: SPI SRAM memory test OK
+  8.65 I (1730) app_init: Project name:     t-display-p4
+  8.65 I (1734) app_init: App version:      0.7.1-dirty
+  8.68 I (1764) heap_init: Initializing. RAM available for dynamic allocation:
+  8.69 I (1770) heap_init: At 4FF2A8C0 len 00010700 (65 KiB): RAM
+  8.69 I (1775) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  8.70 I (1780) heap_init: At 4FF5FF50 len 000200B0 (128 KiB): RAM
+  8.70 I (1786) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+  8.71 I (1791) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+  8.71 I (1797) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  8.74 I (1841) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  8.76 I (1841) main_task: Calling app_main()
+  8.77 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+  8.78 W (1861) usb_phy: Using UTMI PHY instead of requested internal PHY
+  8.78 W (1861) tusb_desc: No Device descriptor provided, using default.
+  8.79 W (1871) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+  8.79 W (1881) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+  8.80 W (1881) tusb_desc: No Qulifier descriptor provided, using default.
+  8.81 W (1891) tusb_desc: No String descriptors provided, using default.
+ 10.12 sgm38121 init success
+ 10.19 Ppa_Screen_Rotation_init success
+ 10.39 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/hi8561_touch.cpp][46 line]: init_address_info success
+ 11.69 esp32c6 init success
+ 11.78 using sdmmc peripheral
+ 11.78 W (4881) ldo: The voltage value 0 is out of the recommended range [500, 2700]
+ 11.80 I (4881) sdmmc_periph: sdmmc_host_init: SDMMC host already initialized, skipping init flow
+ 11.85 initialize lvgl
+ 11.85 allocate separate lvgl draw buffers
+ 11.85 register dpi panel event callback for lvgl flush ready notification
+ 11.86 use esp_timer as lvgl tick timer
+ 11.87 lvgl_ui_task start
+ 11.89 xl9555 init fail
+ 12.01 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][32 line]: begin fail
+ 12.02 tca8418 init fail
+ 12.02 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][88 line]: write fail
+ 12.03 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][239 line]: read fail
+ 12.04 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/tca8418.cpp][215 line]: write fail
+ 12.11 E (5201) gpio: gpio_install_isr_service(502): GPIO isr service already installed
+ 12.12 st25r3916 init fail (error code: 36)
+ 12.12 st25r3916 init fail
+ 12.18 E (5261) gpio: gpio_install_isr_service(502): GPIO isr service already installed
+ 12.18 cc1101 init fail (error code: -2)
+ 12.29 cc1101 begin fail (error code: -2)
+ 12.40 E (5481) gpio: gpio_install_isr_service(502): GPIO isr service already installed
+ 12.41 nrf24l01 init fail (error code: -16)
+ 12.50 nrf24l01 begin fail (error code: -16)
+ 12.62 E (5711) bq25896 Driver: Failed to read register 0x14
+ 12.63 E (5711) bq25896 Driver: Failed to read REG14
+ 12.63 E (5711) bq25896 Driver: Failed to read device part number
+ 12.64 bq25896 init fail (error code: 0X105)
+ 13.01 pcf8563 init success
+ 13.15 meck_ble_bind: C6 AT pointer bound
+ 13.15 bq27220 init success
+ 17.23 meck_battery_bind: gauge bound
+ 17.23 aw86224 init success
+ 18.33 icm20948 init success
+ 20.30 l76k init success
+ 20.35 meck_l76k_send_nmea: $PCAS04,7*1E
+ 20.35 meck_l76k_send_nmea: $PMTK869,1,1*35
+ 20.59 sx1262 begin success
+ 20.59 config_lora_params finish start sx1262 transmit
+ 20.63 device_battery_health_task start
+ 20.64 meck_radio_attach() � wrapping LilyGo's already-running SX1262
+ 20.68 radio_set_params() � freq=916.575 bw=62.5 sf=7 cr=4/8 sync=0x1424
+ 20.70 radio_set_tx_power() � 22 dBm
+ 20.70 meck_radio_attach() � radio ready on 916.575 MHz, SF7, BW=62.5 kHz
+ 20.70 meck_app_init: starting
+ 20.71 meck_battery_calibrate: start DC=1000 FCC=1000 (target DC=1000 DE=3700 mWh)
+ 20.71 meck_battery_calibrate: DC correct and FCC inside [900..1100], no action
+ 20.73 radio_set_params() � freq=869.618 bw=62.5 sf=8 cr=4/8 sync=0x1424
+ 20.75 radio_set_tx_power() � 14 dBm
+ 20.75 meck_app_init: applied prefs to radio: 869.618 MHz, BW=62.5 kHz, SF8, CR=8, TX=14 dBm
+[redacted]
+ 20.84 meck_app_init: WiFi companion OFF (pref)
+ 20.85 meck_app_init: Meck stack ready
+ 20.85 meck_task: started
+ 20.85 MeckUI: building home screen
+ 21.98 MeckAudioUI: scanned '/sdcard/audio' � 3 entries
+ 22.15 MeckAudioUI: browser + player screens built
+ 22.17 MeckMapScreen: init complete
+ 22.38 meck_boot_button_init: GPIO 35 configured as input (active LOW)
+ 22.38 meck_register_dm_recv_callback: registered
+ 22.39 meck_register_dm_sent_callback: registered
+ 22.39 meck_register_post_recv_callback: registered
+ 22.39 meck_register_admin_send_result_callback: registered
+ 22.40 meck_register_admin_login_callback: registered
+ 22.41 meck_register_admin_status_callback: registered
+ 22.41 meck_register_admin_cli_callback: registered
+ 22.41 meck_register_admin_neighbours_callback: registered
+ 22.46 MeckUI: no P4 keyboard found, using the on-screen keyboard
+ 22.47 MeckUI: home screen loaded
+ 22.48 I (15571) main_task: Returned from app_main()

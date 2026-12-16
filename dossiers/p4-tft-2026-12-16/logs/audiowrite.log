@@ -1,0 +1,32 @@
+esptool.py v4.14.0
+Serial port COM4
+Connecting....
+Chip is ESP32-P4 (revision v1.0)
+Features: High-Performance MCU
+Crystal is 40MHz
+[redacted]
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00780000 to 0x007d7fff...
+Compressed 357712 bytes to 193482...
+Writing at 0x00780000... (8 %)
+Writing at 0x0078b9b4... (16 %)
+Writing at 0x00791bea... (25 %)
+Writing at 0x0079844c... (33 %)
+Writing at 0x0079f982... (41 %)
+Writing at 0x007a683f... (50 %)
+Writing at 0x007ad514... (58 %)
+Writing at 0x007b5bfa... (66 %)
+Writing at 0x007bc842... (75 %)
+Writing at 0x007c2930... (83 %)
+Writing at 0x007c95aa... (91 %)
+Writing at 0x007d08b3... (100 %)
+Wrote 357712 bytes (193482 compressed) at 0x00780000 in 3.8 seconds (effective 744.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Staying in bootloader.

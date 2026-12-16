@@ -1,0 +1,15 @@
+import subprocess,sys,hashlib
+from pathlib import Path
+from serial.tools.list_ports import comports
+def do(name,*args,last=False):
+ assert any(p.device=='COM4' and p.serial_number=='REDACTED_SERIAL' for p in comports())
+ with open(name+'.log','wb') as log:
+  subprocess.run([sys.executable,'-m','esptool','--chip','esp32p4','-p','COM4','-b','921600','--after','hard_reset' if last else 'no_reset',*args],stdout=log,stderr=subprocess.STDOUT,check=True)
+for path,digest in [('dual-tft.bin','a8aef1f67b38ccb02ec6a3c8f1b077a31582662fe4a1f22ead5f34b7dc0a0f78'),('meck-original-tft-app.bin','b33bc03363ba2ca44cdbd1ff74e940fd59b70b2fd9ee0ec75312eb0df1c36dd3'),('v0.7.1-meck-tft.bin','874bb0ba274c6bd3e392014e05ffafceb929e92993d6d928f2c9f08e0fe6aa64')]:
+ assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest
+
+app='../orbe-p4/package/orbe_p4_tft.bin'
+assert hashlib.sha256(Path(app).read_bytes()).hexdigest()=='5584175feb0a242d4a7d46294e9d06b99f580754bf4928788d749a32c92b3a6f'
+do('orbecheck','verify_flash','0x8000','dual-tft.bin','0x100000','v0.7.1-meck-tft.bin','0x780000','meck-original-tft-app.bin')
+do('orbewrite','write_flash','0x780000',app)
+do('orbeverify','verify_flash','0x8000','dual-tft.bin','0x100000','v0.7.1-meck-tft.bin','0x780000',app,last=True)

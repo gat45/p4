@@ -1,0 +1,40 @@
+  0.02 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  0.92 I (1057) esp_psram: SPI SRAM memory test OK
+  1.10 I (1078) app_init: App version:      b18476e-dirty
+Test instruction: boot1
+  3.79 slot0: t-display-p4  0.7.1-dirty
+  3.79 slot1: t-display-p4  v0.8-1-gf514930
+Test instruction: boot1
+  4.78 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  4.78 Core0 Saved PC:0x4ff0a154
+  4.79 Core1 Saved PC:0x4ff04804
+  6.91 I (2235) esp_psram: SPI SRAM memory test OK
+  7.03 I (2249) app_init: App version:      v0.8-1-gf514930
+  8.25 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  8.26 Core0 Saved PC:0x4ff00000
+  8.26 Core1 Saved PC:0x4ff01160
+  9.15 I (1032) esp_psram: SPI SRAM memory test OK
+  9.31 I (1053) app_init: App version:      b18476e-dirty
+Test instruction: boot0
+ 11.96 slot0: t-display-p4  0.7.1-dirty
+ 12.00 slot1: t-display-p4  v0.8-1-gf514930
+Test instruction: boot0
+ 12.87 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 12.87 Core0 Saved PC:0x4ff0a154
+ 12.88 Core1 Saved PC:0x4ff04804
+ 14.46 I (1722) esp_psram: SPI SRAM memory test OK
+ 14.60 I (1736) app_init: App version:      0.7.1-dirty
+ 17.65 esp32c6 init success
+ 26.55 sx1262 begin success
+ 26.70 meck_app_init: applied prefs to radio: 869.618 MHz, BW=62.5 kHz, SF8, CR=8, TX=14 dBm
+ 26.79 meck_app_init: WiFi companion OFF (pref)
+ 26.81 meck_task: started
+ 28.42 MeckUI: home screen loaded
+Configuring flash size...
+Verifying 0xc00 (3072) bytes @ 0x00008000 in flash against dual-tft.bin...
+-- verify OK (digest matched)
+Verifying 0x63d750 (6543184) bytes @ 0x00100000 in flash against v0.7.1-meck-tft.bin...
+-- verify OK (digest matched)
+Verifying 0x798db0 (7966128) bytes @ 0x00780000 in flash against meck-original-tft-app.bin...
+-- verify OK (digest matched)
+Hard resetting via RTS pin...

@@ -1,0 +1,11 @@
+esptool.py v4.14.0
+SHA digest in image updated
+Wrote 0x8bae90 bytes to file E:\tmp\meck-orbe-release\Meck-Orbe-TFT-HI8561-SX1262-K270-BLE-merged.bin, ready to flash to offset 0x0
+App 9088656 free slot0 2183536 excess slot1 5287568
+Meck-Orbe-TFT-HI8561-SX1262-K270-BLE-merged.bin 9154192 16c80a2d810d57c4a2663637a82ec99fd7e491c76f1cbe6baffa5faff44a84b6
+Meck-Orbe-TFT-HI8561-SX1262-K270-BLE-app.bin 9088656 82e4572e80f1197ab37935a62a7195f00db7f26a67f468bb064ed84af4f77466
+meck_orbe_page_create 1 ['4807c28e T meck_orbe_page_create']
+mesh::Dispatcher::loop 1 ['4809f69c T mesh::Dispatcher::loop()']
+P4SX1262Radio:: 23 ['48038e76 W P4SX1262Radio::isReceiving()']
+meck_task 1 ['480499b4 t meck_task(void*)']
+lvgl_ui_task 1 ['48022888 T lvgl_ui_task(void*)']

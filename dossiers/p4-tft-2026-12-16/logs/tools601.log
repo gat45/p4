@@ -1,0 +1,10 @@
+[progress percentages removed]
+Installing tools: riscv32-esp-elf, esp-rom-elfs
+Installing riscv32-esp-elf@esp-15.2.0_20251204
+Downloading https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251204/riscv32-esp-elf-15.2.0_20251204-x86_64-w64-mingw32.zip
+Done
+Extracting E:/tmp/tools601\dist\riscv32-esp-elf-15.2.0_20251204-x86_64-w64-mingw32.zip to E:/tmp/tools601\tools\riscv32-esp-elf\esp-15.2.0_20251204
+Installing esp-rom-elfs@20241011
+Downloading https://github.com/espressif/esp-rom-elfs/releases/download/20241011/esp-rom-elfs-20241011.tar.gz
+Done
+Extracting E:/tmp/tools601\dist\esp-rom-elfs-20241011.tar.gz to E:/tmp/tools601\tools\esp-rom-elfs\20241011

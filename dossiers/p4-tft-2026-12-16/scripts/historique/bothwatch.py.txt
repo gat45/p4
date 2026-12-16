@@ -1,0 +1,11 @@
+import serial,time,sys,runpy
+from serial.tools.list_ports import comports
+end=time.monotonic()+240
+while time.monotonic()<end:
+ if any(p.device=='COM4' and p.serial_number=='REDACTED_SERIAL' for p in comports()):
+  try:
+   sys.argv=['bothserial.py','180','boot']
+   runpy.run_path('bothserial.py')
+   break
+  except (serial.SerialException,PermissionError): pass
+ time.sleep(.4)

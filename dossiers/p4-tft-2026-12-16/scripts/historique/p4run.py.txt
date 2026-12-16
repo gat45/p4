@@ -1,0 +1,38 @@
+import serial,time,re,sys
+from serial.tools.list_ports import comports
+assert any(p.device=='COM4' and p.serial_number=='REDACTED_SERIAL' for p in comports())
+s=serial.Serial(None,115200,timeout=.18)
+s.port='COM4'
+s.dtr=s.rts=False
+s.open()
+if "run" in sys.argv:
+ from esptool.targets.esp32p4 import ESP32P4ROM
+ chip=ESP32P4ROM(s)
+ chip.connect(mode="no_reset", attempts=2)
+ chip.run()
+if 'reset' in sys.argv:
+ time.sleep(.25)
+ s.dtr=False
+ s.rts=True
+ s.dtr=False
+ time.sleep(.15)
+ s.reset_input_buffer()
+ s.rts=False
+ s.dtr=False
+start=time.monotonic()
+listed=boot=False
+nextlist=3
+while time.monotonic()-start<float(sys.argv[1]):
+ t=time.monotonic()-start
+ line=re.sub(r'\x1b\[[0-9;]*m','',s.readline().decode('utf8','replace')).strip()
+ if '[launcher] screen=' in line: nextlist=t+.4
+ if not boot and t>nextlist and t<20:
+  s.write(b'list\n')
+  nextlist=t+2
+ if line.startswith('slot0:') and 't-display-p4' in line and '4ef6b54' in line and not boot and 'boot' in sys.argv:
+  s.write(b'boot0\n')
+  boot=True
+ if not line or re.search('password|passkey|mac:|address:|pairing|token|key:|secret|ssid|message|channel|contact|advert|identity|pin code|packet|decrypt|payload',line,re.I):continue
+ if re.search(r'launcher|slot[01]:|t-display-p4|App version|Project name|rst:|panic|abort|backtrace|assert|failed|error|^E \(|^W \(|C6:|sx126|radio|meck_|^Meck|lvgl|touch|TCA8418|HI8561|sdmmc|PSRAM|screen|ble:|nimble|heap|battery|GPS.*init|watchdog|LoRa|Orbe',line,re.I):
+  print(f'{t:6.2f}',line[:220],flush=True)
+s.close()

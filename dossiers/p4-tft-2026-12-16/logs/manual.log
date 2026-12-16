@@ -1,0 +1,8 @@
+ 30.72 rst:0x1 (POWERON),boot:0x307 (DOWNLOAD(USB/UART0/SPI))
+Traceback (most recent call last):
+  File "E:\tmp\meck-orbe-audit\manual.py", line 22, in <module>
+    line=re.sub(r'\x1b\[[0-9;]*m','',s.readline().decode('utf8','replace')).strip()
+                                     ~~~~~~~~~~^^
+  File "USER_HOME\.espressif\python_env\idf5.5_py3.14_env\Lib\site-packages\serial\serialwin32.py", line 295, in read
+    raise SerialException("GetOverlappedResult failed ({!r})".format(ctypes.WinError()))
+serial.serialutil.SerialException: GetOverlappedResult failed (PermissionError(13, 'Acc�s refus�.', None, 5))

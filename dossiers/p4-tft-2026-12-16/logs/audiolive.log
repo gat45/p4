@@ -1,0 +1,152 @@
+  0.01 I (340) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  0.01 I (345) hex_psram: BitMode      : 0x01 (X16 Mode)
+  0.01 I (349) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  0.02 I (354) hex_psram: DriveStrength: 0x00 (1/1)
+  0.02 I (358) MSPI Timing: Enter psram timing tuning
+  0.02 I (530) esp_psram: Found 32MB PSRAM device
+  0.18 I (530) esp_psram: Speed: 200MHz
+  0.19 I (531) hex_psram: psram CS IO is dedicated
+  0.58 I (1057) esp_psram: SPI SRAM memory test OK
+  0.74 I (1073) app_init: Project name:     dualmesh-launcher
+  0.74 I (1078) app_init: App version:      b18476e-dirty
+  0.77 I (1108) heap_init: Initializing. RAM available for dynamic allocation:
+  0.78 I (1114) heap_init: At 4FF19E00 len 000211C0 (132 KiB): RETENT_RAM
+  0.78 I (1120) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  0.79 I (1125) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  0.79 I (1131) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  0.80 I (1136) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  0.80 I (1141) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  0.83 I (1191) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  0.85 I (1192) main_task: Calling app_main()
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+  2.69 [launcher] screen=1 touch=1 sd=1 type=1
+  3.06 I (3551) main_task: Returned from app_main()
+Test instruction: boot1
+  3.43 slot0: t-display-p4  0.7.1-dirty
+  3.43 slot1: orbe_p4_tft  orbe-audio1
+  3.44 [launcher] verifying + switching to meshtastic...
+  3.49 [launcher] rebooting into meshtastic
+  3.83 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  3.83 Core0 Saved PC:0x4ff0a154
+  3.84 Core1 Saved PC:0x4ff04804
+  3.88 I (56) boot: Partition Table:
+  4.05 I (241) hex_psram: vendor id    : 0x0d (AP)
+  4.06 I (241) hex_psram: Latency      : 0x01 (Fixed)
+  4.06 I (242) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  4.07 I (242) hex_psram: dev id       : 0x03 (generation 4)
+  4.08 I (247) hex_psram: density      : 0x07 (256 Mbit)
+  4.08 I (251) hex_psram: good-die     : 0x06 (Pass)
+  4.08 I (255) hex_psram: SRF          : 0x02 (Slow Refresh)
+  4.09 I (260) hex_psram: BurstType    : 0x00 ( Wrap)
+  4.09 I (264) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  4.10 I (269) hex_psram: BitMode      : 0x01 (X16 Mode)
+  4.10 I (273) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  4.10 I (278) hex_psram: DriveStrength: 0x00 (1/1)
+  4.11 I (282) MSPI Timing: Enter psram timing tuning
+  4.11 I (459) esp_psram: Found 32MB PSRAM device
+  4.28 I (459) esp_psram: Speed: 200MHz
+  4.28 I (462) hex_psram: psram CS IO is dedicated
+  4.86 I (1158) esp_psram: SPI SRAM memory test OK
+  5.00 I (1174) app_init: Project name:     orbe_p4_tft
+  5.04 I (1178) app_init: App version:      orbe-audio1
+  5.05 I (1209) heap_init: Initializing. RAM available for dynamic allocation:
+  5.05 I (1215) heap_init: At 4FF2ABA0 len 00010420 (65 KiB): RETENT_RAM
+  5.05 I (1221) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  5.05 I (1226) heap_init: At 4FF42EE0 len 0005D120 (372 KiB): RAM
+  5.06 I (1232) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  5.06 I (1237) heap_init: At 3010007C len 00001F84 (7 KiB): SPM
+  5.07 I (1242) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  5.10 I (1271) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  5.11 I (1279) main_task: Calling app_main()
+  5.11 I (1292) orbe: brain restored=1
+  5.11 I (1294) orbe: world restored
+  5.48 I (1670) hi8561: panel_hi8561 display on
+  5.49 I (1793) orbe_audio: ES8311 id=8311
+  5.62 I (1829) orbe_audio: ready 16kHz, tap BOOT for tones, hold for mic
+ 10.54 I (6740) orbe: n=200 spikes=1010 growth=0 render_us=49920 ram=468707 psram=31764192 world_scored=40
+ 15.46 I (11741) orbe: n=200 spikes=1001 growth=0 render_us=50338 ram=468707 psram=31764192 world_scored=90
+ 20.46 I (16734) orbe: n=100 spikes=687 growth=0 render_us=43203 ram=468707 psram=31764192 world_scored=140
+ 25.45 I (21734) orbe: n=100 spikes=297 growth=0 render_us=43241 ram=468707 psram=31764192 world_scored=190
+ 30.46 I (26735) orbe: n=100 spikes=306 growth=0 render_us=44907 ram=468707 psram=31764192 world_scored=240
+ 35.45 I (31734) orbe: n=100 spikes=297 growth=0 render_us=43151 ram=468707 psram=31764192 world_scored=290
+ 40.45 I (36735) orbe: n=100 spikes=304 growth=0 render_us=44773 ram=468707 psram=31764192 world_scored=340
+ 45.46 I (41733) orbe: n=100 spikes=301 growth=0 render_us=42986 ram=468707 psram=31764192 world_scored=390
+ 50.46 I (46734) orbe: n=100 spikes=298 growth=0 render_us=43142 ram=468707 psram=31764192 world_scored=440
+ 55.46 I (51735) orbe: n=100 spikes=304 growth=0 render_us=44581 ram=468707 psram=31764192 world_scored=490
+ 60.45 I (56733) orbe: n=100 spikes=299 growth=0 render_us=42925 ram=468707 psram=31764192 world_scored=540
+ 65.45 I (61734) orbe: n=100 spikes=295 growth=0 render_us=42990 ram=468707 psram=31764192 world_scored=590
+ 70.46 I (66733) orbe: n=100 spikes=306 growth=0 render_us=42828 ram=468707 psram=31764192 world_scored=640
+ 75.45 I (71733) orbe: n=100 spikes=295 growth=0 render_us=42529 ram=468707 psram=31764192 world_scored=690
+ 80.44 I (76735) orbe: n=100 spikes=304 growth=0 render_us=44624 ram=468707 psram=31764192 world_scored=740
+ 85.45 I (81733) orbe: n=100 spikes=300 growth=0 render_us=42948 ram=468707 psram=31764192 world_scored=790
+ 90.46 I (86734) orbe: n=100 spikes=297 growth=0 render_us=43106 ram=468707 psram=31764192 world_scored=840
+ 95.45 I (91733) orbe: n=100 spikes=301 growth=0 render_us=42593 ram=468707 psram=31764192 world_scored=890
+100.45 I (96733) orbe: n=100 spikes=297 growth=0 render_us=42923 ram=468707 psram=31764192 world_scored=940
+105.45 I (101735) orbe: n=100 spikes=305 growth=0 render_us=44555 ram=468707 psram=31764192 world_scored=990
+110.46 I (106733) orbe: n=100 spikes=299 growth=0 render_us=42661 ram=468707 psram=31764192 world_scored=1040
+115.45 I (111733) orbe: n=100 spikes=297 growth=0 render_us=42723 ram=468707 psram=31764192 world_scored=1090
+120.46 I (116735) orbe: n=100 spikes=305 growth=0 render_us=44498 ram=468707 psram=31764192 world_scored=1140
+125.46 I (121733) orbe: n=100 spikes=293 growth=0 render_us=42876 ram=468707 psram=31764192 world_scored=1190
+130.46 I (126735) orbe: n=100 spikes=301 growth=0 render_us=44608 ram=468707 psram=31764192 world_scored=1240
+135.46 I (131734) orbe: n=100 spikes=301 growth=0 render_us=43017 ram=468707 psram=31764192 world_scored=1290
+140.46 I (136733) orbe: n=100 spikes=292 growth=0 render_us=42901 ram=468707 psram=31764192 world_scored=1340
+145.45 I (141735) orbe: n=100 spikes=304 growth=0 render_us=44467 ram=468707 psram=31764192 world_scored=1390
+150.46 I (146734) orbe: n=100 spikes=299 growth=0 render_us=43272 ram=468707 psram=31764192 world_scored=1440
+155.46 I (151735) orbe: n=100 spikes=294 growth=0 render_us=44660 ram=468707 psram=31764192 world_scored=1490
+160.45 I (156733) orbe: n=100 spikes=301 growth=0 render_us=42856 ram=468707 psram=31764192 world_scored=1540
+165.45 I (161733) orbe: n=100 spikes=294 growth=0 render_us=42922 ram=468707 psram=31764192 world_scored=1590
+170.46 I (166735) orbe: n=100 spikes=306 growth=0 render_us=44861 ram=468707 psram=31764192 world_scored=1640
+175.45 I (171733) orbe: n=100 spikes=296 growth=0 render_us=42976 ram=468707 psram=31764192 world_scored=1690
+180.44 I (176734) orbe: n=100 spikes=296 growth=0 render_us=43058 ram=468707 psram=31764192 world_scored=1740
+185.46 I (181733) orbe: n=100 spikes=307 growth=0 render_us=42864 ram=468707 psram=31764192 world_scored=1790
+190.46 I (186733) orbe: n=100 spikes=297 growth=0 render_us=42925 ram=468707 psram=31764192 world_scored=1840
+195.45 I (191735) orbe: n=100 spikes=300 growth=0 render_us=44726 ram=468707 psram=31764192 world_scored=1890
+200.46 I (196734) orbe: n=100 spikes=300 growth=0 render_us=43256 ram=468707 psram=31764192 world_scored=1940
+205.45 I (201733) orbe: n=100 spikes=295 growth=0 render_us=42931 ram=468707 psram=31764192 world_scored=1990
+210.44 I (206733) orbe: n=100 spikes=309 growth=0 render_us=42917 ram=468707 psram=31764192 world_scored=2040
+215.46 I (211733) orbe: n=100 spikes=293 growth=0 render_us=42939 ram=468707 psram=31764192 world_scored=2090
+220.44 I (216736) orbe: n=100 spikes=303 growth=0 render_us=45039 ram=468707 psram=31764192 world_scored=2140
+223.00 I (219343) orbe: n=200 spikes=169 growth=1 render_us=52814 ram=468707 psram=31764192 world_scored=2166
+225.43 I (221740) orbe: n=200 spikes=481 growth=0 render_us=49785 ram=468707 psram=31764192 world_scored=2190
+230.45 I (226740) orbe: n=200 spikes=942 growth=0 render_us=49667 ram=468707 psram=31764192 world_scored=2240

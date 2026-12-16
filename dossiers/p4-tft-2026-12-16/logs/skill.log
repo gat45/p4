@@ -1,0 +1,18 @@
+{
+  "out": "report",
+  "mode": "offline",
+  "stats": {
+    "total": 12,
+    "par_statut": {
+      "NOT_YET_INSPECTED": 12
+    },
+    "par_domaine": {
+      "github.com": 11,
+      "espressif.github.io": 1
+    }
+  },
+  "files": 18,
+  "missing_optional": [
+    "url-status.jsonl"
+  ]
+}

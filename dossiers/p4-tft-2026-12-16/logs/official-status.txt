@@ -1,0 +1,17 @@
+  0.58 I (1021) esp_psram: SPI SRAM memory test OK
+  0.76 I (1042) app_init: App version:      b18476e-dirty
+  2.69 [launcher] screen=1 touch=1 sd=1 type=1
+  6.57 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  8.15 I (1716) esp_psram: SPI SRAM memory test OK
+  8.30 I (1730) app_init: App version:      0.7.1-dirty
+ 11.34 esp32c6 init success
+ 20.24 sx1262 begin success
+ 20.48 meck_app_init: applied prefs to radio: 869.618 MHz, BW=62.5 kHz, SF8, CR=8, TX=14 dBm
+ 20.61 meck_app_init: WiFi companion OFF (pref)
+ 20.62 meck_task: started
+ 22.25 MeckUI: home screen loaded
+Verifying 0xf3390 (996240) bytes @ 0x00000000 in flash against dualmeshv1-launcher-merged.bin...
+-- verify OK (digest matched)
+Verifying 0x63d750 (6543184) bytes @ 0x00100000 in flash against v0.7.1-meck-tft.bin...
+-- verify OK (digest matched)
+Hard resetting via RTS pin...

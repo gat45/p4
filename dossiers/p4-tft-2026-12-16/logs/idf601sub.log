@@ -1,0 +1,105 @@
+Submodule 'components/bootloader/subproject/components/micro-ecc/micro-ecc' (https://github.com/kmackay/micro-ecc.git) registered for path 'components/bootloader/subproject/components/micro-ecc/micro-ecc'
+Submodule 'components/bt/controller/lib_esp32' (https://github.com/espressif/esp32-bt-lib.git) registered for path 'components/bt/controller/lib_esp32'
+Submodule 'components/bt/controller/lib_esp32c2/esp32c2-bt-lib' (https://github.com/espressif/esp32c2-bt-lib.git) registered for path 'components/bt/controller/lib_esp32c2/esp32c2-bt-lib'
+Submodule 'components/bt/controller/lib_esp32c3_family' (https://github.com/espressif/esp32c3-bt-lib.git) registered for path 'components/bt/controller/lib_esp32c3_family'
+Submodule 'components/bt/controller/lib_esp32c5/esp32c5-bt-lib' (https://github.com/espressif/esp32c5-bt-lib.git) registered for path 'components/bt/controller/lib_esp32c5/esp32c5-bt-lib'
+Submodule 'components/bt/controller/lib_esp32c6/esp32c6-bt-lib' (https://github.com/espressif/esp32c6-bt-lib.git) registered for path 'components/bt/controller/lib_esp32c6/esp32c6-bt-lib'
+Submodule 'components/bt/controller/lib_esp32h2/esp32h2-bt-lib' (https://github.com/espressif/esp32h2-bt-lib.git) registered for path 'components/bt/controller/lib_esp32h2/esp32h2-bt-lib'
+Submodule 'components/bt/esp_ble_mesh/lib/lib' (https://github.com/espressif/esp-ble-mesh-lib.git) registered for path 'components/bt/esp_ble_mesh/lib/lib'
+Submodule 'components/bt/host/nimble/nimble' (https://github.com/espressif/esp-nimble.git) registered for path 'components/bt/host/nimble/nimble'
+Submodule 'components/cmock/CMock' (https://github.com/ThrowTheSwitch/CMock.git) registered for path 'components/cmock/CMock'
+Submodule 'components/esp_coex/lib' (https://github.com/espressif/esp-coex-lib.git) registered for path 'components/esp_coex/lib'
+Submodule 'components/esp_phy/lib' (https://github.com/espressif/esp-phy-lib.git) registered for path 'components/esp_phy/lib'
+Submodule 'components/esp_wifi/lib' (https://github.com/espressif/esp32-wifi-lib.git) registered for path 'components/esp_wifi/lib'
+Submodule 'components/heap/tlsf' (https://github.com/espressif/tlsf.git) registered for path 'components/heap/tlsf'
+Submodule 'components/lwip/lwip' (https://github.com/espressif/esp-lwip.git) registered for path 'components/lwip/lwip'
+Submodule 'components/mbedtls/mbedtls' (https://github.com/espressif/mbedtls.git) registered for path 'components/mbedtls/mbedtls'
+Submodule 'components/openthread/lib' (https://github.com/espressif/esp-thread-lib.git) registered for path 'components/openthread/lib'
+Submodule 'components/openthread/openthread' (https://github.com/espressif/openthread.git) registered for path 'components/openthread/openthread'
+Submodule 'components/protobuf-c/protobuf-c' (https://github.com/protobuf-c/protobuf-c.git) registered for path 'components/protobuf-c/protobuf-c'
+Submodule 'components/spiffs/spiffs' (https://github.com/pellepl/spiffs.git) registered for path 'components/spiffs/spiffs'
+Submodule 'components/unity/unity' (https://github.com/ThrowTheSwitch/Unity.git) registered for path 'components/unity/unity'
+Cloning into 'E:/tmp/idf601/components/bootloader/subproject/components/micro-ecc/micro-ecc'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32c2/esp32c2-bt-lib'...
+Cloning into 'E:/tmp/idf601/components/bt/host/nimble/nimble'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32c3_family'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32c5/esp32c5-bt-lib'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32c6/esp32c6-bt-lib'...
+Cloning into 'E:/tmp/idf601/components/bt/controller/lib_esp32h2/esp32h2-bt-lib'...
+Cloning into 'E:/tmp/idf601/components/bt/esp_ble_mesh/lib/lib'...
+Cloning into 'E:/tmp/idf601/components/cmock/CMock'...
+Cloning into 'E:/tmp/idf601/components/heap/tlsf'...
+Cloning into 'E:/tmp/idf601/components/esp_coex/lib'...
+Cloning into 'E:/tmp/idf601/components/openthread/lib'...
+Cloning into 'E:/tmp/idf601/components/esp_phy/lib'...
+Cloning into 'E:/tmp/idf601/components/lwip/lwip'...
+Cloning into 'E:/tmp/idf601/components/mbedtls/mbedtls'...
+Cloning into 'E:/tmp/idf601/components/unity/unity'...
+Cloning into 'E:/tmp/idf601/components/protobuf-c/protobuf-c'...
+Cloning into 'E:/tmp/idf601/components/spiffs/spiffs'...
+Cloning into 'E:/tmp/idf601/components/esp_wifi/lib'...
+Cloning into 'E:/tmp/idf601/components/openthread/openthread'...
+From https://github.com/kmackay/micro-ecc
+ * branch            24c60e243580c7868f4334a1ba3123481fe1aa48 -> FETCH_HEAD
+Submodule path 'components/bootloader/subproject/components/micro-ecc/micro-ecc': checked out '24c60e243580c7868f4334a1ba3123481fe1aa48'
+From https://github.com/espressif/esp32-bt-lib
+ * branch            6a3c709f402f5a39a056a2097f3997dc4b8436cd -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32': checked out '6a3c709f402f5a39a056a2097f3997dc4b8436cd'
+From https://github.com/espressif/esp32c2-bt-lib
+ * branch            a1e63f9079c48dbb01033f7930ba09f9336ea6ca -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32c2/esp32c2-bt-lib': checked out 'a1e63f9079c48dbb01033f7930ba09f9336ea6ca'
+From https://github.com/espressif/esp32c3-bt-lib
+ * branch            ebd6043a8e3c3bbde45ee483895303b9c1229ab5 -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32c3_family': checked out 'ebd6043a8e3c3bbde45ee483895303b9c1229ab5'
+From https://github.com/espressif/esp32c5-bt-lib
+ * branch            f88aef88a6e5a52528646be7fe652241681f6dd4 -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32c5/esp32c5-bt-lib': checked out 'f88aef88a6e5a52528646be7fe652241681f6dd4'
+From https://github.com/espressif/esp32c6-bt-lib
+ * branch            fb39226f5146c8d7483c85235eb8fd9e30b95146 -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32c6/esp32c6-bt-lib': checked out 'fb39226f5146c8d7483c85235eb8fd9e30b95146'
+From https://github.com/espressif/esp32h2-bt-lib
+ * branch            747bb45fa89b851bb416ec11359538664cdbb7bc -> FETCH_HEAD
+Submodule path 'components/bt/controller/lib_esp32h2/esp32h2-bt-lib': checked out '747bb45fa89b851bb416ec11359538664cdbb7bc'
+From https://github.com/espressif/esp-ble-mesh-lib
+ * branch            e44762384ed104a0ebc78f134eeba5f3ab648ddc -> FETCH_HEAD
+Submodule path 'components/bt/esp_ble_mesh/lib/lib': checked out 'e44762384ed104a0ebc78f134eeba5f3ab648ddc'
+From https://github.com/espressif/esp-nimble
+ * branch            7075927f97c648af650a288e94a8c80dd7f00c27 -> FETCH_HEAD
+Submodule path 'components/bt/host/nimble/nimble': checked out '7075927f97c648af650a288e94a8c80dd7f00c27'
+From https://github.com/ThrowTheSwitch/CMock
+ * branch            eeecc49ce8af123cf8ad40efdb9673e37b56230f -> FETCH_HEAD
+Submodule path 'components/cmock/CMock': checked out 'eeecc49ce8af123cf8ad40efdb9673e37b56230f'
+From https://github.com/espressif/esp-coex-lib
+ * branch            28761900446e46452e252c46092f54ec52fb4707 -> FETCH_HEAD
+Submodule path 'components/esp_coex/lib': checked out '28761900446e46452e252c46092f54ec52fb4707'
+From https://github.com/espressif/esp-phy-lib
+ * branch            ac744ff2c5c39c63f8cdd503d4074905647fdbb6 -> FETCH_HEAD
+Submodule path 'components/esp_phy/lib': checked out 'ac744ff2c5c39c63f8cdd503d4074905647fdbb6'
+From https://github.com/espressif/esp32-wifi-lib
+ * branch            cd66d383a2634e2c7a1998a7d82c5ea41074c5af -> FETCH_HEAD
+Submodule path 'components/esp_wifi/lib': checked out 'cd66d383a2634e2c7a1998a7d82c5ea41074c5af'
+From https://github.com/espressif/tlsf
+ * branch            2867f6883a12920b1969ff9624c0ab0e4185c2ce -> FETCH_HEAD
+Submodule path 'components/heap/tlsf': checked out '2867f6883a12920b1969ff9624c0ab0e4185c2ce'
+From https://github.com/espressif/esp-lwip
+ * branch            fd432e4ee2cfb7f7f1c7eb7227e0173412e7b84e -> FETCH_HEAD
+Submodule path 'components/lwip/lwip': checked out 'fd432e4ee2cfb7f7f1c7eb7227e0173412e7b84e'
+From https://github.com/espressif/mbedtls
+ * branch            582ff482038db6e4010dbf6f943d97b05ad06ea5 -> FETCH_HEAD
+Submodule path 'components/mbedtls/mbedtls': checked out '582ff482038db6e4010dbf6f943d97b05ad06ea5'
+From https://github.com/espressif/esp-thread-lib
+ * branch            c560c3c990560e60f835d1bb325e4be3e1cc2e57 -> FETCH_HEAD
+Submodule path 'components/openthread/lib': checked out 'c560c3c990560e60f835d1bb325e4be3e1cc2e57'
+From https://github.com/espressif/openthread
+ * branch            9b887f6bd1437170fc9bcb726f32185ccb3cb841 -> FETCH_HEAD
+Submodule path 'components/openthread/openthread': checked out '9b887f6bd1437170fc9bcb726f32185ccb3cb841'
+From https://github.com/protobuf-c/protobuf-c
+ * branch            abc67a11c6db271bedbb9f58be85d6f4e2ea8389 -> FETCH_HEAD
+Submodule path 'components/protobuf-c/protobuf-c': checked out 'abc67a11c6db271bedbb9f58be85d6f4e2ea8389'
+From https://github.com/pellepl/spiffs
+ * branch            ad902cadceb39d0825a97e25ecb5867641f606ba -> FETCH_HEAD
+Submodule path 'components/spiffs/spiffs': checked out 'ad902cadceb39d0825a97e25ecb5867641f606ba'
+From https://github.com/ThrowTheSwitch/Unity
+ * branch            bf560290f6020737eafaa8b5cbd2177c3956c03f -> FETCH_HEAD
+Submodule path 'components/unity/unity': checked out 'bf560290f6020737eafaa8b5cbd2177c3956c03f'

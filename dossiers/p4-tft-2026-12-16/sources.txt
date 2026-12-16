@@ -1,0 +1,11 @@
+https://github.com/waelsamy/muse-gadget-sdk/blob/71560bac887bfdbf1c063daebd99d72560bc2a58/esp32/components/muse/boards/board_waveshare_p4_4b.c
+https://github.com/waelsamy/muse-gadget-sdk/blob/71560bac887bfdbf1c063daebd99d72560bc2a58/esp32/devices/sdkconfig.muse-waveshare-p4-86
+https://github.com/irol765/muse-gadget-sdk/blob/81308fc09b372f602346a9ab7aaa3d5c2907b4d7/linux/src/musegadget/p4_loop.py
+https://github.com/HarryNN0814/muse-gadget-sdk/blob/1e448e1b183d9f2cc4c5896a4c6778554bb06b93/esp32/devices/boardp4c6-vn.md
+https://github.com/HarryNN0814/muse-gadget-sdk/blob/1e448e1b183d9f2cc4c5896a4c6778554bb06b93/esp32/components/muse/boards/board_p4r_lcd43.c
+https://github.com/HarryNN0814/muse-gadget-sdk/blob/1e448e1b183d9f2cc4c5896a4c6778554bb06b93/esp32/devices/sdkconfig.muse-p4r-lcd43
+https://github.com/menemy/muse-gadget-sdk/blob/c1e91b3f8ff7df602813cb32ad32d199007e27d1/esp32/devices/waveshare-p4-lcd35.md
+https://github.com/Kevincoooool/muse-gadget-sdk/blob/9049d477aecf61b6207a2cb480a7700f4d5723ef/esp32/devices/ksdiy-p4xc5.md
+https://github.com/facebookincubator/muse-gadget-sdk/pull/52
+https://github.com/facebookincubator/muse-gadget-sdk/pull/191
+https://github.com/pelgraine/Meck-P4/blob/6034ffa69de65f69433ae380f08d7cd0ae122f02/README.md

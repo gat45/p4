@@ -1,0 +1,32 @@
+import hashlib, json, struct, subprocess, sys
+from pathlib import Path
+root = Path(__file__).resolve().parent.parent
+b = root / "meck-build"
+out = root / "meck-orbe-release"
+cfg = (b/"config/sdkconfig.h").read_text()
+for x in ["SCREEN_TYPE_HI8561","MECK_RADIO_SX1262","BOARD_TYPE_T_DISPLAY_P4_KEYBOARD","EXAMPLE_BUILD_LVGL_9_UI","BT_NIMBLE_ENABLED","ESP_HOSTED_ENABLE_BT_NIMBLE","SLAVE_IDF_TARGET_ESP32C6","LV_USE_CANVAS"]:
+    assert "#define CONFIG_"+x+" 1\n" in cfg, x
+for x in ["SCREEN_TYPE_RM69A10","MECK_RADIO_LR2021"]:
+    assert "#define CONFIG_"+x+" " not in cfg
+flash=json.loads((b/"flasher_args.json").read_text())
+assert set(flash["flash_files"])=={"0x2000","0x8000","0x10000"}
+app=(b/flash["app"]["file"]).read_bytes()
+assert app[0]==233 and struct.unpack_from("<H",app,12)[0]==18
+assert app[32:36]==bytes.fromhex("3254cdab")
+assert hashlib.sha256(app[:-32]).digest()==app[-32:]
+assert len(app)<=0xAC0000 and len(app)>0x3A0000
+print("App",len(app),"free slot0",0xAC0000-len(app),"excess slot1",len(app)-0x3A0000)
+stem="Meck-Orbe-TFT-HI8561-SX1262-K270-BLE"
+merged=out/(stem+"-merged.bin")
+subprocess.run([sys.executable,"-m","esptool","--chip","esp32p4","merge_bin","-o",str(merged),*flash["write_flash_args"],*[w for pair in flash["flash_files"].items() for w in pair]],cwd=b,check=True)
+raw=merged.read_bytes()
+assert raw[0x10000:]==app and raw[0x8000:0x8002]==b"\xaa\x50"
+assert raw[0x2000]==233
+(out/(stem+"-app.bin")).write_bytes(app)
+for p in [merged,out/(stem+"-app.bin")]:
+ print(p.name,p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C",str(b/"t-display-p4.elf")]).decode(errors="replace").splitlines()
+for name in ["meck_orbe_page_create","mesh::Dispatcher::loop","P4SX1262Radio::","meck_task","lvgl_ui_task"]:
+ found=[s for s in symbols if name in s]
+ print(name,len(found),found[:1])
+ assert found,name

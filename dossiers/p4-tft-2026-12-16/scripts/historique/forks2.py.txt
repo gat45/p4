@@ -1,0 +1,28 @@
+import json,re,hashlib,datetime,concurrent.futures as cf,urllib.request as u,urllib.parse as p,pathlib as l
+d=l.Path("forks-p4-"+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));d.mkdir()
+(d/'evidence').mkdir();(d/'state').mkdir()
+print(d,flush=True)
+rows=json.load(open("muse-inventory.json"))
+def get(url):
+ req=u.Request(url,headers={'User-Agent':'Muse-P4-compatibility'})
+ return u.urlopen(req,timeout=10).read()
+for kind,q in [('issues','repo:facebookincubator/muse-gadget-sdk P4'),('issues','repo:facebookincubator/muse-gadget-sdk HI8561'),('repositories','muse-gadget-sdk P4 fork:true'),('commits','"muse-gadget-sdk" "P4"'),('commits','"Muse" "T-Display-P4"')]:
+ url='https://api.github.com/search/'+kind+'?per_page=100&q='+p.quote(q)
+ try:
+  r=json.loads(get(url)); print(q,r['total_count'],flush=True)
+  out=[(x['html_url'],(x.get('title') or x.get('full_name') or x.get('commit',{}).get('message','')).splitlines()[0][:130]) for x in r['items']]
+  for x in out[:10]:print(x[0],ascii(x[1]),flush=True)
+  (d/(kind+str(len(list(d.glob('*.json'))))+'.json')).write_text(json.dumps([url,out]))
+ except Exception as e:print(e,flush=True)
+def scan(t):
+ r,f=t
+ url="https://raw.githubusercontent.com/"+r['full_name']+'/'+p.quote(r['default_branch'])+'/esp32/'+f
+ try:
+  b=get(url);h=hashlib.sha256(b).hexdigest()
+  (d/'evidence'/h).write_bytes(b)
+  lines=[(i,line.strip()[:170]) for i,line in enumerate(b.decode(errors='replace').splitlines(),1) if re.search(r'p4|hi8561|t.display.p4|1168',line,re.I)]
+  return [url,h,lines]
+ except Exception as e:return [url,str(e),[]]
+with cf.ThreadPoolExecutor(10) as pool, (d/'scan.jsonl').open('w') as w:
+ for x in pool.map(scan,[(r,f) for r in rows if r['pushed_at']>r['created_at'] for f in ('components/muse/CMakeLists.txt','tools/muse/board.sh')]):
+  print(json.dumps(x),file=w,flush=True)

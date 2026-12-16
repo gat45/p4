@@ -1,0 +1,12 @@
+import serial,time
+s=serial.Serial(None,115200,timeout=.1);s.port="COM4";s.dtr=s.rts=False;s.open()
+for mode in [(1,1),(0,1),(1,0),(0,0)]:
+ s.dtr=True;s.rts=True
+ time.sleep(.25)
+ s.reset_input_buffer()
+ s.dtr=mode[0];time.sleep(.12);s.rts=mode[1]
+ time.sleep(.7)
+ data=s.read(s.in_waiting)
+ print(mode,len(data),[line[:100] for line in data.splitlines() if b'boot:' in line or b'ESP-ROM:' in line or b'waiting for download' in line])
+ if b'SPI_FAST_FLASH_BOOT' in data or len(data)>600:break
+s.close()

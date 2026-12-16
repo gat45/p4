@@ -1,0 +1,793 @@
+  0.03 I (317) hex_psram: vendor id    : 0x0d (AP)
+  0.03 I (317) hex_psram: Latency      : 0x01 (Fixed)
+  0.04 I (317) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  0.05 I (318) hex_psram: dev id       : 0x03 (generation 4)
+  0.05 I (322) hex_psram: density      : 0x07 (256 Mbit)
+  0.05 I (327) hex_psram: good-die     : 0x06 (Pass)
+  0.06 I (331) hex_psram: SRF          : 0x02 (Slow Refresh)
+  0.06 I (336) hex_psram: BurstType    : 0x00 ( Wrap)
+  0.07 I (340) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  0.07 I (344) hex_psram: BitMode      : 0x01 (X16 Mode)
+  0.07 I (349) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  0.08 I (354) hex_psram: DriveStrength: 0x00 (1/1)
+  0.08 I (358) MSPI Timing: Enter psram timing tuning
+  0.09 I (530) esp_psram: Found 32MB PSRAM device
+  0.25 I (530) esp_psram: Speed: 200MHz
+  0.25 I (531) hex_psram: psram CS IO is dedicated
+  0.63 I (1044) esp_psram: SPI SRAM memory test OK
+  0.79 I (1060) app_init: Project name:     dualmesh-launcher
+  0.79 I (1065) app_init: App version:      ed47ef2-dirty
+  0.82 I (1095) heap_init: Initializing. RAM available for dynamic allocation:
+  0.83 I (1101) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+  0.83 I (1107) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  0.84 I (1112) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  0.84 I (1118) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  0.85 I (1123) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  0.85 I (1128) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  0.88 I (1179) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  0.99 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  1.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  1.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  1.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  1.05 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+  1.07 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+  1.66 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+  1.68 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+  1.70 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+  1.71 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  1.72 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+  1.74 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+  1.77 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  1.79 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  1.81 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  1.82 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  1.85 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+  1.86 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+  1.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+  1.90 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+  1.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+  1.93 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+  1.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+  1.96 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+  1.98 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+  2.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+  2.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+  2.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+  2.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+  2.06 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+  2.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+  2.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+  2.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+  2.12 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+  2.13 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+  2.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+  2.32 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+  2.34 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+  2.36 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+  2.37 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+  2.38 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+  2.40 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+  2.46 [launcher] screen=1 touch=1 sd=1 type=1
+  5.46 [launcher] verifying + switching to slot0...
+  6.13 [launcher] rebooting into slot0
+  6.46 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  6.52 I (56) boot: Partition Table:
+  7.60 I (1149) hex_psram: vendor id    : 0x0d (AP)
+  7.60 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+  7.61 I (1150) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  7.61 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+  7.62 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+  7.62 I (1160) hex_psram: good-die     : 0x06 (Pass)
+  7.63 I (1164) hex_psram: SRF          : 0x02 (Slow Refresh)
+  7.63 I (1169) hex_psram: BurstType    : 0x00 ( Wrap)
+  7.64 I (1173) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  7.64 I (1178) hex_psram: BitMode      : 0x01 (X16 Mode)
+  7.64 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  7.65 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+  7.83 I esp_psram: Found 32MB PSRAM device
+  7.83 I esp_psram: Speed: 200MHz
+  8.21 I (1820) mmu_psram: .rodata xip on psram
+  8.27 I (1936) mmu_psram: .text xip on psram
+  8.39 I (1937) hex_psram: psram CS IO is dedicated
+  8.59 I (2235) esp_psram: SPI SRAM memory test OK
+  8.71 I (2244) app_init: Project name:     t-display-p4
+  8.71 I (2249) app_init: App version:      v0.8-1-gf514930
+  8.74 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+  8.75 I (2285) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+  8.75 I (2290) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  8.76 I (2295) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+  8.76 I (2301) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+  8.77 I (2306) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+  8.78 I (2311) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+  8.80 I (2353) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  8.82 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+  8.84 W (2373) usb_phy: Using UTMI PHY instead of requested internal PHY
+  8.84 W (2373) tusb_desc: No Device descriptor provided, using default.
+  8.85 W (2383) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+  8.85 W (2393) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+  8.86 W (2393) tusb_desc: No Qulifier descriptor provided, using default.
+  8.86 W (2403) tusb_desc: No String descriptors provided, using default.
+  9.94 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  9.99 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 10.00 I (60) boot: Partition Table:
+ 10.23 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 10.24 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 10.24 I (305) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 10.25 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 10.25 I (310) hex_psram: density      : 0x07 (256 Mbit)
+ 10.25 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 10.26 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 10.27 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 10.27 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 10.28 I (332) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 10.28 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 10.28 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 10.29 I (346) MSPI Timing: Enter psram timing tuning
+ 10.29 I (518) esp_psram: Found 32MB PSRAM device
+ 10.45 I (518) esp_psram: Speed: 200MHz
+ 10.46 I (519) hex_psram: psram CS IO is dedicated
+ 10.83 I (1036) esp_psram: SPI SRAM memory test OK
+ 11.00 I (1052) app_init: Project name:     dualmesh-launcher
+ 11.00 I (1057) app_init: App version:      ed47ef2-dirty
+ 11.03 I (1087) heap_init: Initializing. RAM available for dynamic allocation:
+ 11.03 I (1093) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 11.04 I (1099) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 11.05 I (1104) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 11.05 I (1110) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 11.06 I (1115) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 11.06 I (1120) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 11.09 I (1170) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 11.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 11.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 11.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 11.24 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 11.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 11.27 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 11.87 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 11.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 11.90 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 11.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 11.93 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 11.95 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 11.98 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 12.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 12.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 12.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 12.06 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 12.07 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 12.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 12.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 12.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 12.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 12.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 12.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 12.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 12.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 12.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 12.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 12.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 12.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 12.28 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 12.29 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 12.31 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 12.33 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 12.34 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 12.51 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 12.53 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 12.55 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 12.56 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 12.58 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 12.59 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 12.61 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 12.67 [launcher] screen=1 touch=1 sd=1 type=1
+ 13.38 slot0: t-display-p4  v0.8-1-gf514930
+ 13.42 slot1: (empty)
+ 13.42 [launcher] verifying + switching to slot0...
+ 14.11 [launcher] rebooting into slot0
+ 14.44 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 14.50 I (56) boot: Partition Table:
+ 15.58 I (1150) hex_psram: vendor id    : 0x0d (AP)
+ 15.58 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 15.59 I (1150) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 15.60 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 15.60 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 15.60 I (1160) hex_psram: good-die     : 0x06 (Pass)
+ 15.61 I (1165) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 15.61 I (1169) hex_psram: BurstType    : 0x00 ( Wrap)
+ 15.62 I (1174) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 15.62 I (1178) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 15.62 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 15.63 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 15.81 I esp_psram: Found 32MB PSRAM device
+ 15.82 I esp_psram: Speed: 200MHz
+ 16.20 I (1820) mmu_psram: .rodata xip on psram
+ 16.25 I (1937) mmu_psram: .text xip on psram
+ 16.37 I (1937) hex_psram: psram CS IO is dedicated
+ 16.56 I (2235) esp_psram: SPI SRAM memory test OK
+ 16.69 I (2245) app_init: Project name:     t-display-p4
+ 16.69 I (2249) app_init: App version:      v0.8-1-gf514930
+ 16.72 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+ 16.73 I (2285) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 16.73 I (2291) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 16.74 I (2296) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 16.75 I (2301) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 16.75 I (2306) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 16.76 I (2312) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 16.78 I (2354) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 16.81 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 16.82 W (2374) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 16.82 W (2374) tusb_desc: No Device descriptor provided, using default.
+ 16.83 W (2384) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 16.83 W (2394) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 16.84 W (2394) tusb_desc: No Qulifier descriptor provided, using default.
+ 16.84 W (2404) tusb_desc: No String descriptors provided, using default.
+ 17.92 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 17.97 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 17.98 I (60) boot: Partition Table:
+ 18.21 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 18.22 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 18.22 I (305) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 18.23 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 18.23 I (311) hex_psram: density      : 0x07 (256 Mbit)
+ 18.24 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 18.24 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 18.25 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 18.25 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 18.26 I (333) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 18.26 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 18.26 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 18.27 I (346) MSPI Timing: Enter psram timing tuning
+ 18.27 I (518) esp_psram: Found 32MB PSRAM device
+ 18.43 I (518) esp_psram: Speed: 200MHz
+ 18.44 I (519) hex_psram: psram CS IO is dedicated
+ 18.82 I (1032) esp_psram: SPI SRAM memory test OK
+ 18.97 I (1048) app_init: Project name:     dualmesh-launcher
+ 18.98 I (1053) app_init: App version:      ed47ef2-dirty
+ 19.01 I (1083) heap_init: Initializing. RAM available for dynamic allocation:
+ 19.01 I (1089) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 19.02 I (1095) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 19.02 I (1100) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 19.03 I (1106) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 19.03 I (1111) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 19.04 I (1116) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 19.06 I (1166) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 19.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 19.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 19.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 19.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 19.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 19.25 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 19.85 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 19.86 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 19.88 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 19.90 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 19.91 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 19.92 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 19.96 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 19.97 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 19.99 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 20.00 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 20.04 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 20.05 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 20.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 20.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 20.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 20.12 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 20.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 20.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 20.16 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 20.18 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 20.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 20.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 20.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 20.24 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 20.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 20.27 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 20.29 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 20.30 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 20.32 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 20.49 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 20.51 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 20.52 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 20.54 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 20.55 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 20.57 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 20.59 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 20.65 [launcher] screen=1 touch=1 sd=1 type=1
+ 21.36 slot0: t-display-p4  v0.8-1-gf514930
+ 21.39 slot1: (empty)
+ 21.39 [launcher] verifying + switching to slot0...
+ 22.09 [launcher] rebooting into slot0
+ 22.42 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 22.48 I (56) boot: Partition Table:
+ 23.55 I (1149) hex_psram: vendor id    : 0x0d (AP)
+ 23.56 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 23.57 I (1150) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 23.57 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 23.58 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 23.58 I (1160) hex_psram: good-die     : 0x06 (Pass)
+ 23.58 I (1164) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 23.59 I (1169) hex_psram: BurstType    : 0x00 ( Wrap)
+ 23.59 I (1173) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 23.60 I (1178) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 23.60 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 23.61 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 23.79 I esp_psram: Found 32MB PSRAM device
+ 23.79 I esp_psram: Speed: 200MHz
+ 24.17 I (1819) mmu_psram: .rodata xip on psram
+ 24.23 I (1936) mmu_psram: .text xip on psram
+ 24.35 I (1937) hex_psram: psram CS IO is dedicated
+ 24.55 I (2234) esp_psram: SPI SRAM memory test OK
+ 24.67 I (2244) app_init: Project name:     t-display-p4
+ 24.67 I (2249) app_init: App version:      v0.8-1-gf514930
+ 24.70 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+ 24.70 I (2285) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 24.71 I (2290) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 24.72 I (2295) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 24.72 I (2301) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 24.73 I (2306) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 24.73 I (2311) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 24.75 I (2353) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 24.78 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 24.79 W (2373) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 24.80 W (2373) tusb_desc: No Device descriptor provided, using default.
+ 24.80 W (2383) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 24.81 W (2393) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 24.81 W (2393) tusb_desc: No Qulifier descriptor provided, using default.
+ 24.82 W (2403) tusb_desc: No String descriptors provided, using default.
+ 25.90 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 25.95 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 25.96 I (60) boot: Partition Table:
+ 26.19 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 26.19 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 26.20 I (306) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 26.21 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 26.21 I (311) hex_psram: density      : 0x07 (256 Mbit)
+ 26.21 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 26.22 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 26.22 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 26.23 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 26.23 I (333) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 26.23 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 26.24 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 26.24 I (346) MSPI Timing: Enter psram timing tuning
+ 26.25 I (518) esp_psram: Found 32MB PSRAM device
+ 26.41 I (518) esp_psram: Speed: 200MHz
+ 26.41 I (519) hex_psram: psram CS IO is dedicated
+ 26.79 I (1036) esp_psram: SPI SRAM memory test OK
+ 26.95 I (1052) app_init: Project name:     dualmesh-launcher
+ 26.96 I (1057) app_init: App version:      ed47ef2-dirty
+ 26.99 I (1086) heap_init: Initializing. RAM available for dynamic allocation:
+ 26.99 I (1093) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 27.00 I (1099) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 27.00 I (1104) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 27.01 I (1109) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 27.01 I (1115) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 27.02 I (1120) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 27.04 I (1170) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 27.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 27.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 27.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 27.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 27.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 27.23 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 27.83 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 27.84 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 27.86 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 27.88 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 27.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 27.90 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 27.94 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 27.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 27.97 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 27.98 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 28.02 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 28.03 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 28.05 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 28.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 28.08 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 28.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 28.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 28.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 28.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 28.16 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 28.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 28.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 28.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 28.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 28.24 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 28.25 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 28.27 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 28.28 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 28.30 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 28.47 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 28.49 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 28.50 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 28.52 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 28.53 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 28.55 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 28.57 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 28.63 [launcher] screen=1 touch=1 sd=1 type=1
+ 29.34 slot0: t-display-p4  v0.8-1-gf514930
+ 29.37 slot1: (empty)
+ 29.37 [launcher] verifying + switching to slot0...
+ 30.07 [launcher] rebooting into slot0
+ 30.40 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 30.46 I (56) boot: Partition Table:
+ 31.53 I (1150) hex_psram: vendor id    : 0x0d (AP)
+ 31.54 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 31.55 I (1150) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 31.55 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 31.56 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 31.56 I (1161) hex_psram: good-die     : 0x06 (Pass)
+ 31.56 I (1165) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 31.57 I (1170) hex_psram: BurstType    : 0x00 ( Wrap)
+ 31.57 I (1174) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 31.58 I (1178) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 31.58 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 31.59 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 31.77 I esp_psram: Found 32MB PSRAM device
+ 31.77 I esp_psram: Speed: 200MHz
+ 32.14 I (1820) mmu_psram: .rodata xip on psram
+ 32.21 I (1937) mmu_psram: .text xip on psram
+ 32.33 I (1937) hex_psram: psram CS IO is dedicated
+ 32.52 I (2237) esp_psram: SPI SRAM memory test OK
+ 32.65 I (2247) app_init: Project name:     t-display-p4
+ 32.65 I (2251) app_init: App version:      v0.8-1-gf514930
+ 32.68 I (2281) heap_init: Initializing. RAM available for dynamic allocation:
+ 32.69 I (2288) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 32.69 I (2293) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 32.70 I (2298) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 32.70 I (2304) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 32.71 I (2309) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 32.72 I (2314) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 32.74 I (2356) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 32.76 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 32.77 W (2376) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 32.78 W (2376) tusb_desc: No Device descriptor provided, using default.
+ 32.79 W (2386) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 32.79 W (2396) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 32.80 W (2396) tusb_desc: No Qulifier descriptor provided, using default.
+ 32.80 W (2406) tusb_desc: No String descriptors provided, using default.
+ 33.88 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 33.93 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 33.94 I (60) boot: Partition Table:
+ 34.17 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 34.18 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 34.18 I (306) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 34.19 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 34.19 I (311) hex_psram: density      : 0x07 (256 Mbit)
+ 34.19 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 34.20 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 34.21 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 34.21 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 34.22 I (333) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 34.22 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 34.22 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 34.23 I (346) MSPI Timing: Enter psram timing tuning
+ 34.23 I (518) esp_psram: Found 32MB PSRAM device
+ 34.39 I (519) esp_psram: Speed: 200MHz
+ 34.40 I (519) hex_psram: psram CS IO is dedicated
+ 34.78 I (1032) esp_psram: SPI SRAM memory test OK
+ 34.93 I (1048) app_init: Project name:     dualmesh-launcher
+ 34.94 I (1053) app_init: App version:      ed47ef2-dirty
+ 34.96 I (1083) heap_init: Initializing. RAM available for dynamic allocation:
+ 34.97 I (1089) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 34.98 I (1095) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 34.98 I (1100) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 34.99 I (1106) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 34.99 I (1111) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 35.00 I (1116) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 35.02 I (1167) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 35.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 35.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 35.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 35.18 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 35.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 35.21 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 35.81 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 35.82 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 35.84 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 35.86 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 35.87 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 35.88 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 35.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 35.93 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 35.95 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 35.96 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 35.99 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 36.01 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 36.03 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 36.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 36.06 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 36.08 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 36.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 36.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 36.12 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 36.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 36.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 36.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 36.18 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 36.20 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 36.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 36.23 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 36.24 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 36.26 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 36.27 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 36.45 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 36.47 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 36.48 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 36.50 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 36.51 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 36.53 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 36.54 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 36.61 [launcher] screen=1 touch=1 sd=1 type=1
+ 37.31 slot0: t-display-p4  v0.8-1-gf514930
+ 37.35 slot1: (empty)
+ 37.35 [launcher] verifying + switching to slot0...
+ 38.04 [launcher] rebooting into slot0
+ 38.38 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 38.44 I (56) boot: Partition Table:
+ 39.51 I (1150) hex_psram: vendor id    : 0x0d (AP)
+ 39.52 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 39.53 I (1150) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 39.53 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 39.54 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 39.54 I (1161) hex_psram: good-die     : 0x06 (Pass)
+ 39.54 I (1165) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 39.55 I (1170) hex_psram: BurstType    : 0x00 ( Wrap)
+ 39.55 I (1174) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 39.56 I (1178) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 39.56 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 39.56 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 39.75 I esp_psram: Found 32MB PSRAM device
+ 39.75 I esp_psram: Speed: 200MHz
+ 40.12 I (1820) mmu_psram: .rodata xip on psram
+ 40.19 I (1937) mmu_psram: .text xip on psram
+ 40.31 I (1937) hex_psram: psram CS IO is dedicated
+ 40.50 I (2235) esp_psram: SPI SRAM memory test OK
+ 40.63 I (2244) app_init: Project name:     t-display-p4
+ 40.63 I (2249) app_init: App version:      v0.8-1-gf514930
+ 40.66 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+ 40.66 I (2285) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 40.67 I (2290) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 40.68 I (2296) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 40.68 I (2301) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 40.69 I (2306) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 40.69 I (2312) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 40.71 I (2353) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 40.74 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 40.75 W (2373) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 40.76 W (2373) tusb_desc: No Device descriptor provided, using default.
+ 40.76 W (2383) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 40.77 W (2393) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 40.77 W (2393) tusb_desc: No Qulifier descriptor provided, using default.
+ 40.78 W (2403) tusb_desc: No String descriptors provided, using default.
+ 41.85 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 41.91 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 41.92 I (60) boot: Partition Table:
+ 42.15 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 42.15 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 42.16 I (306) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 42.16 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 42.17 I (311) hex_psram: density      : 0x07 (256 Mbit)
+ 42.17 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 42.18 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 42.18 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 42.19 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 42.19 I (333) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 42.19 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 42.20 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 42.20 I (346) MSPI Timing: Enter psram timing tuning
+ 42.21 I (518) esp_psram: Found 32MB PSRAM device
+ 42.37 I (519) esp_psram: Speed: 200MHz
+ 42.37 I (519) hex_psram: psram CS IO is dedicated
+ 42.75 I (1032) esp_psram: SPI SRAM memory test OK
+ 42.91 I (1048) app_init: Project name:     dualmesh-launcher
+ 42.91 I (1053) app_init: App version:      ed47ef2-dirty
+ 42.94 I (1083) heap_init: Initializing. RAM available for dynamic allocation:
+ 42.95 I (1089) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 42.95 I (1095) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 42.96 I (1100) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 42.96 I (1106) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 42.97 I (1111) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 42.97 I (1116) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 43.00 I (1167) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 43.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 43.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 43.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 43.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 43.17 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 43.19 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 43.78 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 43.80 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 43.82 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 43.83 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 43.85 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 43.86 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 43.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 43.91 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 43.93 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 43.94 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 43.97 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 43.98 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 44.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 44.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 44.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 44.06 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 44.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 44.08 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 44.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 44.12 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 44.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 44.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 44.16 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 44.18 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 44.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 44.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 44.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 44.24 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 44.25 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 44.43 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 44.44 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 44.46 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 44.48 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 44.49 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 44.51 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 44.52 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 44.58 [launcher] screen=1 touch=1 sd=1 type=1
+ 45.29 slot0: t-display-p4  v0.8-1-gf514930
+ 45.33 slot1: (empty)
+ 45.33 [launcher] verifying + switching to slot0...
+ 46.02 [launcher] rebooting into slot0
+ 46.35 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 46.41 I (56) boot: Partition Table:
+ 47.49 I (1150) hex_psram: vendor id    : 0x0d (AP)
+ 47.50 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 47.50 I (1151) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 47.51 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 47.51 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 47.52 I (1161) hex_psram: good-die     : 0x06 (Pass)
+ 47.52 I (1165) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 47.53 I (1170) hex_psram: BurstType    : 0x00 ( Wrap)
+ 47.53 I (1174) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 47.54 I (1179) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 47.54 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 47.54 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 47.72 I esp_psram: Found 32MB PSRAM device
+ 47.73 I esp_psram: Speed: 200MHz
+ 48.10 I (1820) mmu_psram: .rodata xip on psram
+ 48.17 I (1937) mmu_psram: .text xip on psram
+ 48.28 I (1937) hex_psram: psram CS IO is dedicated
+ 48.48 I (2235) esp_psram: SPI SRAM memory test OK
+ 48.60 I (2245) app_init: Project name:     t-display-p4
+ 48.60 I (2249) app_init: App version:      v0.8-1-gf514930
+ 48.64 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+ 48.64 I (2285) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 48.65 I (2291) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 48.65 I (2296) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 48.66 I (2301) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 48.66 I (2307) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 48.67 I (2312) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 48.69 I (2354) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 48.72 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 48.73 W (2374) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 48.73 W (2374) tusb_desc: No Device descriptor provided, using default.
+ 48.74 W (2384) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 48.75 W (2394) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 48.75 W (2394) tusb_desc: No Qulifier descriptor provided, using default.
+ 48.76 W (2404) tusb_desc: No String descriptors provided, using default.
+ 49.83 rst:0x7 (HP_SYS_HP_WDT_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 49.89 W (51) boot.esp32p4: CPU has been reset by WDT.
+ 49.89 I (60) boot: Partition Table:
+ 50.12 I (305) hex_psram: vendor id    : 0x0d (AP)
+ 50.13 I (305) hex_psram: Latency      : 0x01 (Fixed)
+ 50.14 I (306) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 50.14 I (306) hex_psram: dev id       : 0x03 (generation 4)
+ 50.15 I (311) hex_psram: density      : 0x07 (256 Mbit)
+ 50.15 I (315) hex_psram: good-die     : 0x06 (Pass)
+ 50.15 I (319) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 50.16 I (324) hex_psram: BurstType    : 0x00 ( Wrap)
+ 50.17 I (328) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 50.17 I (333) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 50.17 I (337) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 50.18 I (342) hex_psram: DriveStrength: 0x00 (1/1)
+ 50.18 I (346) MSPI Timing: Enter psram timing tuning
+ 50.18 I (518) esp_psram: Found 32MB PSRAM device
+ 50.35 I (518) esp_psram: Speed: 200MHz
+ 50.35 I (519) hex_psram: psram CS IO is dedicated
+ 50.73 I (1037) esp_psram: SPI SRAM memory test OK
+ 50.89 I (1053) app_init: Project name:     dualmesh-launcher
+ 50.90 I (1058) app_init: App version:      ed47ef2-dirty
+ 50.92 I (1088) heap_init: Initializing. RAM available for dynamic allocation:
+ 50.93 I (1094) heap_init: At 4FF19E10 len 000211B0 (132 KiB): RETENT_RAM
+ 50.94 I (1100) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 50.94 I (1105) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+ 50.95 I (1111) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+ 50.95 I (1116) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+ 50.96 I (1121) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+ 50.98 I (1172) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 51.09 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 51.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 51.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 51.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 51.15 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+ 51.17 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][941 line]: InitXl9535 success
+ 51.77 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+ 51.78 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+ 51.80 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+ 51.82 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 51.83 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+ 51.84 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1108 line]: InitSgm38121 success
+ 51.88 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 51.89 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 51.91 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 51.92 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 51.96 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+ 51.97 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][250 line]: Auto detected T-Display-P4 screen: hi8561
+ 51.99 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+ 52.01 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+ 52.02 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+ 52.04 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+ 52.05 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+ 52.07 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+ 52.08 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+ 52.10 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+ 52.11 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+ 52.13 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+ 52.14 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+ 52.16 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+ 52.18 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+ 52.19 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+ 52.21 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+ 52.22 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][38 line]: Get hi8561 id success (id: 0X8561)
+ 52.24 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1131 line]: InitHi8561 success
+ 52.41 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+ 52.43 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+ 52.44 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+ 52.46 [cpp_bus_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+ 52.47 [cpp_bus_driver log][Chip]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/hi8561_touch.cpp][40 line]: InitAddressInfo success
+ 52.49 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1150 line]: InitHi8561Touch success
+ 52.51 [lilygo_device_driver log][Info]->[USER_HOME/tdisplay-p4-dualmesh/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1172 line]: InitHi8561Backlight success
+ 52.57 [launcher] screen=1 touch=1 sd=1 type=1
+ 53.27 slot0: t-display-p4  v0.8-1-gf514930
+ 53.31 slot1: (empty)
+ 53.31 [launcher] verifying + switching to slot0...
+ 54.01 [launcher] rebooting into slot0
+ 54.34 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+ 54.40 I (56) boot: Partition Table:
+ 55.48 I (1150) hex_psram: vendor id    : 0x0d (AP)
+ 55.48 I (1150) hex_psram: Latency      : 0x01 (Fixed)
+ 55.49 I (1151) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+ 55.49 I (1151) hex_psram: dev id       : 0x03 (generation 4)
+ 55.50 I (1156) hex_psram: density      : 0x07 (256 Mbit)
+ 55.50 I (1161) hex_psram: good-die     : 0x06 (Pass)
+ 55.50 I (1165) hex_psram: SRF          : 0x02 (Slow Refresh)
+ 55.51 I (1170) hex_psram: BurstType    : 0x00 ( Wrap)
+ 55.52 I (1174) hex_psram: BurstLen     : 0x03 (2048 Byte)
+ 55.52 I (1179) hex_psram: BitMode      : 0x01 (X16 Mode)
+ 55.52 I (1183) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+ 55.53 I (1188) hex_psram: DriveStrength: 0x00 (1/1)
+ 55.71 I esp_psram: Found 32MB PSRAM device
+ 55.71 I esp_psram: Speed: 200MHz
+ 56.09 I (1820) mmu_psram: .rodata xip on psram
+ 56.15 I (1937) mmu_psram: .text xip on psram
+ 56.27 I (1937) hex_psram: psram CS IO is dedicated
+ 56.46 I (2235) esp_psram: SPI SRAM memory test OK
+ 56.59 I (2245) app_init: Project name:     t-display-p4
+ 56.59 I (2249) app_init: App version:      v0.8-1-gf514930
+ 56.62 I (2279) heap_init: Initializing. RAM available for dynamic allocation:
+ 56.63 I (2286) heap_init: At 4FF2A650 len 00010970 (66 KiB): RAM
+ 56.63 I (2291) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+ 56.64 I (2296) heap_init: At 4FF61410 len 0001EBF0 (122 KiB): RAM
+ 56.64 I (2302) heap_init: At 5010809C len 00007F64 (31 KiB): RTCRAM
+ 56.65 I (2307) heap_init: At 30100424 len 00001BDC (6 KiB): TCM
+ 56.65 I (2312) esp_psram: Adding pool of 19008K of PSRAM memory to heap allocator
+ 56.67 I (2354) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+ 56.70 Meck: DFS enabled (max=360 MHz, min=40 MHz, light_sleep=0)
+ 56.71 W (2374) usb_phy: Using UTMI PHY instead of requested internal PHY
+ 56.72 W (2374) tusb_desc: No Device descriptor provided, using default.
+ 56.72 W (2384) tusb_desc: No FullSpeed configuration descriptor provided, using default.
+ 56.73 W (2394) tusb_desc: No HighSpeed configuration descriptor provided, using default.
+ 56.74 W (2394) tusb_desc: No Qulifier descriptor provided, using default.
+ 56.74 W (2404) tusb_desc: No String descriptors provided, using default.

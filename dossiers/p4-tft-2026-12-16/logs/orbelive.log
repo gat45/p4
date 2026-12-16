@@ -1,0 +1,127 @@
+  0.01 I (321) hex_psram: density      : 0x07 (256 Mbit)
+  0.01 I (325) hex_psram: good-die     : 0x06 (Pass)
+  0.01 I (329) hex_psram: SRF          : 0x02 (Slow Refresh)
+  0.02 I (334) hex_psram: BurstType    : 0x00 ( Wrap)
+  0.02 I (338) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  0.03 I (343) hex_psram: BitMode      : 0x01 (X16 Mode)
+  0.03 I (347) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  0.03 I (352) hex_psram: DriveStrength: 0x00 (1/1)
+  0.04 I (356) MSPI Timing: Enter psram timing tuning
+  0.04 I (528) esp_psram: Found 32MB PSRAM device
+  0.20 I (529) esp_psram: Speed: 200MHz
+  0.21 I (529) hex_psram: psram CS IO is dedicated
+  0.59 I (1055) esp_psram: SPI SRAM memory test OK
+  0.76 I (1071) app_init: Project name:     dualmesh-launcher
+  0.76 I (1076) app_init: App version:      b18476e-dirty
+  0.79 I (1106) heap_init: Initializing. RAM available for dynamic allocation:
+  0.79 I (1112) heap_init: At 4FF19E00 len 000211C0 (132 KiB): RETENT_RAM
+  0.80 I (1118) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  0.81 I (1123) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  0.81 I (1129) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  0.82 I (1134) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+  0.82 I (1139) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  0.85 I (1190) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  0.87 I (1191) main_task: Calling app_main()
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+[redacted]
+  2.70 [launcher] screen=1 touch=1 sd=1 type=1
+  3.07 I (3546) main_task: Returned from app_main()
+Test instruction: boot1
+  3.44 slot0: t-display-p4  0.7.1-dirty
+  3.44 slot1: orbe_p4_tft  1
+  3.45 [launcher] verifying + switching to meshtastic...
+  3.50 [launcher] rebooting into meshtastic
+  3.83 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  3.84 Core0 Saved PC:0x4ff0a154
+  3.85 Core1 Saved PC:0x4ff04804
+  3.89 I (56) boot: Partition Table:
+  4.06 I (237) hex_psram: vendor id    : 0x0d (AP)
+  4.07 I (237) hex_psram: Latency      : 0x01 (Fixed)
+  4.07 I (238) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+  4.08 I (238) hex_psram: dev id       : 0x03 (generation 4)
+  4.08 I (243) hex_psram: density      : 0x07 (256 Mbit)
+  4.08 I (247) hex_psram: good-die     : 0x06 (Pass)
+  4.09 I (251) hex_psram: SRF          : 0x02 (Slow Refresh)
+  4.09 I (256) hex_psram: BurstType    : 0x00 ( Wrap)
+  4.10 I (260) hex_psram: BurstLen     : 0x03 (2048 Byte)
+  4.10 I (265) hex_psram: BitMode      : 0x01 (X16 Mode)
+  4.10 I (269) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+  4.11 I (274) hex_psram: DriveStrength: 0x00 (1/1)
+  4.12 I (278) MSPI Timing: Enter psram timing tuning
+  4.12 I (456) esp_psram: Found 32MB PSRAM device
+  4.28 I (456) esp_psram: Speed: 200MHz
+  4.29 I (458) hex_psram: psram CS IO is dedicated
+  4.86 I (1153) esp_psram: SPI SRAM memory test OK
+  5.01 I (1168) app_init: Project name:     orbe_p4_tft
+  5.01 I (1173) app_init: App version:      1
+  5.04 I (1202) heap_init: Initializing. RAM available for dynamic allocation:
+  5.05 I (1209) heap_init: At 4FF2A350 len 00010C70 (67 KiB): RETENT_RAM
+  5.05 I (1214) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  5.06 I (1220) heap_init: At 4FF423B0 len 0005DC50 (375 KiB): RAM
+  5.06 I (1225) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  5.07 I (1230) heap_init: At 3010007C len 00001F84 (7 KiB): SPM
+  5.07 I (1236) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  5.10 I (1265) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  5.11 I (1273) main_task: Calling app_main()
+  5.30 I (1660) hi8561: panel_hi8561 display on
+ 10.39 I (6721) orbe: n=100 spikes=291 growth=0 render_us=41885 ram=489087 psram=31765628 world_scored=40
+ 15.45 I (11723) orbe: n=100 spikes=288 growth=0 render_us=43455 ram=489087 psram=31765628 world_scored=90
+ 20.45 I (16722) orbe: n=100 spikes=294 growth=0 render_us=42141 ram=489087 psram=31765628 world_scored=140
+ 25.46 I (21722) orbe: n=100 spikes=292 growth=0 render_us=42044 ram=489087 psram=31765628 world_scored=190
+ 30.44 I (26724) orbe: n=100 spikes=294 growth=0 render_us=44057 ram=489087 psram=31765628 world_scored=240
+ 35.44 I (31721) orbe: n=100 spikes=289 growth=0 render_us=41705 ram=489087 psram=31765628 world_scored=290
+ 40.46 I (36723) orbe: n=100 spikes=289 growth=0 render_us=43935 ram=489087 psram=31765628 world_scored=340
+ 45.45 I (41721) orbe: n=100 spikes=299 growth=0 render_us=41925 ram=489087 psram=31765628 world_scored=390
+ 50.44 I (46722) orbe: n=100 spikes=288 growth=0 render_us=42209 ram=489087 psram=31765628 world_scored=440
+ 55.44 I (51723) orbe: n=100 spikes=297 growth=0 render_us=43891 ram=489087 psram=31765628 world_scored=490
+ 56.68 I (52932) orbe: n=200 spikes=80 growth=1 render_us=52301 ram=489087 psram=31765628 world_scored=502
+ 60.51 I (56729) orbe: n=200 spikes=737 growth=0 render_us=49514 ram=489087 psram=31765628 world_scored=540
+ 65.45 I (61729) orbe: n=200 spikes=918 growth=0 render_us=49528 ram=489087 psram=31765628 world_scored=590
+ 70.45 I (66722) orbe: n=100 spikes=797 growth=0 render_us=41987 ram=489087 psram=31765628 world_scored=640
+ 75.45 I (71722) orbe: n=100 spikes=287 growth=0 render_us=42131 ram=489087 psram=31765628 world_scored=690
+ 80.46 I (76724) orbe: n=100 spikes=294 growth=0 render_us=44152 ram=489087 psram=31765628 world_scored=740
+ 85.45 I (81722) orbe: n=100 spikes=297 growth=0 render_us=42535 ram=489087 psram=31765628 world_scored=790
+ 90.43 I (86722) orbe: n=100 spikes=287 growth=0 render_us=42143 ram=489087 psram=31765628 world_scored=840
+ 95.44 I (91722) orbe: n=100 spikes=296 growth=0 render_us=42070 ram=489087 psram=31765628 world_scored=890
+100.45 I (96722) orbe: n=100 spikes=286 growth=0 render_us=42273 ram=489087 psram=31765628 world_scored=940
+105.45 I (101724) orbe: n=100 spikes=296 growth=0 render_us=44281 ram=489087 psram=31765628 world_scored=990

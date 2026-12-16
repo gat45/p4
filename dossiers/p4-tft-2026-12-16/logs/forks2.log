@@ -1,0 +1,17 @@
+forks-p4-20261216-200330
+repo:facebookincubator/muse-gadget-sdk P4 22
+https://github.com/facebookincubator/muse-gadget-sdk/pull/52 'Add KSDIY P4XC5 Muse board support (ESP32-P4 + C5 Hosted).'
+https://github.com/facebookincubator/muse-gadget-sdk/issues/439 'Proposal: track internal RAM and flash per board on every PR with MemBrowse'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/717 'esp32: play avatar clips on boards with less free PSRAM, and keep them moving in voice calls'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/539 'esp32: software H.264 avatars on P4, pixel packs and S3 memory fixes'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/629 'esp32: move LVGL to 9.6.0, with less flash than 9.5'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/675 'esp32: fix live BLE audio credit floors and H.264 set memory checks'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/646 "esp32: fix the README's do-it-yourself setup steps"
+https://github.com/facebookincubator/muse-gadget-sdk/pull/766 'esp32: fix esp_lvgl_adapter 0.6.4 interrupt-mode touch read at build time'
+https://github.com/facebookincubator/muse-gadget-sdk/pull/647 "esp32: step LVGL's transform row walks in 32 bits"
+https://github.com/facebookincubator/muse-gadget-sdk/pull/462 'image_fetch: start each JPEG from a clean decoder state and bound its blocks'
+repo:facebookincubator/muse-gadget-sdk HI8561 0
+muse-gadget-sdk P4 fork:true 0
+"muse-gadget-sdk" "P4" 1
+[redacted]
+"Muse" "T-Display-P4" 0
