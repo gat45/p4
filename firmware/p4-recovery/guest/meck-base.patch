@@ -1,0 +1,58 @@
+diff --git a/components/meshcore/MeckDataStore.h b/components/meshcore/MeckDataStore.h
+index 119e720..e9e1238 100644
+--- a/components/meshcore/MeckDataStore.h
++++ b/components/meshcore/MeckDataStore.h
+@@ -337,9 +337,9 @@ public:
+     bool begin() {
+         esp_err_t err = nvs_flash_init();
+         if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-            ESP_LOGW(TAG, "NVS needs erase (err=0x%x), erasing...", err);
+-            ESP_ERROR_CHECK(nvs_flash_erase());
+-            err = nvs_flash_init();
++            // Launcher shares NVS. A recovery failure must not wipe its settings.
++            ESP_LOGE(TAG, "NVS unavailable (%s); preserving shared settings", esp_err_to_name(err));
++            return false;
+         }
+         if (err != ESP_OK) {
+             ESP_LOGE(TAG, "NVS flash init failed: 0x%x", err);
+diff --git a/components/meshcore/MeckUI.cpp b/components/meshcore/MeckUI.cpp
+index b4473f0..2e142d3 100644
+--- a/components/meshcore/MeckUI.cpp
++++ b/components/meshcore/MeckUI.cpp
+@@ -8906,8 +8906,12 @@ static void web_add_bookmark(const char *url) {
+
+ static void web_remove_bookmark(int idx) {
+     if (idx < 0 || idx >= g_web_bookmark_count) return;
+-    for (int j = idx; j < g_web_bookmark_count - 1; j++)
+-        strncpy(g_web_bookmarks[j], g_web_bookmarks[j+1], WEB_URL_STORE_LEN);
++    if (g_web_bookmark_count > WEB_MAX_BOOKMARKS) return;
++    const int following = g_web_bookmark_count - idx - 1;
++    if (following > 0) {
++        memmove(&g_web_bookmarks[idx], &g_web_bookmarks[idx+1],
++                (size_t)following * sizeof(g_web_bookmarks[0]));
++    }
+     g_web_bookmark_count--;
+     web_save_list(WEB_BOOKMARKS_FILE, g_web_bookmarks, g_web_bookmark_count);
+ }
+diff --git a/components/private_library/t_display_p4_driver.cpp b/components/private_library/t_display_p4_driver.cpp
+index 613ffc8..57be8c3 100644
+--- a/components/private_library/t_display_p4_driver.cpp
++++ b/components/private_library/t_display_p4_driver.cpp
+@@ -34,7 +34,7 @@ bool Mipi_Dsi_Init(uint8_t num_data_lanes, uint32_t lane_bit_rate_mbps, uint32_t
+         .bus_id = 0,
+         .num_data_lanes = num_data_lanes,
+         .phy_clk_src = MIPI_DSI_PHY_CLK_SRC_DEFAULT,
+-        .lane_bit_rate_mbps = lane_bit_rate_mbps,
++        .lane_bit_rate_mbps = static_cast<decltype(bus_config.lane_bit_rate_mbps)>(lane_bit_rate_mbps),
+     };
+
+     esp_err_t assert = esp_lcd_new_dsi_bus(&bus_config, &mipi_dsi_bus);
+@@ -60,7 +60,7 @@ bool Mipi_Dsi_Init(uint8_t num_data_lanes, uint32_t lane_bit_rate_mbps, uint32_t
+     esp_lcd_dpi_panel_config_t dpi_config = {
+         .virtual_channel = 0,
+         .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
+-        .dpi_clock_freq_mhz = dpi_clock_freq_mhz,
++        .dpi_clock_freq_mhz = static_cast<decltype(dpi_config.dpi_clock_freq_mhz)>(dpi_clock_freq_mhz),
+         .pixel_format = color_rgb_pixel_format,
+         .num_fbs = num_fbs,
+         .video_timing = {

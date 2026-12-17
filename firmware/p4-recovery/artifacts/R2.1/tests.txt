@@ -1,0 +1,137 @@
+Stock R2.1 + Meck WDT (ESP-EMU 1.6.0 WSL2)
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: factory only
+I (68) boot: Loaded app from partition at offset 0x20000
+I (306) app_init: App version:      0.2.1-tft
+R2: recovery entered
+rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: ticket consumed, guest once
+I (1051) boot: Loaded app from partition at offset 0x1a0000
+PASS Meck image selected, stopped before execution
+
+R2.1 test factory + synthetic guest (ESP-EMU 1.6.0 WSL2)
+cut1
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  CUT READY 1
+resume1
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  TEST progress Installation... 36
+  TEST progress Installation... 73
+  TEST progress Image verifiee. Demarrage manuel. 100
+  TEST verified
+PASS cut 1 bytes 0 verified after cold start
+cut2
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  CUT READY 2
+resume2
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  TEST progress Installation... 36
+  TEST progress Installation... 73
+  TEST progress Image verifiee. Demarrage manuel. 100
+  TEST verified
+PASS cut 2 bytes 0 verified after cold start
+cut3
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  CUT READY 3
+resume3
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  TEST progress Installation... 36
+  TEST progress Installation... 73
+  TEST progress Image verifiee. Demarrage manuel. 100
+  TEST verified
+PASS cut 3 bytes 65536 verified after cold start
+cut4
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  TEST progress Installation... 36
+  TEST progress Installation... 73
+  CUT READY 4
+resume4
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Deja installe 100
+  TEST verified
+PASS cut 4 bytes 177696 verified after cold start
+cut5
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Installation... 0
+  TEST progress Installation... 36
+  TEST progress Installation... 73
+  CUT READY 5
+resume5
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  TEST progress Deja installe 100
+  TEST verified
+PASS cut 5 bytes 177696 verified after cold start
+freeze
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: ticket consumed, guest once
+  R2 TEST pending
+  R2 TEST confirmed VALID
+  WDT TEST healthy 3000ms
+  WDT TEST frozen
+  E (5030) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+  E (5030) task_wdt:  - p4-guest-progress (CPU 0/1)
+  E (5030) task_wdt: Tasks currently running:
+  E (5030) task_wdt: CPU 0: IDLE0
+  E (5030) task_wdt: CPU 1: IDLE1
+  E (5030) task_wdt: Print CPU 0 (current core) registers
+  E (5030) task_wdt: Aborting.
+  E (5030) task_wdt: Print CPU 1 registers
+  Rebooting...
+  rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS confirmed guest freeze and return
+
+Host Meck WDT
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries
+
+Host legacy Meck
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

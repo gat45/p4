@@ -16,6 +16,8 @@ with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
     shutil.copytree(here.parent/'main',proj/'main',ignore=shutil.ignore_patterns('storage.hpp'))
     shutil.copytree(here.parent/'bootloader_components',proj/'bootloader_components')
     subprocess.run([sys.executable,str(here/'r2_images.py'),'catalog',str(guest),str(proj/'main/storage.hpp')],check=True)
+    if sys.argv[4:]==['--cuts']:
+        subprocess.run([sys.executable,str(here/'cut_build.py'),str(proj/'main'),str(guest)],check=True)
     item = next(c for c in json.loads((build/'compile_commands.json').read_text())
                 if Path(c['file']).name=='main.cpp' and Path(c['file']).parent.name=='main')
     compiler = item['command'].split(' -o ')[0]

@@ -28,9 +28,10 @@ const esp_partition_t *Active() {
   return app;
 }
 
-// Only the two reference build identities are candidates. Compare the digest
+// Only the reference build identities are candidates. Compare the digest
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
+    {7965552, "a27b38c769eeb74938825ec63fd6008764c9a19947b65c747a2b752e197e931b"}, // Meck 0.9.2 TFT WiFi + progress watchdog
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
     {810992, "86dbce3edea14ee94aee768ffdba03746e5c04d670775f2995b7cf81180b5f94"},
   };
@@ -240,7 +241,19 @@ bool Install(FILE *f, size_t size) {
     SetProgress("Sauvegarde impossible - application intacte",-1);
     return false;
   }
-  if (same) { SetProgress("Deja installe",100); return true; }
+  if (same) {
+    // Backup already revalidated the complete, allowlisted image. A reset
+    // between the last write and cleanup may have left a live restore record.
+    const auto *pending=Journal();
+    Record r{};
+    if (!pending || esp_partition_read(pending,0,&r,sizeof(r))!=ESP_OK ||
+        (RecordValid(r) && esp_partition_erase_range(pending,0,pending->size)!=ESP_OK)) {
+      SetProgress("Journal a controler",-1);
+      return false;
+    }
+    SetProgress("Deja installe",100);
+    return true;
+  }
   esp_ota_handle_t handle;
   SetProgress("Installation...",0);
   if (esp_ota_begin(part,size,&handle) != ESP_OK) {

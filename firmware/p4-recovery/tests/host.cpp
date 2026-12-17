@@ -26,7 +26,10 @@ int main(int argc,char**argv){
  esp_partition_erase_range(&journal,0,4096); // test fixture reset
  assert(!erases);
  assert(apply(m) && !boots && Boot());
+ uint8_t stale[32]={1};
+ assert(ArmRestore(stale));
  assert(apply(m) && erases==1);
+ for(size_t i=0;i<journal.size;i++) assert(flash[journal.address+i]==255);
  tear=true; assert(!Boot()); tear=false;
  ticket.address+=4096;assert(!Boot());ticket.address-=4096;
  fs::copy_file(j,"bad.bin");
@@ -43,7 +46,13 @@ int main(int argc,char**argv){
  mbedtls_sha256(v.data(),v.size()-32,v.data()+v.size()-32,0);
  std::ofstream("bad.bin",std::ios::binary).write((char*)v.data(),v.size());
  assert(!apply("bad.bin") && erases==1);
- std::string tmp=std::string("save-")+catalog[0].hex+".bin.tmp";
+ std::string digest;
+ for(size_t i=0;i<32;i++){
+   char hex[3];
+   snprintf(hex,sizeof(hex),"%02x",flash[slot.address+fs::file_size(m)-32+i]);
+   digest+=hex;
+ }
+ std::string tmp=std::string("save-")+digest+".bin.tmp";
  std::ofstream(tmp)<<"keep";
  assert(!apply(j) && erases==1 && fs::file_size(tmp)==4);
  fs::remove(tmp);
