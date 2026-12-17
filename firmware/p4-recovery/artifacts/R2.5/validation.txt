@@ -1,0 +1,62 @@
+tap
+R2: factory only
+R2: recovery entered
+TOUCH migration stage=0 x=269 y=833
+TOUCH release stage=0 duration=116
+TOUCH migration short ignored
+TOUCH migration stage=1 x=269 y=833
+cut
+R2: factory only
+R2: recovery entered
+TOUCH migration stage=0 x=269 y=833
+TOUCH release stage=0 duration=116
+TOUCH migration short ignored
+TOUCH migration stage=1 x=269 y=833
+MIG snapshot first block
+MIG raw backup verified
+MIG pending
+MIG first key verified
+resume
+R2: factory only
+R2: recovery entered
+TOUCH migration stage=0 x=269 y=833
+TOUCH release stage=0 duration=116
+TOUCH migration short ignored
+TOUCH migration stage=1 x=269 y=833
+MIG raw backup verified
+MIG pending
+MIG first key verified
+MIG verified keys=9
+MIG before commit
+TOUCH release stage=1 duration=855
+TOUCH final Migration NVS verifiee
+repeat
+R2: factory only
+R2: recovery entered
+TOUCH migration stage=0 x=269 y=833
+TOUCH release stage=0 duration=116
+TOUCH migration short ignored
+TOUCH migration stage=1 x=269 y=833
+MIG raw backup verified
+TOUCH release stage=1 duration=851
+TOUCH final Migration deja terminee
+conflict
+R2: factory only
+R2: recovery entered
+TOUCH migration stage=0 x=269 y=833
+TOUCH release stage=0 duration=116
+TOUCH migration short ignored
+TOUCH migration stage=1 x=269 y=833
+MIG snapshot first block
+MIG raw backup verified
+TOUCH release stage=1 duration=853
+TOUCH final Conflit NVS - import refuse
+PASS TFT migration: short, hold, interruption, resume, repeat, conflict
+
+PASS T01 crc=c973cded marker=52324231 size=177696 first=7c R2 TEST pending
+PASS T02 crc=c973cdec marker=52324231 size=177696 first=7c EMU ONLY software reset returned
+PASS T03 crc=c973cded marker=ffff4231 size=177696 first=7c EMU ONLY software reset returned
+PASS T04 crc=c973cded marker=00000000 size=177696 first=7c EMU ONLY software reset returned
+PASS T05 crc=5c031978 marker=52324231 size=177697 first=7c EMU ONLY software reset returned
+PASS T06 crc=38a9c847 marker=52324231 size=177696 first=7d EMU ONLY software reset returned
+PASS T07 crc=c973cded marker=52324231 size=177696 first=7c EMU ONLY software reset returned

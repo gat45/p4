@@ -99,7 +99,7 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_font(eyebrow,&lv_font_montserrat_16,0);
   lv_obj_set_style_text_color(eyebrow,lv_color_hex(0x65D9CC),0);
   lv_obj_t *title = lv_label_create(scr);
-  lv_label_set_text(title, "Recovery   R2.4");
+  lv_label_set_text(title, "Recovery   R2.5");
   lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
   lv_obj_set_style_text_color(title, lv_color_hex(0xE8EDF2), 0);
 
@@ -108,7 +108,11 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_align(app_label,LV_TEXT_ALIGN_CENTER,0);
   lv_obj_set_style_text_color(app_label,lv_color_hex(0xE8EDF2),0);
   boot_btn=Button(scr,"Verifier et demarrer",0x006963,LV_EVENT_CLICKED,[](lv_event_t *){
+#ifdef ESP_PLATFORM
+    RequestBoot();
+#else
     if (!StartBoot() && !installing.load()) lv_label_set_text(g_progress_label,"Demarrage refuse");
+#endif
   });
   scan_btn=Button(scr,"Ouvrir / relire la microSD",0x23599A,LV_EVENT_CLICKED,ScanCard);
   g_file_list = lv_list_create(scr);

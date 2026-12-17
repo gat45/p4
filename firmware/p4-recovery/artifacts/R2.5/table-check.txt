@@ -1,0 +1,13 @@
+Read-only ESP32-P4 revision 1.0 partition table, 16 MiB flash.
+Read COM4 CH343: two identical 4096-byte reads from 0x8000.
+SHA256 7a86b7358e739ab80ff8ae2f65567f4c610fcf9ba40d36a0eccbad0261e271f1
+ESP-IDF partition-table MD5 valid.
+nvs 0x9000 0x6000
+otadata 0xf000 0x2000
+phy_init 0x11000 0x1000
+factory 0x20000 0xe0000
+slot0 0x100000 0x680000
+meshtastic 0x780000 0x7e0000
+mesh_nvs 0xf60000 0x10000
+mesh_fs 0xf70000 0x90000
+No other flash regions read. No flash write or erase. No C6 command.

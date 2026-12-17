@@ -49,7 +49,7 @@ def image(path, limit, project=None):
     check(data[23] == 1, "missing embedded SHA")
     if project:
         check(data[80:112].split(b"\0")[0] == project, "application identity")
-        check(data[48:80].split(b"\0")[0] == b"0.2.4-tft", "version")
+        check(data[48:80].split(b"\0")[0] == b"0.2.5-tft", "version")
     checksum, pos = 0xef, 24
     for _ in range(data[1]):
         length = struct.unpack_from("<I", data, pos + 4)[0]
@@ -77,6 +77,7 @@ for index in (0, 32*6 + 8, 32*11 + 16):
 check((build / "ota_data_initial.bin").read_bytes() == b"\xff"*8192, "otadata")
 image("bootloader/bootloader.bin", 0x8000 - 0x2000)
 loader = (build / "bootloader/bootloader.bin").read_bytes()
+print("Bootloader free bytes", 0x6000 - len(loader))
 for marker in (b"R2: factory only", b"R2: ticket consumed, guest once"):
     check(marker in loader, "missing R2 selector")
 image("p4-recovery.bin", 0x180000, b"p4-recovery")

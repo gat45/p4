@@ -70,10 +70,23 @@ bool Readback(const esp_partition_t *part,size_t n,const uint8_t expected[32]) {
 bool Inspect(const esp_partition_t *part, esp_image_metadata_t &meta, uint8_t digest[32]) {
   if (!part) return false;
   esp_partition_pos_t pos{part->address, part->size};
-  return esp_image_verify(ESP_IMAGE_VERIFY, &pos, &meta) == ESP_OK &&
-         meta.image.hash_appended && meta.image_len >= 32 && meta.image_len <= part->size &&
-         esp_partition_read(part,meta.image_len-32,digest,32) == ESP_OK &&
-         Allowed(digest,meta.image_len) && Readback(part,meta.image_len-32,digest);
+#ifdef ESP_PLATFORM
+  const auto started=esp_timer_get_time();
+#endif
+  if (esp_image_verify(ESP_IMAGE_VERIFY, &pos, &meta)!=ESP_OK ||
+      !meta.image.hash_appended || meta.image_len<32 || meta.image_len>part->size ||
+      esp_partition_read(part,meta.image_len-32,digest,32)!=ESP_OK ||
+      !Allowed(digest,meta.image_len)) return false;
+#ifdef ESP_PLATFORM
+  const auto validated=esp_timer_get_time();
+#endif
+  const bool ok=Readback(part,meta.image_len-32,digest);
+#ifdef ESP_PLATFORM
+  printf("Inspect bytes=%lu idf_catalog_us=%lld readback_sha_us=%lld\n",
+         (unsigned long)meta.image_len,(long long)(validated-started),
+         (long long)(esp_timer_get_time()-validated));
+#endif
+  return ok;
 }
 
 bool Boot() {

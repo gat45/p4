@@ -62,6 +62,7 @@ void MigrationTask(void *) {
   auto result=migration::run(true);
   SetProgress(migration::message(result),-1);
   installing.store(false);
+  printf("Recovery worker=%s stack_free=%lu\n",pcTaskGetName(nullptr),(unsigned long)uxTaskGetStackHighWaterMark(nullptr));
   vTaskDelete(nullptr);
 }
 void RequestMigration(lv_event_t *) {
@@ -74,17 +75,40 @@ void RequestMigration(lv_event_t *) {
 
 void RefreshApp();
 void RefreshFileList();
-bool StartBoot() {
-  if (installing.exchange(true)) return false;
-  if (migration::blocked()) {
-    puts("MIG pending - boot refused");
-    installing.store(false);
-    return false;
-  }
-  if (Boot()) esp_restart();
-  printf("Boot refused by recovery\n");
+std::atomic<uint32_t> uiCycles{0};
+
+// The caller owns installing until restart or an explicit refusal.
+// The UART path also works without a display.
+void BootLocked(bool screen) {
+  const bool pending=migration::blocked();
+  const auto before=uiCycles.load();
+  const auto start=esp_timer_get_time();
+  const bool granted=!pending && Boot();
+  printf("Boot check ok=%d elapsed_us=%lld lvgl_cycles=%lu stack_free=%lu\n",
+         int(granted),(long long)(esp_timer_get_time()-start),
+         (unsigned long)(uiCycles.load()-before),
+         (unsigned long)uxTaskGetStackHighWaterMark(nullptr));
+  if (granted) esp_restart();
+  puts(pending ? "MIG pending - boot refused" : "Boot refused by recovery");
+  if (screen) SetProgress(pending ? "Reprendre la migration Meck" : "Demarrage refuse",-1);
   installing.store(false);
-  return false;
+}
+void StartBoot() {
+  if (!installing.exchange(true)) BootLocked(false);
+}
+void BootTask(void *) {
+  BootLocked(true);
+  printf("Recovery worker=%s stack_free=%lu\n",pcTaskGetName(nullptr),(unsigned long)uxTaskGetStackHighWaterMark(nullptr));
+  vTaskDelete(nullptr);
+}
+void RequestBoot() {
+  if (installing.exchange(true)) return;
+  lv_obj_add_flag(g_progress_bar,LV_OBJ_FLAG_HIDDEN);
+  lv_label_set_text(g_progress_label,"Verification du firmware...");
+  if (xTaskCreate(BootTask,"boot-check",20480,nullptr,3,nullptr)!=pdPASS) {
+    lv_label_set_text(g_progress_label,"Memoire insuffisante");
+    installing.store(false);
+  }
 }
 void InstallTask(void *arg) {
   auto *path=static_cast<std::string *>(arg);
@@ -102,6 +126,7 @@ void InstallTask(void *arg) {
   lv_obj_clear_state(install_btn, LV_STATE_DISABLED);
   installing.store(false);
   _lock_release(&g_lvgl_lock);
+  printf("Recovery worker=%s stack_free=%lu\n",pcTaskGetName(nullptr),(unsigned long)uxTaskGetStackHighWaterMark(nullptr));
   vTaskDelete(nullptr);
 }
 
@@ -152,6 +177,7 @@ void CardTask(void *) {
   lv_label_set_text(g_progress_label,status);
   installing.store(false);
   _lock_release(&g_lvgl_lock);
+  printf("Recovery worker=%s stack_free=%lu\n",pcTaskGetName(nullptr),(unsigned long)uxTaskGetStackHighWaterMark(nullptr));
   vTaskDelete(nullptr);
 }
 
@@ -172,6 +198,7 @@ void LvglTask(void *arg) {
   for (;;) {
     _lock_acquire(&g_lvgl_lock);
     uint32_t next = lv_timer_handler();
+    ++uiCycles;
     _lock_release(&g_lvgl_lock);
     if (next < 10) next = 10;
     if (next > 40) next = 40;
@@ -199,7 +226,7 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R2.4 | list | boot | nvs-backup | nvs-migrate");
+        puts("P4 Recovery R2.5 | list | boot | nvs-backup | nvs-migrate");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");

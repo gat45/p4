@@ -1,8 +1,8 @@
-# P4 Recovery TFT · R2.4 (0.2.4-tft)
+# P4 Recovery TFT · R2.5 (0.2.5-tft)
 
-**[Table physique incompatible, tests tactiles et CRC](emu/R2.4-validation.md)**
+**[Table physique incompatible, bouton tactile et chargeur R2.5](emu/R2.5.md)**
 
-[Migration NVS R2.4](emu/R2.4.md) · [Reprise SD, NVS et tactile R2.3](emu/R2.3.md) · [Meck, watchdog et microSD sous ESP-EMU](emu/R2.2.md) · [Watchdog et coupures R2.1](emu/R2.1.md) · [R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
+[Migration NVS](emu/R2.4.md)(emu/R2.4.md) · [Reprise SD, NVS et tactile R2.3](emu/R2.3.md) · [Meck, watchdog et microSD sous ESP-EMU](emu/R2.2.md) · [Watchdog et coupures R2.1](emu/R2.1.md) · [R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
 
 Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Seule la table physique a été lue. Aucun essai du nouveau Recovery sur carte. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
 
