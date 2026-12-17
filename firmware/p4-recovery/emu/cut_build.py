@@ -48,7 +48,7 @@ void test_install(int point) {
     ('      if (strcmp(line, "list")', '''      if (strncmp(line, "cut",3)==0) {
         test_install(atoi(line+3));
       } else if (strcmp(line, "list")'''),
-    ('SerialTask,"serial",8192','SerialTask,"serial",24576')])
+])
 
 if sys.argv[3:]==['--sd']:
     main=root/'main.cpp'

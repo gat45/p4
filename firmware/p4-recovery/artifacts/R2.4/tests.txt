@@ -1,0 +1,55 @@
+R2.4 ESP-IDF 5.5.6 / ESP-EMU 1.6.0 WSL2 / ESP32-P4 rev 1.0 / synthetic inputs only
+Virtual image SHA256 0a7ad0b18147c1221c8bca3e911380c66a541246e9d81e455bcff8d4fc05ece2
+Recovery 872816 bytes, R2 bootloader 23616 bytes unchanged
+PASS verify.py image integrity + partition layout and MD5
+
+UART stops and cold resumes
+cut0 MIG snapshot first block journal 0xffffffff 0xffffffff
+resume0 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS cold resume 0
+cut1 MIG raw backup verified journal 0xffffffff 0xffffffff
+resume1 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS cold resume 1
+cut2 MIG pending journal 0x4147494d 0xffffffff
+resume2 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS cold resume 2
+cut3 MIG first key verified journal 0x4147494d 0xffffffff
+lock MIG pending - boot refused journal 0x4147494d 0xffffffff
+resume3 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS cold resume 3
+cut4 MIG before commit journal 0x4147494d 0xffffffff
+resume4 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS cold resume 4
+repeat MIG result: Migration deja terminee journal 0x4147494d 0x4447494d
+save MIG result: Sauvegarde NVS verifiee journal 0xffffffff 0xffffffff
+from-saved MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+conflict MIG result: Conflit NVS journal 0xffffffff 0xffffffff
+occupied MIG result: Erreur NVS journal 0xffffffff 0xffffffff
+occupied-log MIG result: Erreur NVS journal 0xffffffff 0xffffffff
+different-source MIG result: Erreur NVS journal 0xffffffff 0xffffffff
+bad-backup MIG result: Erreur NVS journal 0xffffffff 0xffffffff
+torn48 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+torn40 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+torn44 MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+empty MIG result: Aucune cle Meck journal 0xffffffff 0xffffffff
+PASS backup, conflict, damaged copy, changed source, occupied gaps, repeat, partial flags, empty, SD unchanged
+
+cut-contact MIG before commit journal 0x4147494d 0xffffffff
+orphan-page MIG result: Migration NVS verifiee journal 0x4147494d 0x4447494d
+PASS incomplete multi-page contacts
+
+PASS MIG result: Migration NVS verifiee legacy and backup identical
+PASS MeckUI: home screen loaded legacy and backup identical
+PASS R2: ticket consumed
+PASS Meck WDT armed
+PASS Meck NVS mesh_nvs init=0
+PASS identity loaded from NVS
+PASS loadChannels: migrated 1 v1 channels
+PASS loadContacts: 63 contacts loaded from legacy NVS
+PASS loadPrefs: from NVS (name=SynthP4, freq=869.525, sf=9)
+
+Host regression
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

@@ -21,6 +21,8 @@
 #include "esp_lcd_mipi_dsi.h"
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
+#include "nvs_flash.h"
+#include "nvs.h"
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -53,11 +55,32 @@ void SetProgress(const char *text, int pct) {
 
 
 #include "storage.hpp"
+#include "migration.hpp"
+
+void MigrationTask(void *) {
+  SetProgress("Sauvegarde et migration Meck...",-1);
+  auto result=migration::run(true);
+  SetProgress(migration::message(result),-1);
+  installing.store(false);
+  vTaskDelete(nullptr);
+}
+void RequestMigration(lv_event_t *) {
+  if(installing.exchange(true)) return;
+  if(xTaskCreate(MigrationTask,"migrate",24576,nullptr,3,nullptr)!=pdPASS) {
+    lv_label_set_text(g_progress_label,"Memoire insuffisante");
+    installing.store(false);
+  }
+}
 
 void RefreshApp();
 void RefreshFileList();
 bool StartBoot() {
   if (installing.exchange(true)) return false;
+  if (migration::blocked()) {
+    puts("MIG pending - boot refused");
+    installing.store(false);
+    return false;
+  }
   if (Boot()) esp_restart();
   printf("Boot refused by recovery\n");
   installing.store(false);
@@ -176,10 +199,15 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R2.3 | list | boot");
+        puts("P4 Recovery R2.4 | list | boot | nvs-backup | nvs-migrate");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");
+        installing.store(false);
+      } else if (!strcmp(line,"nvs-backup") || !strcmp(line,"nvs-migrate")) {
+        if (installing.exchange(true)) { puts("Busy"); continue; }
+        auto result=migration::run(!strcmp(line,"nvs-migrate"));
+        printf("MIG result: %s\n",migration::message(result));
         installing.store(false);
       } else if (strcmp(line, "boot") == 0) {
         StartBoot();
@@ -202,7 +230,7 @@ extern "C" void app_main(void) {
   const auto *target=esp_ota_get_boot_partition();
   if (!target || (target->subtype!=ESP_PARTITION_SUBTYPE_APP_FACTORY &&
       esp_ota_set_boot_partition(esp_ota_get_running_partition())!=ESP_OK)) return;
-  xTaskCreate(SerialTask,"serial",8192,nullptr,3,nullptr);
+  xTaskCreate(SerialTask,"serial",24576,nullptr,3,nullptr);
   auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
   driver.CreateDrivers();
   if (!driver.InitPower() || !driver.InitXl9535() || !PreparePanel() ||
