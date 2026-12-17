@@ -25,3 +25,9 @@ Copy-Item emu/smoke.sh E:/emu-P4/
 ```
 
 SHA-256 de la flash virtuelle de référence, cb4ad4ecd19e012fa63707215d6837e98801c442193919dd4346b6c7ca41e54e. Les images virtuelles et la ROM ne sont pas distribuées. Aucun de ces essais ne valide la récupération après coupure réelle, la protection des NVS ou le retour au menu après confirmation OTA.
+
+## R2.6-live — table réellement présente sur le P4
+
+La variante [R2.6-live](R2.6-live.md) utilise la table lue en lecture seule sur le P4 TFT. Elle est simulée avec ESP-EMU 1.6.0 sous WSL2. Les scripts `live_layout_check.py`, `live_migration_check.py` et `live_boot_check.py` vérifient respectivement les limites de 16 MiB, la migration NVS et le transfert Recovery vers le slot `meshtastic` OTA_1.
+
+Les artefacts reproductibles sont dans `../artifacts/R2.6-live/`. Aucun flash physique et aucune commande C6 ne sont nécessaires.

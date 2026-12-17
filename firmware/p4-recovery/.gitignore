@@ -1,4 +1,5 @@
 /build/
+/brlive*/
 /managed_components/
 /sdkconfig
 /sdkconfig.old

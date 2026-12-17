@@ -4,27 +4,70 @@
 #include <cerrno>
 #include "../bootloader_components/r2/ticket.h"
 const esp_partition_t *LaunchSector() {
+#ifdef P4_LIVE_TABLE
+  static esp_partition_t raw{};
+  static bool ready=false;
+  const auto *anchor=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
+      ESP_PARTITION_SUBTYPE_DATA_NVS,"nvs");
+  if (!anchor) return nullptr;
+  if (!ready) {
+    raw=*anchor; raw.address=R2_SECTOR; raw.size=4096;
+    raw.erase_size=4096; raw.subtype=static_cast<esp_partition_subtype_t>(0x41);
+    strncpy(raw.label,"launch",sizeof(raw.label)-1); ready=true;
+  }
+  return &raw;
+#else
   const auto *p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,static_cast<esp_partition_subtype_t>(0x41),"launch");
   return p && p->address==R2_SECTOR && p->size==4096 ? p : nullptr;
+#endif
 }
 // One scratch sector in the original unused gap. This is a recovery
 // constraint on the next write, NEVER a permission to start an app.
 const esp_partition_t *Journal() {
+#ifdef P4_LIVE_TABLE
+  static esp_partition_t raw{};
+  static bool ready=false;
+  const auto *anchor=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
+      ESP_PARTITION_SUBTYPE_DATA_NVS,"nvs");
+  if (!anchor) return nullptr;
+  if (!ready) {
+    raw=*anchor; raw.address=0x12000; raw.size=4096;
+    raw.erase_size=4096; raw.subtype=static_cast<esp_partition_subtype_t>(0x40);
+    strncpy(raw.label,"transaction",sizeof(raw.label)-1); ready=true;
+  }
+  return &raw;
+#else
   auto *p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,static_cast<esp_partition_subtype_t>(0x40),"transaction");
   return p && p->address==0x12000 && p->size==4096 ? p : nullptr;
+#endif
 }
 
 const esp_partition_t *Active() {
   const auto *running = esp_ota_get_running_partition();
   const auto *app = esp_partition_find_first(ESP_PARTITION_TYPE_APP,
+#ifdef P4_LIVE_TABLE
+      ESP_PARTITION_SUBTYPE_APP_OTA_1, "meshtastic");
+#else
       ESP_PARTITION_SUBTYPE_APP_OTA_0, nullptr);
+#endif
   const auto *ota = esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
       ESP_PARTITION_SUBTYPE_DATA_OTA, nullptr);
   if (!LaunchSector() || !Journal() || !running || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY ||
+#ifdef P4_LIVE_TABLE
+      running->address != 0x20000 || running->size != 0xe0000 ||
+      !app || app->address != 0x780000 || app->size != 0x7e0000 ||
+#else
       running->address != 0x20000 || running->size != 0x180000 ||
       !app || app->address != 0x1a0000 || app->size != 0xd80000 ||
+#endif
       !ota || ota->address != 0xf000 || ota->size != 0x2000 ||
-      esp_ota_get_app_partition_count() != 1) return nullptr;
+      esp_ota_get_app_partition_count() !=
+#ifdef P4_LIVE_TABLE
+      2
+#else
+      1
+#endif
+      ) return nullptr;
   return app;
 }
 

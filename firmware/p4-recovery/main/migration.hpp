@@ -14,7 +14,25 @@ struct Header {
 static_assert(sizeof(Header)==52);
 constexpr uint32_t seal=0x5347494d;
 using Part=const esp_partition_t*;
+#ifdef P4_LIVE_TABLE
+Part rawArea(uint32_t offset,uint32_t size,uint8_t subtype,const char *label) {
+  static esp_partition_t raw[4]{};
+  static unsigned used=0;
+  const auto *anchor=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
+      ESP_PARTITION_SUBTYPE_DATA_NVS,"nvs");
+  if (!anchor || used>=4) return nullptr;
+  for(unsigned i=0;i<used;i++) if(raw[i].address==offset) return &raw[i];
+  raw[used]=*anchor; raw[used].address=offset; raw[used].size=size;
+  raw[used].erase_size=4096; raw[used].subtype=static_cast<esp_partition_subtype_t>(subtype);
+  strncpy(raw[used].label,label,sizeof(raw[used].label)-1);
+  return &raw[used++];
+}
+#endif
 Part area(const char *label,int sub,uint32_t offset,uint32_t size) {
+#ifdef P4_LIVE_TABLE
+  if (!strcmp(label,"nvs_backup")) return rawArea(0x14000,size,sub,label);
+  if (!strcmp(label,"mig_log")) return rawArea(0x1a000,size,sub,label);
+#endif
   Part p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
                   static_cast<esp_partition_subtype_t>(sub),label);
   return p && p->address==offset && p->size==size && !p->encrypted ? p : nullptr;
@@ -47,7 +65,13 @@ struct Store {
   Part source=area("nvs",2,0x9000,bytes);
   Part copy=area("nvs_backup",2,0x14000,bytes);
   Part log=logArea();
-  Part dest=area("mesh_nvs",2,0xf20000,0x10000);
+  Part dest=area("mesh_nvs",2,
+#ifdef P4_LIVE_TABLE
+      0xf60000,
+#else
+      0xf20000,
+#endif
+      0x10000);
   Header h{};
   std::unique_ptr<uint8_t[]> raw{new(std::nothrow) uint8_t[bytes]};
   bool matches(Part p) {
