@@ -27,6 +27,8 @@ int main(int argc,char**argv){
  assert(!erases);
  assert(apply(m) && !boots && Boot());
  assert(apply(m) && erases==1);
+ tear=true; assert(!Boot()); tear=false;
+ ticket.address+=4096;assert(!Boot());ticket.address-=4096;
  fs::copy_file(j,"bad.bin");
  fs::resize_file("bad.bin",512);
  assert(!apply("bad.bin"));
@@ -69,7 +71,7 @@ int main(int argc,char**argv){
  }
  assert(erases==start+100);
  for(size_t i=0;i<flash.size();++i)
-   if(i<slot.address || i>=slot.address+slot.size)assert(flash[i]==255);
+   if((i<slot.address || i>=slot.address+slot.size) && (i<ticket.address || i>=ticket.address+44))assert(flash[i]==255);
  printf("PASS: 100 replacements, %d mock erases, %d boot selections\n",erases,boots);
  puts("PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup");
  puts("PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files");

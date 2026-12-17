@@ -1,6 +1,6 @@
-# P4 Recovery TFT · R1.2
+# P4 Recovery TFT · R2 (0.2.0-tft)
 
-[Simulateur Windows et capture R1.2](sim/README.md) · [Validation ESP-EMU sous WSL2](emu/README.md)
+[R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
 
 Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Aucun essai physique. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
 
@@ -11,7 +11,7 @@ Ce dérivé GPL-3.0 du [fork DualMesh de pelgraine](https://github.com/pelgraine
 - La carte FAT32 est montée sur demande, sans formatage. Placer les BIN applicatifs directement dans /P4/firmware. Sélection puis appui long pour installer. Une sauvegarde save-<empreinte>.bin est sélectionnable comme une application. Seul le binaire est copié. Les données NVS, contacts, paramètres et fichiers ne sont pas sauvegardés.
 - Seuls les deux BIN locaux décrits dans l'audit sont autorisés par taille et SHA-256 du contenu ESP-IDF avant le suffixe de 32 octets. Les empreintes de fichier complet sont différentes. Aucune signature de catalogue externe. Une recompilation d'un invité change normalement son empreinte.
 - Aucune mise à jour ni initialisation de protocole C6 dans le Recovery. Les appels directs au reset global XL9535 ont été retirés. Vérifier les rails partagés et EN sur carte avant de conclure à l'indépendance électrique. Les firmwares invités ont leurs propres pilotes.
-- Le bootloader est celui d'ESP-IDF avec rollback. Un invité qui confirme l'OTA peut rester sélectionné après reset. Le retour inconditionnel à factory nécessitera R2. Un seul emplacement ne fournit aucun rollback A/B.
+- R2 consomme une autorisation à usage unique avant de transférer le contrôle à l’invité. Après un reset, même si l’OTA a été confirmée, le chargeur revient sur factory. Il faut le bootloader, la table et le Recovery de la même version. Aucun rollback A/B.
 
 ## Construire sans carte
 
@@ -68,7 +68,7 @@ Le test hôte compile le même storage.hpp. Les deux séries de 100 alternances,
 ### Conditions restantes avant essai matériel
 
 1. Vérifier la révision, le partitionnement réel, les sauvegardes P4 privées et le secours USB ROM. Conserver le C6 inchangé. Valider les rails communs, le tactile, la SD, les délais de démarrage et le seuil d'alimentation. R1.1 ne mesure pas ce seuil.
-2. Préparer R2 dans la marge du bootloader. Le [sélecteur ESP-IDF](https://github.com/espressif/esp-idf/blob/a45de8ccca14543ede6e6342f1e16931a9c601ac/components/bootloader_support/src/bootloader_utility.c#L379-L470) utilise otadata. Le [chemin de secours](https://github.com/espressif/esp-idf/blob/a45de8ccca14543ede6e6342f1e16931a9c601ac/components/bootloader_support/src/bootloader_utility.c#L576-L625) peut rechercher une autre application si factory est invalide. Tester un mandat consommé avant transfert, distinct du journal de reprise, ainsi que l'absence de relance après confirmation OTA, reset ou veille. Ne pas présumer la rétention RTC.
+2. R2 testé en émulation. Restent à qualifier sur carte le démarrage après veille, les coupures et la récupération ROM si factory est illisible.
 3. Vérifier les profils de données. Le code Meck local appelle nvs_flash_init sur la NVS par défaut. Réserver mesh_nvs ne redirige pas ses écritures. La restauration du BIN ne restaure donc pas l'identité ni les réglages. Prévoir export logique, version, chiffrement et restauration par profil avant les essais avec données utilisateur.
 4. Auditer les images invitées, les migrations et les actions persistantes. Le contrôle par empreinte ne confine pas une application privilégiée. Tester l'accès USB de secours en conditions dégradées avant de changer de table. Ne pas confondre GPIO35 et un bouton de menu.
 

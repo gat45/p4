@@ -14,6 +14,7 @@
 #include <memory>
 #include <new>
 
+#include "esp_rom_crc.h"
 #include "esp_app_desc.h"
 #include "esp_image_format.h"
 #include "esp_app_format.h"
@@ -157,7 +158,7 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R1 | list | boot");
+        puts("P4 Recovery R2 | list | boot");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");
@@ -177,6 +178,7 @@ void SerialTask(void *arg) {
 
 
 extern "C" void app_main(void) {
+  puts("R2: recovery entered");
   if (!Active()) { printf("Layout mismatch - writes disabled\n"); return; }
   // Clear a stale selection only if the bootloader actually selected an OTA image.
   const auto *target=esp_ota_get_boot_partition();

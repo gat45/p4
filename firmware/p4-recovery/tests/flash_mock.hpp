@@ -28,10 +28,20 @@ constexpr int ESP_PARTITION_TYPE_DATA=1, ESP_PARTITION_SUBTYPE_DATA_OTA=0, ESP_E
 esp_partition_t slot={0x1a0000,0xd80000,16},factory={0x20000,0x180000,0},ota={0xf000,0x2000,0};
 using esp_partition_subtype_t=int;
 esp_partition_t journal={0x12000,4096,64};
+esp_partition_t ticket={0x13000,4096,65};
+uint32_t esp_rom_crc32_le(uint32_t crc,const uint8_t *data,size_t len) {
+ crc=~crc;
+ while(len--) {
+   crc^=*data++;
+   for(int i=0;i<8;i++) crc=(crc>>1)^((crc&1)?0xedb88320u:0);
+ }
+ return ~crc;
+}
 int count=1;
 int esp_ota_get_app_partition_count(){return count;}
 const esp_partition_t* esp_ota_get_running_partition(){return &factory;}
 const esp_partition_t* esp_partition_find_first(int type,int t,const char*){
+ if(type==1 && t==65)return &ticket;
  if(type==1) return t==64?&journal:&ota;
  assert(t==16); return &slot;
 }
@@ -42,12 +52,12 @@ int esp_partition_read(const esp_partition_t*p,size_t off,void*data,size_t n){
 }
 bool tear=false;
 int esp_partition_erase_range(const esp_partition_t *p,size_t off,size_t n){
- assert(p==&journal && off==0 && n==4096);
+ assert((p==&journal || p==&ticket) && off==0 && n==4096);
  memset(flash.data()+p->address,255,n);return 0;
 }
 int esp_partition_write(const esp_partition_t *p,size_t off,const void* bytes,size_t n){
- assert(p==&journal && off==0 && n<=4096);
- for(size_t i=0;i<(tear?n/2:n);++i)flash[p->address+i]&=static_cast<const uint8_t*>(bytes)[i];
+ assert((p==&journal || p==&ticket) && off+n<=4096);
+ for(size_t i=0;i<(tear?n/2:n);++i)flash[p->address+off+i]&=static_cast<const uint8_t*>(bytes)[i];
  return 0;
 }
 int esp_image_verify(int,const esp_partition_pos_t*p,esp_image_metadata_t*m){

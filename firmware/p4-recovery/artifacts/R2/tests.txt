@@ -1,0 +1,65 @@
+ESP-EMU 1.6.0 / WSL2 / ESP32-P4 rev 1.0 / UART excerpts
+crash
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: ticket consumed, guest once
+  R2 TEST pending
+  R2 TEST confirmed VALID
+  R2 TEST deliberate abort
+  abort() was called at PC 0x40006283 on core 0
+  rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS crash
+valid
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS valid
+spent
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS spent
+torn
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS torn
+cold
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS cold
+badcrc
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (325) main_task: Returned from app_main()
+PASS badcrc
+damaged
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  E (7) boot: No bootable app partitions in the partition table
+PASS damaged
+stock
+  rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+  R2: factory only
+  R2: recovery entered
+  I (307) main_task: Returned from app_main()
+  Boot refused by recovery
+PASS stock
+
+Host
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

@@ -2,6 +2,11 @@
 // Compiled by both the ESP-IDF project and the host fault-injection tests.
 #pragma once
 #include <cerrno>
+#include "../bootloader_components/r2/ticket.h"
+const esp_partition_t *LaunchSector() {
+  const auto *p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,static_cast<esp_partition_subtype_t>(0x41),"launch");
+  return p && p->address==R2_SECTOR && p->size==4096 ? p : nullptr;
+}
 // One scratch sector in the original unused gap. This is a recovery
 // constraint on the next write, NEVER a permission to start an app.
 const esp_partition_t *Journal() {
@@ -15,7 +20,7 @@ const esp_partition_t *Active() {
       ESP_PARTITION_SUBTYPE_APP_OTA_0, nullptr);
   const auto *ota = esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
       ESP_PARTITION_SUBTYPE_DATA_OTA, nullptr);
-  if (!Journal() || !running || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY ||
+  if (!LaunchSector() || !Journal() || !running || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY ||
       running->address != 0x20000 || running->size != 0x180000 ||
       !app || app->address != 0x1a0000 || app->size != 0xd80000 ||
       !ota || ota->address != 0xf000 || ota->size != 0x2000 ||
@@ -72,7 +77,27 @@ bool Boot() {
   const auto *part = Active();
   esp_image_metadata_t meta{};
   uint8_t digest[32];
-  return Inspect(part,meta,digest) && esp_ota_set_boot_partition(part) == ESP_OK;
+  const auto *sector=LaunchSector();
+  if (!sector || !Inspect(part,meta,digest)) return false;
+  r2_ticket_t t{}, readback{};
+  t.size=meta.image_len;
+  memcpy(t.digest,digest,sizeof(t.digest));
+  t.crc=esp_rom_crc32_le(0,reinterpret_cast<const uint8_t*>(&t),offsetof(r2_ticket_t,crc));
+  t.commit=R2_ARMED;
+  // OTA provides the guest its normal pending/valid state. The independent
+  // launch record is committed last, only after the payload is read back.
+  constexpr size_t body=offsetof(r2_ticket_t,commit);
+  if (esp_partition_erase_range(sector,0,sector->size)!=ESP_OK ||
+      esp_partition_write(sector,0,&t,body)!=ESP_OK ||
+      esp_partition_read(sector,0,&readback,sizeof(readback))!=ESP_OK ||
+      memcmp(&t,&readback,body) || readback.commit!=UINT32_MAX ||
+      esp_ota_set_boot_partition(part)!=ESP_OK) return false;
+  if (esp_partition_write(sector,body,&t.commit,sizeof(t.commit))==ESP_OK &&
+      esp_partition_read(sector,0,&readback,sizeof(readback))==ESP_OK &&
+      !memcmp(&t,&readback,sizeof(t))) return true;
+  uint32_t zero=0;
+  esp_partition_write(sector,body,&zero,sizeof(zero));
+  return false;
 }
 
 bool CompatibleApp(FILE *f, size_t size) {
