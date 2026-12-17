@@ -11,7 +11,7 @@ out.mkdir(exist_ok=False)
 (out / "main").mkdir()
 (out / "tests").mkdir()
 tests = Path(__file__).resolve().parent
-for name in ("host.cpp", "host.ps1"):
+for name in ("host.cpp", "host.ps1", "flash_mock.hpp"):
     shutil.copyfile(tests / name, out / "tests" / name)
 source = (tests.parent / "main" / "storage.hpp").read_text(encoding="utf-8")
 for filename, size in (("a.mock", 7965664), ("b.mock", 810992)):

@@ -53,76 +53,15 @@ void SetProgress(const char *text, int pct) {
 
 #include "storage.hpp"
 
-void RefreshApp() {
-  const auto *part=Active();
-  esp_app_desc_t desc{};
-  if (part && esp_ota_get_partition_description(part,&desc)==ESP_OK) {
-    lv_label_set_text_fmt(app_label,"Application\n%.31s  %.31s",desc.project_name,desc.version);
-    lv_obj_clear_state(boot_btn,LV_STATE_DISABLED);
-  } else {
-    lv_label_set_text(app_label,"Aucune application reconnue");
-    lv_obj_add_state(boot_btn,LV_STATE_DISABLED);
-  }
-}
-
-void StartBoot() {
-  if (installing.exchange(true)) return;
+void RefreshApp();
+void RefreshFileList();
+bool StartBoot() {
+  if (installing.exchange(true)) return false;
   if (Boot()) esp_restart();
   printf("Boot refused by recovery\n");
   installing.store(false);
+  return false;
 }
-void RefreshFileList() {
-  g_selected_file.clear();
-  lv_label_set_text(g_selected_label,"Choisir une image .bin");
-  lv_obj_clean(g_file_list);
-  if (!g_sd_ok) {
-    lv_list_add_text(g_file_list, "Ouvrir la microSD pour voir les images");
-    return;
-  }
-  DIR *dir = opendir(kFirmwareDir);
-  if (dir == NULL) {
-    lv_list_add_text(g_file_list, "Dossier /P4/firmware absent");
-    return;
-  }
-  int count = 0;
-  struct dirent *ent;
-  // Show the two known restore names before the bounded file list.
-  std::vector<std::string> files;
-  while ((ent = readdir(dir)) != NULL) {
-    const char *dot = strrchr(ent->d_name, '.');
-    if (dot == NULL || strcasecmp(dot, ".bin") != 0) continue;
-    std::string name=ent->d_name;
-    if (name.find_first_of("/\\\\:")!=std::string::npos) continue;
-    if (files.size()<64) files.push_back(name);
-    ++count;
-  }
-  closedir(dir);
-  for (const auto &known:catalog) {
-    std::string name=std::string("save-")+known.hex+".bin";
-    struct stat st{};
-    if (stat((std::string(kFirmwareDir)+"/"+name).c_str(),&st)) continue;
-    files.erase(std::remove(files.begin(),files.end(),name),files.end());
-    files.insert(files.begin(),name);
-  }
-  for (auto &name:files) {
-    lv_obj_t *btn = lv_list_add_button(g_file_list, LV_SYMBOL_FILE, name.c_str());
-    lv_obj_add_event_cb(
-        btn,
-        [](lv_event_t *e) {
-          lv_obj_t *btn = (lv_obj_t *)lv_event_get_target(e);
-          if (installing.load()) return;
-          g_selected_file = std::string(kFirmwareDir) + "/" +
-                            lv_list_get_button_text(g_file_list, btn);
-          lv_label_set_text_fmt(g_selected_label, "Choix : %s",
-                                lv_list_get_button_text(g_file_list, btn));
-        },
-        LV_EVENT_CLICKED, NULL);
-  }
-  if (count>64) lv_list_add_text(g_file_list,"Liste limitee a 64 images + sauvegardes");
-  if (count == 0) lv_list_add_text(g_file_list, "Aucune image dans /P4/firmware");
-}
-
-
 void InstallTask(void *arg) {
   auto *path=static_cast<std::string *>(arg);
   FILE *f=fopen(path->c_str(),"rb");
@@ -183,63 +122,7 @@ void ScanCard(lv_event_t *) {
   installing.store(false);
 }
 
-lv_obj_t *Button(lv_obj_t *parent,const char *label, uint32_t color,
-                 lv_event_code_t event, lv_event_cb_t action) {
-  auto *btn=lv_button_create(parent);
-  lv_obj_set_size(btn,lv_pct(100),76);
-  lv_obj_set_style_bg_color(btn,lv_color_hex(color),0);
-  auto *text=lv_label_create(btn);
-  lv_label_set_text(text,label);
-  lv_obj_center(text);
-  lv_obj_add_event_cb(btn,action,event,nullptr);
-  return btn;
-}
-void BuildUi(lv_display_t *display) {
-  lv_obj_t *scr = lv_display_get_screen_active(display);
-  lv_obj_set_style_bg_color(scr, lv_color_hex(0x101418), 0);
-  lv_obj_set_flex_flow(scr, LV_FLEX_FLOW_COLUMN);
-  lv_obj_set_flex_align(scr, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER,
-                        LV_FLEX_ALIGN_CENTER);
-  lv_obj_set_style_pad_all(scr, 16, 0);
-  lv_obj_set_style_pad_row(scr, 14, 0);
-
-  lv_obj_t *title = lv_label_create(scr);
-  lv_label_set_text(title, "P4    /    RECOVERY    R1.1");
-  lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
-  lv_obj_set_style_text_color(title, lv_color_hex(0xE8EDF2), 0);
-
-
-  app_label=lv_label_create(scr);
-  lv_obj_set_style_text_color(app_label,lv_color_hex(0xE8EDF2),0);
-  boot_btn=Button(scr,"Verifier et demarrer",0x006963,LV_EVENT_CLICKED,[](lv_event_t *){
-    StartBoot();
-    if (!installing.load()) lv_label_set_text(g_progress_label,"Demarrage refuse");
-  });
-  Button(scr,"Ouvrir / relire la microSD",0x23599A,LV_EVENT_CLICKED,ScanCard);
-  g_file_list = lv_list_create(scr);
-  lv_obj_set_size(g_file_list, lv_pct(100), 340);
-  lv_obj_set_style_bg_color(g_file_list, lv_color_hex(0x1C242C), 0);
-
-  g_selected_label = lv_label_create(scr);
-  lv_label_set_text(g_selected_label, "Selected: (none)");
-  lv_obj_set_style_text_color(g_selected_label, lv_color_hex(0xC4CDD6), 0);
-
-
-  lv_obj_set_width(g_selected_label,lv_pct(100));
-  install_btn=Button(scr,"Maintenir pour installer / restaurer",0x904119,
-                     LV_EVENT_LONG_PRESSED,[](lv_event_t *){StartInstall();});
-  g_progress_bar = lv_bar_create(scr);
-  lv_obj_set_size(g_progress_bar, lv_pct(100), 18);
-  lv_bar_set_range(g_progress_bar, 0, 100);
-  lv_obj_add_flag(g_progress_bar, LV_OBJ_FLAG_HIDDEN);
-
-  g_progress_label = lv_label_create(scr);
-  lv_label_set_text(g_progress_label, "");
-  lv_obj_set_style_text_color(g_progress_label, lv_color_hex(0x8FD18C), 0);
-
-  RefreshApp();
-  RefreshFileList();
-}
+#include "ui.hpp"
 
 /* ---------- display plumbing ---------- */
 

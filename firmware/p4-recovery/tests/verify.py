@@ -46,7 +46,7 @@ def image(path, limit, project=None):
     check(data[23] == 1, "missing embedded SHA")
     if project:
         check(data[80:112].split(b"\0")[0] == project, "application identity")
-        check(data[48:80].split(b"\0")[0] == b"0.1.1-tft", "version")
+        check(data[48:80].split(b"\0")[0] == b"0.1.2-tft", "version")
     checksum, pos = 0xef, 24
     for _ in range(data[1]):
         length = struct.unpack_from("<I", data, pos + 4)[0]
