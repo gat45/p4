@@ -1,6 +1,6 @@
-# P4 Recovery TFT · R2.2 (0.2.2-tft)
+# P4 Recovery TFT · R2.3 (0.2.3-tft)
 
-[Meck, watchdog et microSD sous ESP-EMU](emu/R2.2.md) · [Watchdog et coupures R2.1](emu/R2.1.md) · [R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
+[Reprise SD, NVS et tactile R2.3](emu/R2.3.md) · [Meck, watchdog et microSD sous ESP-EMU](emu/R2.2.md) · [Watchdog et coupures R2.1](emu/R2.1.md) · [R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
 
 Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Aucun essai physique. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
 
@@ -9,7 +9,7 @@ Ce dérivé GPL-3.0 du [fork DualMesh de pelgraine](https://github.com/pelgraine
 - Factory de 1,5 Mio à 0x20000, application de 13,5 Mio à 0x1A0000, fin exclusive 0xF20000. Les réservations mesh_nvs et mesh_fs restent provisoires. Ne pas remplacer la table d'une carte existante avec ce CSV.
 - Menu permanent sans compte à rebours. La tâche console UART est créée avant les pilotes TFT. Commandes list et boot. Le port USB de secours reste à qualifier.
 - La carte FAT32 est montée sur demande, sans formatage. Placer les BIN applicatifs directement dans /P4/firmware. Sélection puis appui long pour installer. Une sauvegarde save-<empreinte>.bin est sélectionnable comme une application. Seul le binaire est copié. Les données NVS, contacts, paramètres et fichiers ne sont pas sauvegardés.
-- Les deux BIN historiques et les variantes Meck TFT Wi-Fi avec watchdog R2.1 et R2.2 sont autorisés par taille et SHA-256 du contenu ESP-IDF avant le suffixe de 32 octets. Les empreintes de fichier complet sont différentes. Aucune signature de catalogue externe. Une recompilation d'un invité change normalement son empreinte.
+- Les deux BIN historiques et les variantes Meck TFT Wi-Fi avec watchdog R2.1, R2.2 et R2.3 sont autorisés par taille et SHA-256 du contenu ESP-IDF avant le suffixe de 32 octets. Les empreintes de fichier complet sont différentes. Aucune signature de catalogue externe. Une recompilation d'un invité change normalement son empreinte.
 - Aucune mise à jour ni initialisation de protocole C6 dans le Recovery. Les appels directs au reset global XL9535 ont été retirés. Vérifier les rails partagés et EN sur carte avant de conclure à l'indépendance électrique. Les firmwares invités ont leurs propres pilotes.
 - R2 consomme une autorisation à usage unique avant de transférer le contrôle à l’invité. Après un reset, même si l’OTA a été confirmée, le chargeur revient sur factory. Il faut le bootloader, la table et le Recovery de la même version. Aucun rollback A/B.
 

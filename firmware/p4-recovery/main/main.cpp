@@ -111,16 +111,34 @@ bool PreparePanel() {
   return true;
 }
 
+void CardTask(void *) {
+  auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
+  bool mounted=Output(lilygo_device_driver::t_display_p4::gpio::xl9535::kSdPowerEn,0);
+  if (mounted) {
+    vTaskDelay(pdMS_TO_TICKS(50));
+    mounted=driver.InitSdmmc("/sdcard");
+  }
+  auto result=mounted ? ResumePartial() : ResumeResult::None;
+  const char *status=!mounted ? "Carte absente ou illisible" :
+      result==ResumeResult::Saved ? "Sauvegarde reprise et verifiee" :
+      result==ResumeResult::Blocked ? "Sauvegarde .tmp a controler" : "Carte montee";
+  _lock_acquire(&g_lvgl_lock);
+  g_sd_ok=mounted;
+  RefreshFileList();
+  lv_obj_add_flag(g_progress_bar,LV_OBJ_FLAG_HIDDEN);
+  lv_label_set_text(g_progress_label,status);
+  installing.store(false);
+  _lock_release(&g_lvgl_lock);
+  vTaskDelete(nullptr);
+}
+
 void ScanCard(lv_event_t *) {
   if (installing.exchange(true)) return;
-  auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
-  if (Output(lilygo_device_driver::t_display_p4::gpio::xl9535::kSdPowerEn,0)) {
-    vTaskDelay(pdMS_TO_TICKS(50));
-    g_sd_ok=driver.InitSdmmc("/sdcard");
-  } else g_sd_ok=false;
-  RefreshFileList();
-  lv_label_set_text(g_progress_label,g_sd_ok ? "Carte montee" : "Carte absente ou illisible");
-  installing.store(false);
+  lv_label_set_text(g_progress_label,"Lecture microSD...");
+  if (xTaskCreate(CardTask,"sd-resume",24576,nullptr,4,nullptr)!=pdPASS) {
+    installing.store(false);
+    lv_label_set_text(g_progress_label,"Memoire insuffisante");
+  }
 }
 
 #include "ui.hpp"
@@ -158,7 +176,7 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R2.2 | list | boot");
+        puts("P4 Recovery R2.3 | list | boot");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");

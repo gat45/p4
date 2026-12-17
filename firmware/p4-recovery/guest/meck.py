@@ -22,7 +22,7 @@ edits=[
                           ? 40 : (apb < 90 ? 90 : (apb < 180 ? 180 : 360));
     printf("Meck clock APB=%d floor=%d MHz\\n", apb, p4_min_freq);
 #endif'''),
-    ('#include "sdkconfig.h"', '#include "sdkconfig.h"\n#include "p4_watch.h"\n#include "esp_private/esp_clk.h"'),
+    ('#include "sdkconfig.h"', '#include "sdkconfig.h"\n#include "p4_watch.h"\n#include "p4_nvs.h"\n#include "esp_private/esp_clk.h"'),
     ('void lvgl_ui_task(void *arg)\n{', '''void lvgl_ui_task(void *arg)
 {
     esp_task_wdt_user_handle_t monitor = nullptr;
@@ -52,3 +52,8 @@ elif sys.argv[3:]:
 destination.mkdir(exist_ok=False)
 shutil.copyfile(Path(__file__).with_name('p4_watch.h'),destination/'p4_watch.h')
 (destination/'main.cpp').write_text(s,encoding='utf8')
+
+shutil.copyfile(Path(__file__).with_name('p4_nvs.h'),destination/'p4_nvs.h')
+(destination/'meck-nvs.cmake').write_text(
+    'target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=nvs_flash_init,--wrap=nvs_open,--wrap=nvs_flash_erase,--wrap=nvs_flash_deinit")\n',
+    encoding='utf8')

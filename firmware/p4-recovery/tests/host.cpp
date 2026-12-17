@@ -56,7 +56,22 @@ int main(int argc,char**argv){
  std::ofstream(tmp)<<"keep";
  assert(!apply(j) && erases==1 && fs::file_size(tmp)==4);
  fs::remove(tmp);
- fs::copy_file(m,tmp); // power loss after closing the temporary backup
+ // Reject even a late mismatch without altering the file or flash.
+ const auto pristine=flash;
+ assert(ResumePartial()==ResumeResult::None);
+ std::vector<char> prefix(65536+93);
+ std::ifstream(m,std::ios::binary).read(prefix.data(),prefix.size());
+ prefix.back()^=1;
+ std::ofstream(tmp,std::ios::binary).write(prefix.data(),prefix.size());
+ assert(ResumePartial()==ResumeResult::Blocked && flash==pristine);
+ assert(fs::file_size(tmp)==prefix.size());
+ prefix.back()^=1;
+ std::ofstream(tmp,std::ios::binary).write(prefix.data(),prefix.size());
+ assert(ResumePartial()==ResumeResult::Saved && flash==pristine);
+ assert(!fs::exists(tmp) && ResumePartial()==ResumeResult::None);
+ auto saved=tmp.substr(0,tmp.size()-4);
+ assert(fs::file_size(saved)==fs::file_size(m));
+ fs::rename(saved,tmp); // power loss after closing the temporary backup
  cut=4096;
  assert(!apply(j) && !Boot() && erases==2);
  cut=SIZE_MAX;

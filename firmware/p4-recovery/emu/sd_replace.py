@@ -44,6 +44,8 @@ def run(root,point):
         (folder/f'sd-{point}-{i}.log').write_text(log)
         uart='\n'.join(l for l in log.splitlines() if 'cli::' not in l)
         assert 'R2: recovery entered' in uart and 'SD mounted' in uart and marker in uart
+        if point==6 and i==0:
+            assert f'Backup resume offset={len(tmp)}' in uart
         assert 'guest once' not in uart and ('TEST install failed' in uart)==(marker=='TEST install failed')
         b=flash.read_bytes()
         assert len(b)==len(base) and b[:0x12000]==base[:0x12000]
@@ -65,13 +67,8 @@ def run(root,point):
             assert tmp==old
         check=sp.run(['fsck.fat','-n',card],stdout=sp.PIPE,stderr=sp.STDOUT)
         if point==6:
-            assert tmp!=old
-            retry=boot(0,'TEST install failed')
-            assert retry==cut
-            print('BLOCKED cut 6: incomplete backup retained, no flash change, temporary bytes',
-                  len(tmp),'fsck',check.returncode,flush=True)
-            print(check.stdout.decode(errors='replace').replace(str(card),'card.img'),flush=True)
-            return
+            assert 0<len(tmp)<len(old) and tmp==old[:len(tmp)]
+            print('Interrupted backup bytes',len(tmp),flush=True)
         assert check.returncode==0
     else:
         assert call('mtype','-i',card,dest+name)==old

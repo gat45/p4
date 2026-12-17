@@ -1,0 +1,62 @@
+nvs.log
+R2: recovery entered
+R2: ticket consumed, guest once
+Meck WDT armed 15000ms
+Meck NVS mesh_nvs init=0
+MeckUI: home screen loaded
+PASS cold boot 1 shared unchanged, mesh_nvs SHA256 98b915d6fee13665a27545fe3d93ef9242a878dc1ced890fc3eb32fd4bc8eace
+R2: recovery entered
+R2: ticket consumed, guest once
+Meck WDT armed 15000ms
+Meck NVS mesh_nvs init=0
+MeckUI: home screen loaded
+PASS cold boot 2 shared unchanged, mesh_nvs SHA256 98b915d6fee13665a27545fe3d93ef9242a878dc1ced890fc3eb32fd4bc8eace
+
+menu2.log
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: factory only
+R2: recovery entered
+EMU ONLY: HI8561 ID simulated
+I (1055) main_task: Returned from app_main()
+TOUCH stage=0 x=269 y=301
+Name: EMUSD
+Backup resume offset=7929856
+TOUCH SD mounted and backup resumed
+TOUCH SD mounted and backup resumed
+TOUCH stage=1 x=269 y=473
+TOUCH selected new.bin
+TOUCH stage=2 x=269 y=855
+TOUCH short tap ignored
+TOUCH stage=3 x=269 y=855
+TOUCH install result Image verifiee. Demarrage manuel.
+TOUCH stage=4 x=269 y=207
+rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: ticket consumed, guest once
+PASS menu, identical backup, verified replacement, both NVS intact, FAT clean
+
+resume.log
+old 7965984 a88dc8089e6730b2f13c2feab8541b66083068be323b6a48f7c65b7bc2ce90ae new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+Interrupted backup bytes 7929856
+PASS cut 6 backup identical, verified replacement journal empty, FAT clean
+
+sd-6-6.log (UART excerpt)
+R2: factory only
+R2: recovery entered
+SD mounted
+CUT READY 6
+
+sd-6-0.log (UART excerpt)
+R2: factory only
+R2: recovery entered
+SD mounted
+Backup resume offset=7929856
+TEST progress Reprise sauvegarde SD... 99
+TEST verified
+
+Host tests
+Backup resume offset=65629
+Backup resume offset=7965984
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

@@ -29,6 +29,30 @@ with tempfile.TemporaryDirectory(dir=out.parent) as temp:
     flags = compile_item['command'].split(' -o ')[0]
     obj = root/'panel.obj'
     subprocess.run(flags + f' -I"{orig.parent}" -o "{obj}" -c "{panel}"', cwd=build, check=True)
+    objects=[obj]
+    if sys.argv[3:]==['--touch']:
+        commands=json.loads((build/'compile_commands.json').read_text())
+        for name in ('hi8561_touch.cpp','main.cpp'):
+            item=next(c for c in commands if Path(c['file']).name==name and
+                      (name!='main.cpp' or Path(c['file']).parent.name=='main'))
+            source=Path(item['file'])
+            code=source.read_text(encoding='utf8')
+            if name=='main.cpp':
+                anchor='#include "ui.hpp"'
+                assert code.count(anchor)==1
+                code=code.replace(anchor,anchor+'\n'+Path(__file__).with_name('touch_samples.hpp').read_text())
+            else:
+                start=code.index('bool Hi8561Touch::GetSingleTouchPoint')
+                anchor='bus_->WriteRead(buffer, 6, buffer_2.data(), buffer_2.size())'
+                assert anchor in code[start:]
+                code='extern "C" bool emu_sample(unsigned char *);\n'+code[:start]+code[start:].replace(
+                    anchor,'((void)buffer, emu_sample(buffer_2.data()))',1)
+            unit=root/name
+            unit.write_text(code,encoding='utf8')
+            extra=root/(name+'.obj')
+            flags=item['command'].split(' -o ')[0]
+            subprocess.run(flags+f' -I"{source.parent}" -o "{extra}" -c "{unit}"',cwd=build,check=True)
+            objects.append(extra)
     link = json.loads(subprocess.check_output(
         ['ninja','-t','compdb','-x','CXX_EXECUTABLE_LINKER__p4-recovery.2eelf_'],cwd=build))[0]
     cmd = link['command'].split(' && ')[1].split(' -o p4-recovery.elf')[0]
@@ -37,7 +61,7 @@ with tempfile.TemporaryDirectory(dir=out.parent) as temp:
     if 'p4-recovery.map' in args or ' -o ' in args:
         raise ValueError('Unexpected linker output')
     rsp = root/'panel.rsp'
-    rsp.write_text('"'+obj.as_posix()+'" '+args.replace('\\','/'),encoding='utf-8')
+    rsp.write_text(''.join(f'"{item.as_posix()}" ' for item in objects)+args.replace('\\','/'),encoding='utf-8')
     elf = root/'panel.elf'
     subprocess.run([compiler, '@'+str(rsp),'-o',str(elf)],cwd=build,check=True)
     app = root/'panel.bin'

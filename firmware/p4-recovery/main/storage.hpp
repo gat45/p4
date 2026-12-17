@@ -31,6 +31,7 @@ const esp_partition_t *Active() {
 // Only the reference build identities are candidates. Compare the digest
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
+    {7965984, "3dbead56a8c9e48b2fee6272823eca6cca05070a45ac254f052c228175790b9f"}, // Meck TFT WDT, isolated mesh_nvs
     {7965728, "eeb792ac151d46bd9405772c6c5d835758b5a4cd1394e7d6ab7bd58f02febc8b"}, // Meck TFT WDT, early P4 DFS guard
     {7965552, "a27b38c769eeb74938825ec63fd6008764c9a19947b65c747a2b752e197e931b"}, // Meck 0.9.2 TFT WiFi + progress watchdog
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
@@ -177,23 +178,21 @@ bool EmptyOrRestore(const esp_partition_t *part,const uint8_t expected[32]) {
   return ArmRestore(expected);
 }
 
-// refuse to discard any valid unrecognised app, or to proceed on read errors
-bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same) {
-  esp_partition_pos_t pos{part->address,part->size};
-  esp_image_metadata_t meta{};
-  auto result = esp_image_verify(ESP_IMAGE_VERIFY,&pos,&meta);
-  if (result == ESP_ERR_IMAGE_INVALID) return EmptyOrRestore(part,expected);
-  uint8_t digest[32];
-  if (result != ESP_OK || !Inspect(part,meta,digest)) return false;
-  same = !memcmp(expected,digest,32);
-  if (same) return true;
+std::string SavePath(const uint8_t digest[32]) {
   std::string path = std::string(kFirmwareDir) + "/save-";
-  for (uint8_t v : digest) {
+  for (int i=0;i<32;i++) {
+    uint8_t v=digest[i];
     char hex[3];
     snprintf(hex,sizeof(hex),"%02x",v);
     path += hex;
   }
   path += ".bin";
+  return path;
+}
+
+bool SaveImage(const esp_partition_t *part,const esp_image_metadata_t &meta,
+               const uint8_t digest[32],bool onlyPending) {
+  const std::string path=SavePath(digest);
   const std::string tmp = path + ".tmp";
   auto verified=[&](const std::string &candidate){
     FILE *old=fopen(candidate.c_str(),"rb");
@@ -206,22 +205,42 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
     return good;
   };
   struct stat st{};
-  if (stat(path.c_str(),&st)==0) return verified(path) && ArmRestore(digest);
+  if (stat(path.c_str(),&st)==0) return verified(path);
   if (errno!=ENOENT) return false;
-  if (stat(tmp.c_str(),&st)==0) {
-    // A cold boot between close and rename leaves a complete temporary backup.
-    // Never discard an unknown/partial file or arm a restore without rereading.
-    if (!verified(tmp) || rename(tmp.c_str(),path.c_str())!=0) return false;
-    return verified(path) && ArmRestore(digest);
-  }
-  if (errno!=ENOENT) return false;
-  SetProgress("Sauvegarde SD...",0);
-  FILE *out=fopen(tmp.c_str(),"wb");
-  if(!out) return false;
+  size_t offset=0;
   uint8_t block[2048];
+  FILE *out=nullptr;
+  if (stat(tmp.c_str(),&st)==0) {
+    // Do not truncate, trust file length alone or resume a foreign image.
+    if (st.st_size<=0 || size_t(st.st_size)>meta.image_len) return false;
+    out=fopen(tmp.c_str(),"r+b");
+    if (!out) return false;
+    uint8_t saved[sizeof(block)];
+    SetProgress("Verification de la sauvegarde...",0);
+    while(offset<size_t(st.st_size)) {
+      size_t take=std::min(sizeof(block),size_t(st.st_size)-offset);
+      if (esp_partition_read(part,offset,block,take)!=ESP_OK ||
+          fread(saved,1,take,out)!=take || memcmp(block,saved,take)) {
+        fclose(out);
+        return false;
+      }
+      offset+=take;
+    }
+    if (fgetc(out)!=EOF || ferror(out) || fseek(out,offset,SEEK_SET)!=0) {
+      fclose(out);
+      return false;
+    }
+    printf("Backup resume offset=%lu\n",(unsigned long)offset);
+  } else {
+    if (errno!=ENOENT || onlyPending) return false;
+    out=fopen(tmp.c_str(),"wb");
+    if (!out) return false;
+  }
+  SetProgress(offset ? "Reprise sauvegarde SD..." : "Sauvegarde SD...",int(offset*100/meta.image_len));
   bool ok=true;
-  for(size_t offset=0;ok && offset<meta.image_len;){
+  for(;ok && offset<meta.image_len;){
     size_t take=std::min(sizeof(block),size_t(meta.image_len-offset));
+    take=std::min(take,65536-offset%65536);
     ok=esp_partition_read(part,offset,block,take)==ESP_OK && fwrite(block,1,take,out)==take;
     offset+=take;
     // Bound the dirty tail of large FAT backups. A partial temporary file
@@ -239,7 +258,35 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
 #endif
   if(fclose(out)!=0 || !ok) return false;
   if(rename(tmp.c_str(),path.c_str())!=0) return false;
-  return verified(path) && ArmRestore(digest);
+  return verified(path);
+}
+
+// Mount-time recovery never touches OTA selection, journal or slot.
+enum class ResumeResult { None, Saved, Blocked };
+ResumeResult ResumePartial() {
+  const auto *part=Active();
+  esp_image_metadata_t meta{};
+  uint8_t digest[32];
+  if (!Inspect(part,meta,digest)) return ResumeResult::None;
+  std::string path=SavePath(digest);
+  struct stat st{};
+  if (stat((path+".tmp").c_str(),&st)!=0)
+    return errno==ENOENT ? ResumeResult::None : ResumeResult::Blocked;
+  if (stat(path.c_str(),&st)==0 || errno!=ENOENT) return ResumeResult::Blocked;
+  return SaveImage(part,meta,digest,true) ? ResumeResult::Saved : ResumeResult::Blocked;
+}
+
+// refuse to discard any valid unrecognised app, or to proceed on read errors
+bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same) {
+  esp_partition_pos_t pos{part->address,part->size};
+  esp_image_metadata_t meta{};
+  auto result = esp_image_verify(ESP_IMAGE_VERIFY,&pos,&meta);
+  if (result == ESP_ERR_IMAGE_INVALID) return EmptyOrRestore(part,expected);
+  uint8_t digest[32];
+  if (result != ESP_OK || !Inspect(part,meta,digest)) return false;
+  same = !memcmp(expected,digest,32);
+  if (same) return true;
+  return SaveImage(part,meta,digest,false) && ArmRestore(digest);
 }
 
 // Factory stays selected throughout. Never set the boot target on installation.
