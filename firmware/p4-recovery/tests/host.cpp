@@ -25,17 +25,29 @@ struct esp_partition_pos_t {uint32_t address,size;};
 struct esp_image_metadata_t {esp_image_header_t image;uint32_t image_len;};
 constexpr int ESP_PARTITION_TYPE_DATA=1, ESP_PARTITION_SUBTYPE_DATA_OTA=0, ESP_ERR_IMAGE_INVALID=-1;
 esp_partition_t slot={0x1a0000,0xd80000,16},factory={0x20000,0x180000,0},ota={0xf000,0x2000,0};
+using esp_partition_subtype_t=int;
+esp_partition_t journal={0x12000,4096,64};
 int count=1;
 int esp_ota_get_app_partition_count(){return count;}
 const esp_partition_t* esp_ota_get_running_partition(){return &factory;}
-const esp_partition_t* esp_partition_find_first(int type,int t,void*){
- if(type==1) return &ota;
+const esp_partition_t* esp_partition_find_first(int type,int t,const char*){
+ if(type==1) return t==64?&journal:&ota;
  assert(t==16); return &slot;
 }
 std::vector<uint8_t> flash(16777216,255);
 int erases=0;
 int esp_partition_read(const esp_partition_t*p,size_t off,void*data,size_t n){
  assert(off+n<=p->size);memcpy(data,&flash[p->address+off],n);return ESP_OK;
+}
+bool tear=false;
+int esp_partition_erase_range(const esp_partition_t *p,size_t off,size_t n){
+ assert(p==&journal && off==0 && n==4096);
+ memset(flash.data()+p->address,255,n);return 0;
+}
+int esp_partition_write(const esp_partition_t *p,size_t off,const void* bytes,size_t n){
+ assert(p==&journal && off==0 && n<=4096);
+ for(size_t i=0;i<(tear?n/2:n);++i)flash[p->address+i]&=static_cast<const uint8_t*>(bytes)[i];
+ return 0;
 }
 int esp_image_verify(int,const esp_partition_pos_t*p,esp_image_metadata_t*m){
  auto b=&flash[p->address];memcpy(&m->image,b,24);
@@ -95,6 +107,13 @@ int main(int argc,char**argv){
  ota.address+=4096;assert(!apply(m));ota.address-=4096;
  slot.size-=65536;assert(!apply(m));slot.size+=65536;
  assert(!apply(argv[3])); // Recovery cannot install itself
+ flash[slot.address+slot.size-1]=0;
+ assert(!apply(m)); // unrecognised data even at the last byte
+ flash[slot.address+slot.size-1]=255;
+ journal.address+=4096;assert(!apply(m));journal.address-=4096;
+ tear=true; assert(!apply(m)); tear=false;
+ assert(!apply(m)); // torn journal must not authorize recovery
+ esp_partition_erase_range(&journal,0,4096); // test fixture reset
  assert(!erases);
  assert(apply(m) && !boots && Boot());
  assert(apply(m) && erases==1);
@@ -112,9 +131,14 @@ int main(int argc,char**argv){
  mbedtls_sha256(v.data(),v.size()-32,v.data()+v.size()-32,0);
  std::ofstream("bad.bin",std::ios::binary).write((char*)v.data(),v.size());
  assert(!apply("bad.bin") && erases==1);
+ std::string tmp=std::string("save-")+catalog[0].hex+".bin.tmp";
+ std::ofstream(tmp)<<"keep";
+ assert(!apply(j) && erases==1 && fs::file_size(tmp)==4);
+ fs::remove(tmp);
  cut=4096;
  assert(!apply(j) && !Boot() && erases==2);
  cut=SIZE_MAX;
+ assert(!apply(j) && erases==2);
  std::string backup;
  for(auto &e:fs::directory_iterator(".")){
    if(e.path().filename().string().find("save-")==0)backup=e.path().string();
@@ -137,6 +161,7 @@ int main(int argc,char**argv){
  for(size_t i=0;i<flash.size();++i)
    if(i<slot.address || i>=slot.address+slot.size)assert(flash[i]==255);
  printf("PASS: 100 replacements, %d mock erases, %d boot selections\n",erases,boots);
+ puts("PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup");
  puts("PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files");
  puts("PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries");
 }

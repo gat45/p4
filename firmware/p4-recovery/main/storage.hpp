@@ -1,13 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0
 // Compiled by both the ESP-IDF project and the host fault-injection tests.
 #pragma once
+#include <cerrno>
+// One scratch sector in the original unused gap. This is a recovery
+// constraint on the next write, NEVER a permission to start an app.
+const esp_partition_t *Journal() {
+  auto *p=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,static_cast<esp_partition_subtype_t>(0x40),"transaction");
+  return p && p->address==0x12000 && p->size==4096 ? p : nullptr;
+}
+
 const esp_partition_t *Active() {
   const auto *running = esp_ota_get_running_partition();
   const auto *app = esp_partition_find_first(ESP_PARTITION_TYPE_APP,
       ESP_PARTITION_SUBTYPE_APP_OTA_0, nullptr);
   const auto *ota = esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
       ESP_PARTITION_SUBTYPE_DATA_OTA, nullptr);
-  if (!running || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY ||
+  if (!Journal() || !running || running->subtype != ESP_PARTITION_SUBTYPE_APP_FACTORY ||
       running->address != 0x20000 || running->size != 0x180000 ||
       !app || app->address != 0x1a0000 || app->size != 0xd80000 ||
       !ota || ota->address != 0xf000 || ota->size != 0x2000 ||
@@ -17,11 +25,11 @@ const esp_partition_t *Active() {
 
 // Only the two reference build identities are candidates. Compare the digest
 // embedded by esptool (not the hash of the complete file) before any erase.
-bool Allowed(const uint8_t *digest, size_t size) {
   static const struct { size_t bytes; const char *hex; } catalog[] = {
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
     {810992, "86dbce3edea14ee94aee768ffdba03746e5c04d670775f2995b7cf81180b5f94"},
   };
+bool Allowed(const uint8_t *digest, size_t size) {
   const char *digits = "0123456789abcdef";
   for (const auto &item : catalog) {
     if (item.bytes != size) continue;
@@ -35,13 +43,29 @@ bool Allowed(const uint8_t *digest, size_t size) {
   return false;
 }
 
+bool Readback(const esp_partition_t *part,size_t n,const uint8_t expected[32]) {
+  uint8_t block[2048], hash[32];
+  mbedtls_sha256_context ctx;
+  mbedtls_sha256_init(&ctx);
+  bool ok=!mbedtls_sha256_starts(&ctx,0);
+  for (size_t i=0;ok && i<n;) {
+    size_t take=std::min(n-i,sizeof(block));
+    ok=esp_partition_read(part,i,block,take)==ESP_OK &&
+       !mbedtls_sha256_update(&ctx,block,take);
+    i+=take;
+  }
+  ok=ok && !mbedtls_sha256_finish(&ctx,hash) && !memcmp(hash,expected,32);
+  mbedtls_sha256_free(&ctx);
+  return ok;
+}
+
 bool Inspect(const esp_partition_t *part, esp_image_metadata_t &meta, uint8_t digest[32]) {
   if (!part) return false;
   esp_partition_pos_t pos{part->address, part->size};
   return esp_image_verify(ESP_IMAGE_VERIFY, &pos, &meta) == ESP_OK &&
          meta.image.hash_appended && meta.image_len >= 32 && meta.image_len <= part->size &&
          esp_partition_read(part,meta.image_len-32,digest,32) == ESP_OK &&
-         Allowed(digest,meta.image_len);
+         Allowed(digest,meta.image_len) && Readback(part,meta.image_len-32,digest);
 }
 
 bool Boot() {
@@ -82,12 +106,56 @@ bool CompatibleApp(FILE *f, size_t size) {
   return ok;
 }
 
+struct Record {
+  uint32_t version;
+  uint8_t restore[32];
+  uint8_t hash[32];
+};
+
+bool RecordValid(const Record &r) {
+  uint8_t hash[32];
+  return r.version==0x52430101 &&
+         !mbedtls_sha256(reinterpret_cast<const uint8_t *>(&r),36,hash,0) &&
+         !memcmp(hash,r.hash,32);
+}
+
+bool ArmRestore(const uint8_t digest[32]) {
+  const auto *p=Journal();
+  Record r{}, copy{};
+  r.version=0x52430101;
+  memcpy(r.restore,digest,32);
+  return p && !mbedtls_sha256(reinterpret_cast<const uint8_t *>(&r),36,r.hash,0) &&
+         esp_partition_erase_range(p,0,p->size)==ESP_OK &&
+         esp_partition_write(p,0,&r,sizeof(r))==ESP_OK &&
+         esp_partition_read(p,0,&copy,sizeof(copy))==ESP_OK &&
+         RecordValid(copy) && !memcmp(&r,&copy,sizeof(r));
+}
+
+// An invalid application alone never authorizes erase. A torn marker
+// blocks recovery in this prototype, requiring offline inspection.
+bool EmptyOrRestore(const esp_partition_t *part,const uint8_t expected[32]) {
+  Record r{};
+  const auto *p=Journal();
+  if (!p || esp_partition_read(p,0,&r,sizeof(r))!=ESP_OK) return false;
+  if (RecordValid(r)) return !memcmp(r.restore,expected,32);
+  auto erased=[](const uint8_t *b,size_t n) {
+    return std::all_of(b,b+n,[](uint8_t v){return v==0xff;});
+  };
+  if (!erased(reinterpret_cast<const uint8_t *>(&r),sizeof(r))) return false;
+  uint8_t buf[2048];
+  for (size_t i=0;i<part->size;i+=sizeof(buf)) {
+    if (esp_partition_read(part,i,buf,sizeof(buf))!=ESP_OK ||
+        !erased(buf,sizeof(buf))) return false;
+  }
+  return ArmRestore(expected);
+}
+
 // refuse to discard any valid unrecognised app, or to proceed on read errors
 bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same) {
   esp_partition_pos_t pos{part->address,part->size};
   esp_image_metadata_t meta{};
   auto result = esp_image_verify(ESP_IMAGE_VERIFY,&pos,&meta);
-  if (result == ESP_ERR_IMAGE_INVALID) return true; // empty or interrupted
+  if (result == ESP_ERR_IMAGE_INVALID) return EmptyOrRestore(part,expected);
   uint8_t digest[32];
   if (result != ESP_OK || !Inspect(part,meta,digest)) return false;
   same = !memcmp(expected,digest,32);
@@ -111,7 +179,9 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
     return good;
   };
   struct stat st{};
-  if (stat(path.c_str(),&st)==0) return verified();
+  if (stat(path.c_str(),&st)==0) return verified() && ArmRestore(digest);
+  if (errno!=ENOENT) return false;
+  if (stat(tmp.c_str(),&st)==0 || errno!=ENOENT) return false;
   SetProgress("Sauvegarde SD...",0);
   FILE *out=fopen(tmp.c_str(),"wb");
   if(!out) return false;
@@ -122,9 +192,13 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
     ok=esp_partition_read(part,offset,block,take)==ESP_OK && fwrite(block,1,take,out)==take;
     offset+=take;
   }
+  if (ok) ok=fflush(out)==0;
+#ifdef ESP_PLATFORM
+  if (ok) ok=fsync(fileno(out))==0;
+#endif
   if(fclose(out)!=0 || !ok) return false;
   if(rename(tmp.c_str(),path.c_str())!=0) return false;
-  return verified();
+  return verified() && ArmRestore(digest);
 }
 
 // Factory stays selected throughout. Never set the boot target on installation.
@@ -164,6 +238,11 @@ bool Install(FILE *f, size_t size) {
   if (esp_ota_end(handle)!=ESP_OK || !Inspect(part,meta,actual) ||
       meta.image_len!=size || memcmp(actual,expected,32)) {
     SetProgress("Verification en echec - restaurer",-1);
+    return false;
+  }
+  const auto *journal=Journal();
+  if (!journal || esp_partition_erase_range(journal,0,journal->size)!=ESP_OK) {
+    SetProgress("Image verifiee - journal a controler",-1);
     return false;
   }
   SetProgress("Image verifiee. Demarrage manuel.",100);

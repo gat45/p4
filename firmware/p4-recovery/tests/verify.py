@@ -9,6 +9,7 @@ expected = [
     ("nvs", 1, 2, 0x9000, 0x6000),
     ("otadata", 1, 0, 0xf000, 0x2000),
     ("phy_init", 1, 1, 0x11000, 0x1000),
+    ("transaction", 1, 64, 0x12000, 0x1000),
     ("factory", 0, 0, 0x20000, 0x180000),
     ("active", 0, 16, 0x1a0000, 0xd80000),
     ("mesh_nvs", 1, 2, 0xf20000, 0x10000),
@@ -45,7 +46,7 @@ def image(path, limit, project=None):
     check(data[23] == 1, "missing embedded SHA")
     if project:
         check(data[80:112].split(b"\0")[0] == project, "application identity")
-        check(data[48:80].split(b"\0")[0] == b"0.1.0-tft", "version")
+        check(data[48:80].split(b"\0")[0] == b"0.1.1-tft", "version")
     checksum, pos = 0xef, 24
     for _ in range(data[1]):
         length = struct.unpack_from("<I", data, pos + 4)[0]
@@ -62,7 +63,7 @@ def image(path, limit, project=None):
 
 partitions = (build / "partition_table/partition-table.bin").read_bytes()
 table(partitions)
-for index in (0, 32*4 + 8, 32*7 + 16):
+for index in (0, 32*5 + 8, 32*8 + 16):
     bad = bytearray(partitions)
     bad[index] ^= 1
     try:

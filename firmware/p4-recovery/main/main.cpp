@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0
 // P4 Recovery R1, adapted from pelgraine/DualMesh on 2026-12-17.
+#include <unistd.h>
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>
@@ -85,10 +86,26 @@ void RefreshFileList() {
   }
   int count = 0;
   struct dirent *ent;
+  // Show the two known restore names before the bounded file list.
+  std::vector<std::string> files;
   while ((ent = readdir(dir)) != NULL) {
     const char *dot = strrchr(ent->d_name, '.');
     if (dot == NULL || strcasecmp(dot, ".bin") != 0) continue;
-    lv_obj_t *btn = lv_list_add_button(g_file_list, LV_SYMBOL_FILE, ent->d_name);
+    std::string name=ent->d_name;
+    if (name.find_first_of("/\\\\:")!=std::string::npos) continue;
+    if (files.size()<64) files.push_back(name);
+    ++count;
+  }
+  closedir(dir);
+  for (const auto &known:catalog) {
+    std::string name=std::string("save-")+known.hex+".bin";
+    struct stat st{};
+    if (stat((std::string(kFirmwareDir)+"/"+name).c_str(),&st)) continue;
+    files.erase(std::remove(files.begin(),files.end(),name),files.end());
+    files.insert(files.begin(),name);
+  }
+  for (auto &name:files) {
+    lv_obj_t *btn = lv_list_add_button(g_file_list, LV_SYMBOL_FILE, name.c_str());
     lv_obj_add_event_cb(
         btn,
         [](lv_event_t *e) {
@@ -100,9 +117,8 @@ void RefreshFileList() {
                                 lv_list_get_button_text(g_file_list, btn));
         },
         LV_EVENT_CLICKED, NULL);
-    if (++count == 64) { lv_list_add_text(g_file_list,"Limite de 64 images"); break; }
   }
-  closedir(dir);
+  if (count>64) lv_list_add_text(g_file_list,"Liste limitee a 64 images + sauvegardes");
   if (count == 0) lv_list_add_text(g_file_list, "Aucune image dans /P4/firmware");
 }
 
@@ -188,7 +204,7 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_pad_row(scr, 14, 0);
 
   lv_obj_t *title = lv_label_create(scr);
-  lv_label_set_text(title, "P4    /    RECOVERY    R1");
+  lv_label_set_text(title, "P4    /    RECOVERY    R1.1");
   lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
   lv_obj_set_style_text_color(title, lv_color_hex(0xE8EDF2), 0);
 
