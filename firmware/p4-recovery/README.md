@@ -1,6 +1,6 @@
 # P4 Recovery TFT · R1.2
 
-[Simulateur Windows et capture R1.2](sim/README.md)
+[Simulateur Windows et capture R1.2](sim/README.md) · [Validation ESP-EMU sous WSL2](emu/README.md)
 
 Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Aucun essai physique. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
 
