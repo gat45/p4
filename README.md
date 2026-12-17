@@ -651,3 +651,7 @@ LiveKit SDK v0.3.9 — Developer Preview, pas production ready. Thread model doc
 
 
 
+
+## P4 Recovery TFT
+
+[Audit et plan du Recovery permanent à un seul emplacement](./docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md) — 17 décembre 2026. Architecture proposée, validation matérielle en attente.
