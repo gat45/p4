@@ -158,7 +158,7 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R2.1 | list | boot");
+        puts("P4 Recovery R2.2 | list | boot");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");

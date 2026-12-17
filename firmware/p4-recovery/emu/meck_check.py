@@ -12,7 +12,7 @@ guest=meck.read_bytes()
 assert len(image)==0x1000000 and len(guest)<=0xd80000
 assert guest[-32:]==hashlib.sha256(guest[:-32]).digest()
 assert b'p4-guest-progress' in guest and guest[-32:].hex().encode() in image[0x20000:0x1a0000]
-assert b'0.2.1-tft' in image[0x20030:0x20050]
+assert b'0.2.2-tft' in image[0x20030:0x20050]
 image[0x1a0000:0x1a0000+len(guest)]=guest
 with tempfile.TemporaryDirectory(dir=stock.parent) as tmp:
     path=Path(tmp)/'meck.virtual'
@@ -30,6 +30,6 @@ with tempfile.TemporaryDirectory(dir=stock.parent) as tmp:
     print(*[l for l in uart.splitlines() if any(t in l for t in
           ('R2:', 'App version:', 'Loaded app', 'Boot refused','rst:'))],sep='\n')
     pos=0
-    for token in ['R2: factory only','0.2.1-tft','R2: recovery entered','R2: ticket consumed, guest once',stop]:
+    for token in ['R2: factory only','0.2.2-tft','R2: recovery entered','R2: ticket consumed, guest once',stop]:
         pos=uart.index(token,pos)+len(token)
     print('PASS Meck image selected, stopped before execution')

@@ -10,7 +10,9 @@ here = Path(__file__).resolve().parent
 mode, guest_path, output = sys.argv[1:4]
 guest = Path(guest_path).read_bytes()
 out = Path(output)
-if (guest[80:112].split(b'\0')[0] != b'confirm-crash' or len(guest)>0xd80000
+identity=guest[80:112].split(b'\0')[0]
+freeze_meck=identity==b't-display-p4' and b'EMU ONLY LVGL frozen after four updates' in guest
+if ((identity != b'confirm-crash' and not freeze_meck) or len(guest)>0xd80000
         or hashlib.sha256(guest[:-32]).digest()!=guest[-32:]):
     raise SystemExit('Expected test guest')
 if mode == 'catalog':

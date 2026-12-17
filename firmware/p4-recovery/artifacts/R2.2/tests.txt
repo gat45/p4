@@ -1,0 +1,297 @@
+WSL2 ESP-EMU 1.6.0 / ESP32-P4 rev 1.0 / synthetic devices only
+
+R2.1 baseline (UART excerpt)
+R2: factory only
+R2: recovery entered
+R2: ticket consumed, guest once
+I (1204) app_init: App version:      0.9.2-tft-at
+I (1218) pm: Frequency switching config: CPU_MAX: 360, APB_MAX: 100, APB_MIN: 40, Light sleep: DISABLED
+assert failed: esp_pm_configure pm_impl.c:514 (res)
+Rebooting...
+R2: factory only
+R2: recovery entered
+
+normal-final
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: recovery entered
+I (368) main_task: Returned from app_main()
+rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: ticket consumed, guest once
+I (1204) app_init: App version:      0.9.2-tft-at
+Meck clock APB=100 floor=180 MHz
+Meck: DFS enabled (max=360 MHz, min=180 MHz, light_sleep=0)
+Meck WDT armed 15000ms
+lvgl_ui_task start
+meck_app_init: Meck stack ready
+MeckUI: home screen loaded
+I (26868) main_task: Returned from app_main()
+PASS normal 700810d4dd91823dabc150ca8261def058db20678c34207393798f49a5208dd2
+
+freeze-final
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: recovery entered
+I (368) main_task: Returned from app_main()
+rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: ticket consumed, guest once
+I (1204) app_init: App version:      0.9.2-tft-at
+Meck clock APB=100 floor=180 MHz
+Meck: DFS enabled (max=360 MHz, min=180 MHz, light_sleep=0)
+Meck WDT armed 15000ms
+lvgl_ui_task start
+EMU ONLY LVGL frozen after four updates
+E (22958) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (22958) task_wdt:  - p4-guest-progress (CPU 0/1)
+E (22958) task_wdt: Tasks currently running:
+E (22958) task_wdt: CPU 0: IDLE0
+E (22958) task_wdt: CPU 1: IDLE1
+E (22958) task_wdt: Print CPU 0 (current core) registers
+E (22958) task_wdt: Aborting.
+E (22958) task_wdt: Print CPU 1 registers
+Rebooting...
+rst:0xc (SW_CPU_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+R2: recovery entered
+I (368) main_task: Returned from app_main()
+PASS freeze dcbfdd9d180a9d88f897eabc706816067eaaeed6f47f6c0ed77327c8c976dddd
+
+t0
+old 177696 2b4c15f9fd0885040a99d82c19b38d46a0f24d08cd8bd1792098c6fe851166b8 new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+PASS cut 3 backup identical, restored previous image journal empty, FAT clean
+PASS cut 2 backup identical, restored previous image journal empty, FAT clean
+PASS cut 4 backup identical, verified replacement journal empty, FAT clean
+PASS cut 5 backup identical, verified replacement journal empty, FAT clean
+
+t1
+old 177696 2b4c15f9fd0885040a99d82c19b38d46a0f24d08cd8bd1792098c6fe851166b8 new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+PASS cut 6 old intact, temporary bytes 0 fsck 1
+PASS cut 7 old intact, temporary bytes 177696 fsck 0
+PASS cut 8 backup identical, verified replacement journal empty, FAT clean
+PASS cut 1 backup identical, verified replacement journal empty, FAT clean
+
+full
+old 7965552 57a8b2764799543e35b967cc2f8a5dd6b0e84d40581699622c4d37eba874f6fd new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+PASS cut 3 backup identical, restored previous image journal empty, FAT clean
+
+temp
+old 7965728 700810d4dd91823dabc150ca8261def058db20678c34207393798f49a5208dd2 new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+BLOCKED cut 6: incomplete backup retained, no flash change, temporary bytes 0 fsck 1
+fsck.fat 4.2 (2021-01-31)
+Reclaimed 15436 unused clusters (7903232 bytes).
+
+Leaving filesystem unchanged.
+card.img: 4 files, 1587/129022 clusters
+
+PASS cut 7 backup identical, verified replacement journal empty, FAT clean
+
+checkpoint
+old 7965728 700810d4dd91823dabc150ca8261def058db20678c34207393798f49a5208dd2 new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+BLOCKED cut 6: incomplete backup retained, no flash change, temporary bytes 7929856 fsck 0
+fsck.fat 4.2 (2021-01-31)
+card.img: 4 files, 17075/129022 clusters
+
+PASS cut 7 backup identical, verified replacement journal empty, FAT clean
+
+restore22
+old 7965728 700810d4dd91823dabc150ca8261def058db20678c34207393798f49a5208dd2 new 810992 30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+PASS cut 3 backup identical, restored previous image journal empty, FAT clean
+
+UART excerpt 3-3
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Sauvegarde SD... 0
+TEST progress Installation... 0
+CUT READY 3
+
+UART excerpt 3-9
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Installation... 0
+TEST progress Installation... 0
+TEST progress Installation... 1
+TEST progress Installation... 2
+TEST progress Installation... 3
+TEST progress Installation... 4
+TEST progress Installation... 4
+TEST progress Installation... 5
+TEST progress Installation... 6
+TEST progress Installation... 7
+TEST progress Installation... 8
+TEST progress Installation... 9
+TEST progress Installation... 9
+TEST progress Installation... 10
+TEST progress Installation... 11
+TEST progress Installation... 12
+TEST progress Installation... 13
+TEST progress Installation... 13
+TEST progress Installation... 14
+TEST progress Installation... 15
+TEST progress Installation... 16
+TEST progress Installation... 17
+TEST progress Installation... 18
+TEST progress Installation... 18
+TEST progress Installation... 19
+TEST progress Installation... 20
+TEST progress Installation... 21
+TEST progress Installation... 22
+TEST progress Installation... 23
+TEST progress Installation... 23
+TEST progress Installation... 24
+TEST progress Installation... 25
+TEST progress Installation... 26
+TEST progress Installation... 27
+TEST progress Installation... 27
+TEST progress Installation... 28
+TEST progress Installation... 29
+TEST progress Installation... 30
+TEST progress Installation... 31
+TEST progress Installation... 32
+TEST progress Installation... 32
+TEST progress Installation... 33
+TEST progress Installation... 34
+TEST progress Installation... 35
+TEST progress Installation... 36
+TEST progress Installation... 37
+TEST progress Installation... 37
+TEST progress Installation... 38
+TEST progress Installation... 39
+TEST progress Installation... 40
+TEST progress Installation... 41
+TEST progress Installation... 41
+TEST progress Installation... 42
+TEST progress Installation... 43
+TEST progress Installation... 44
+TEST progress Installation... 45
+TEST progress Installation... 46
+TEST progress Installation... 46
+TEST progress Installation... 47
+TEST progress Installation... 48
+TEST progress Installation... 49
+TEST progress Installation... 50
+TEST progress Installation... 51
+TEST progress Installation... 51
+TEST progress Installation... 52
+TEST progress Installation... 53
+TEST progress Installation... 54
+TEST progress Installation... 55
+TEST progress Installation... 55
+TEST progress Installation... 56
+TEST progress Installation... 57
+TEST progress Installation... 58
+TEST progress Installation... 59
+TEST progress Installation... 60
+TEST progress Installation... 60
+TEST progress Installation... 61
+TEST progress Installation... 62
+TEST progress Installation... 63
+TEST progress Installation... 64
+TEST progress Installation... 64
+TEST progress Installation... 65
+TEST progress Installation... 66
+TEST progress Installation... 67
+TEST progress Installation... 68
+TEST progress Installation... 69
+TEST progress Installation... 69
+TEST progress Installation... 70
+TEST progress Installation... 71
+TEST progress Installation... 72
+TEST progress Installation... 73
+TEST progress Installation... 74
+TEST progress Installation... 74
+TEST progress Installation... 75
+TEST progress Installation... 76
+TEST progress Installation... 77
+TEST progress Installation... 78
+TEST progress Installation... 78
+TEST progress Installation... 79
+TEST progress Installation... 80
+TEST progress Installation... 81
+TEST progress Installation... 82
+TEST progress Installation... 83
+TEST progress Installation... 83
+TEST progress Installation... 84
+TEST progress Installation... 85
+TEST progress Installation... 86
+TEST progress Installation... 87
+TEST progress Installation... 88
+TEST progress Installation... 88
+TEST progress Installation... 89
+TEST progress Installation... 90
+TEST progress Installation... 91
+TEST progress Installation... 92
+TEST progress Installation... 92
+TEST progress Installation... 93
+TEST progress Installation... 94
+TEST progress Installation... 95
+TEST progress Installation... 96
+TEST progress Installation... 97
+TEST progress Installation... 97
+TEST progress Installation... 98
+TEST progress Installation... 99
+TEST progress Image verifiee. Demarrage manuel. 100
+TEST verified
+
+UART excerpt 6-6
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Sauvegarde SD... 0
+CUT READY 6
+
+UART excerpt 6-0
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Sauvegarde impossible - application intacte -1
+TEST install failed
+
+UART excerpt 7-7
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Sauvegarde SD... 0
+CUT READY 7
+
+UART excerpt 7-0
+R2: factory only
+R2: recovery entered
+Name: EMUSD
+Size: 64MB
+SSR: bus_width=4
+SD mounted
+TEST progress Installation... 0
+TEST progress Installation... 8
+TEST progress Installation... 16
+TEST progress Installation... 24
+TEST progress Installation... 32
+TEST progress Installation... 40
+TEST progress Installation... 48
+TEST progress Installation... 56
+TEST progress Installation... 64
+TEST progress Installation... 72
+TEST progress Installation... 80
+TEST progress Installation... 88
+TEST progress Installation... 96
+TEST progress Image verifiee. Demarrage manuel. 100
+TEST verified
+
+Host regression
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

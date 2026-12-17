@@ -9,7 +9,7 @@ common=(--chip esp32p4 --rom esp32p4_rev0_rom.elf --efuse rev1.virtual.efuse
   --inject-on 'No verified application' --inject 'boot\n')
 ./esp-emu "${common[@]}" --i2c-dev 0:0x68,fill=0 --firmware r12.virtual --timeout 12s \
   --exit-on 'Boot refused by recovery' </dev/null > checks.log 2>&1
-for value in 'chip revision: v1.0' 'Found 32MB PSRAM' 'App version:      0.2.1-tft' 'TFT unavailable' 'No verified application' '^Boot refused by recovery'; do
+for value in 'chip revision: v1.0' 'Found 32MB PSRAM' 'App version:      0.2.2-tft' 'TFT unavailable' 'No verified application' '^Boot refused by recovery'; do
   grep -m1 "$value" checks.log
 done
 if [[ "${1:-}" != --panel ]]; then exit 0; fi

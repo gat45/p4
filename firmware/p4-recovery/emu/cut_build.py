@@ -4,7 +4,7 @@ import sys
 
 root=Path(sys.argv[1])
 size=Path(sys.argv[2]).stat().st_size
-assert 65536<size<0xd0000
+assert 65536<size<(0xd80000 if sys.argv[3:]==['--sd'] else 0xd0000)
 def change(path, edits):
     text=path.read_text(encoding="utf8")
     for anchor,new in edits:
@@ -49,3 +49,37 @@ void test_install(int point) {
         test_install(atoi(line+3));
       } else if (strcmp(line, "list")'''),
     ('SerialTask,"serial",8192','SerialTask,"serial",24576')])
+
+if sys.argv[3:]==['--sd']:
+    main=root/'main.cpp'
+    source=main.read_text(encoding="utf8")
+    a=source.index('    const auto *src=esp_partition_find_first')
+    b=source.index('    esp_image_metadata_t meta{};',a)
+    main.write_text(source[:a]+'''    if (!lilygo_device_driver::TDisplayP4Driver::GetInstance().InitSdmmc("/sdcard")) {
+        puts("SD mount failed"); return;
+    }
+    puts("SD mounted");
+    std::string path=std::string(kFirmwareDir)+"/new.bin";
+    if (point==9) {
+        DIR *dir=opendir(kFirmwareDir);
+        if (!dir) abort();
+        path.clear();
+        while (auto *e=readdir(dir)) {
+            std::string name=e->d_name;
+            if (name.size()==73 && name.find("save-")==0 && name.substr(69)==".bin")
+                path=std::string(kFirmwareDir)+"/"+name;
+        }
+        closedir(dir);
+        if (path.empty()) { puts("SD no backup"); return; }
+    }
+    struct stat st{};
+    FILE *f=fopen(path.c_str(),"rb");
+    if (!f || stat(path.c_str(),&st) || !Install(f,st.st_size)) {
+        puts("TEST install failed"); return;
+    }
+    fclose(f);
+'''+source[b:],encoding='utf8')
+    change(root/'storage.hpp',[
+        ('  if (ok) ok=fflush(out)==0;', '  pause_at(6);\n  if (ok) ok=fflush(out)==0;'),
+        ('  if(rename(tmp.c_str()', '  pause_at(7);\n  if(rename(tmp.c_str()'),
+        ('  if(rename(tmp.c_str(),path.c_str())!=0) return false;', '  if(rename(tmp.c_str(),path.c_str())!=0) return false;\n  pause_at(8);')])

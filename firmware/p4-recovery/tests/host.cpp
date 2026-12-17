@@ -56,9 +56,11 @@ int main(int argc,char**argv){
  std::ofstream(tmp)<<"keep";
  assert(!apply(j) && erases==1 && fs::file_size(tmp)==4);
  fs::remove(tmp);
+ fs::copy_file(m,tmp); // power loss after closing the temporary backup
  cut=4096;
  assert(!apply(j) && !Boot() && erases==2);
  cut=SIZE_MAX;
+ assert(!fs::exists(tmp));
  assert(!apply(j) && erases==2);
  std::string backup;
  for(auto &e:fs::directory_iterator(".")){

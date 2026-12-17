@@ -31,6 +31,7 @@ const esp_partition_t *Active() {
 // Only the reference build identities are candidates. Compare the digest
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
+    {7965728, "eeb792ac151d46bd9405772c6c5d835758b5a4cd1394e7d6ab7bd58f02febc8b"}, // Meck TFT WDT, early P4 DFS guard
     {7965552, "a27b38c769eeb74938825ec63fd6008764c9a19947b65c747a2b752e197e931b"}, // Meck 0.9.2 TFT WiFi + progress watchdog
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
     {810992, "86dbce3edea14ee94aee768ffdba03746e5c04d670775f2995b7cf81180b5f94"},
@@ -194,8 +195,8 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
   }
   path += ".bin";
   const std::string tmp = path + ".tmp";
-  auto verified=[&](){
-    FILE *old=fopen(path.c_str(),"rb");
+  auto verified=[&](const std::string &candidate){
+    FILE *old=fopen(candidate.c_str(),"rb");
     if(!old) return false;
     uint8_t stored[32];
     bool good=CompatibleApp(old,meta.image_len) &&
@@ -205,9 +206,15 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
     return good;
   };
   struct stat st{};
-  if (stat(path.c_str(),&st)==0) return verified() && ArmRestore(digest);
+  if (stat(path.c_str(),&st)==0) return verified(path) && ArmRestore(digest);
   if (errno!=ENOENT) return false;
-  if (stat(tmp.c_str(),&st)==0 || errno!=ENOENT) return false;
+  if (stat(tmp.c_str(),&st)==0) {
+    // A cold boot between close and rename leaves a complete temporary backup.
+    // Never discard an unknown/partial file or arm a restore without rereading.
+    if (!verified(tmp) || rename(tmp.c_str(),path.c_str())!=0) return false;
+    return verified(path) && ArmRestore(digest);
+  }
+  if (errno!=ENOENT) return false;
   SetProgress("Sauvegarde SD...",0);
   FILE *out=fopen(tmp.c_str(),"wb");
   if(!out) return false;
@@ -217,6 +224,14 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
     size_t take=std::min(sizeof(block),size_t(meta.image_len-offset));
     ok=esp_partition_read(part,offset,block,take)==ESP_OK && fwrite(block,1,take,out)==take;
     offset+=take;
+    // Bound the dirty tail of large FAT backups. A partial temporary file
+    // remains untrusted even after a successful checkpoint.
+    if (ok && offset<meta.image_len && offset%65536==0) {
+      ok=fflush(out)==0;
+#ifdef ESP_PLATFORM
+      if (ok) ok=fsync(fileno(out))==0;
+#endif
+    }
   }
   if (ok) ok=fflush(out)==0;
 #ifdef ESP_PLATFORM
@@ -224,7 +239,7 @@ bool Backup(const esp_partition_t *part, const uint8_t expected[32], bool &same)
 #endif
   if(fclose(out)!=0 || !ok) return false;
   if(rename(tmp.c_str(),path.c_str())!=0) return false;
-  return verified() && ArmRestore(digest);
+  return verified(path) && ArmRestore(digest);
 }
 
 // Factory stays selected throughout. Never set the boot target on installation.
