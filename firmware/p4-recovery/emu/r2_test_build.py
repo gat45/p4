@@ -18,6 +18,8 @@ with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
     subprocess.run([sys.executable,str(here/'r2_images.py'),'catalog',str(guest),str(proj/'main/storage.hpp')],check=True)
     if sys.argv[4:] in (['--cuts'],['--cuts','--sd']):
         subprocess.run([sys.executable,str(here/'cut_build.py'),str(proj/'main'),str(guest),*sys.argv[5:]],check=True)
+    if sys.argv[4:]==['--tickets']:
+        subprocess.run([sys.executable,str(here/'ticket_faults.py'),str(proj/'main')],check=True)
     item = next(c for c in json.loads((build/'compile_commands.json').read_text())
                 if Path(c['file']).name=='main.cpp' and Path(c['file']).parent.name=='main')
     compiler = item['command'].split(' -o ')[0]

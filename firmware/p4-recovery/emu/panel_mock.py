@@ -30,7 +30,8 @@ with tempfile.TemporaryDirectory(dir=out.parent) as temp:
     obj = root/'panel.obj'
     subprocess.run(flags + f' -I"{orig.parent}" -o "{obj}" -c "{panel}"', cwd=build, check=True)
     objects=[obj]
-    if sys.argv[3:]==['--touch']:
+    if sys.argv[3:] in (['--touch'], ['--migration']):
+        samples = 'migration_samples.hpp' if sys.argv[3]=='--migration' else 'touch_samples.hpp'
         commands=json.loads((build/'compile_commands.json').read_text())
         for name in ('hi8561_touch.cpp','main.cpp'):
             item=next(c for c in commands if Path(c['file']).name==name and
@@ -40,7 +41,7 @@ with tempfile.TemporaryDirectory(dir=out.parent) as temp:
             if name=='main.cpp':
                 anchor='#include "ui.hpp"'
                 assert code.count(anchor)==1
-                code=code.replace(anchor,anchor+'\n'+Path(__file__).with_name('touch_samples.hpp').read_text())
+                code=code.replace(anchor,anchor+'\n'+Path(__file__).with_name(samples).read_text())
             else:
                 start=code.index('bool Hi8561Touch::GetSingleTouchPoint')
                 anchor='bus_->WriteRead(buffer, 6, buffer_2.data(), buffer_2.size())'

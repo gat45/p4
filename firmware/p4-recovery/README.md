@@ -1,8 +1,10 @@
 # P4 Recovery TFT · R2.4 (0.2.4-tft)
 
+**[Table physique incompatible, tests tactiles et CRC](emu/R2.4-validation.md)**
+
 [Migration NVS R2.4](emu/R2.4.md) · [Reprise SD, NVS et tactile R2.3](emu/R2.3.md) · [Meck, watchdog et microSD sous ESP-EMU](emu/R2.2.md) · [Watchdog et coupures R2.1](emu/R2.1.md) · [R2 et tests de redémarrage](emu/R2.md) · [Simulateur Windows et capture R1.2](sim/README.md) · [Archives ESP-EMU R1.2](emu/README.md)
 
-Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Aucun essai physique. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
+Prototype de développement pour LILYGO T-Display P4 TFT HI8561 sans clavier, P4 rev. 1.0, flash de 16 Mio. Seule la table physique a été lue. Aucun essai du nouveau Recovery sur carte. **Ne pas flasher.** Le plan de migration, la sauvegarde des données et la restauration ROM USB ne sont pas validés. Voir [l'audit](../../docs/recovery/RAPPORT_RECOVERY_TFT_2026-12-17.md).
 
 Ce dérivé GPL-3.0 du [fork DualMesh de pelgraine](https://github.com/pelgraine/DualMesh-Boot-Launcher-for-LilyGo-T-Display-P4/tree/7424d8b749ee900e8f9c840ef61efeb843b9c1cc) remplace les deux choix de démarrage par une application active unique. Modifications du 17 décembre 2026.
 
