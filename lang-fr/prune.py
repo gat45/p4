@@ -20,50 +20,47 @@ import transformer as tr
 
 
 def prune_attention_heads(P, T, d, L, H, F, n_heads_keep):
-    """Prune attention heads by magnitude of Wq rows.
+    """Prune attention heads by zeroing the least important heads.
 
-    Garde les n_heads_keep tetes avec la plus grande norme L2 de Wq.
-    Reconstruit Wq/Wk/Wv/Wo avec les tetes restantes.
+    Au lieu de supprimer des tetes (ce qui change la dimension),
+    on met a zero les tetes les moins importantes. La forme des matrices
+    est preservee (d, d), ce qui garde la compatibilite avec forward().
     """
     hd = d // H
     P2 = dict(P)
     report = {}
     for l in range(L):
-        Wq = P[f"Wq_{l}"]  # (d, d)
-        # score par tete = norme L2 des lignes correspondantes
+        Wq = P[f"Wq_{l}"].copy()  # (d, d)
+        Wk = P[f"Wk_{l}"].copy()
+        Wv = P[f"Wv_{l}"].copy()
+        Wo = P[f"Wo_{l}"].copy()  # (d, d)
+        # score par tete
         scores = []
         for h in range(H):
             sl = slice(h * hd, (h + 1) * hd)
-            # norme des colonnes de Wq pour cette tete
             score = float(np.linalg.norm(Wq[:, sl]))
             scores.append((h, score))
         scores.sort(key=lambda x: -x[1])
-        keep_heads = sorted([h for h, _ in scores[:n_heads_keep]])
-        # reconstruire
-        Wq_new = np.zeros((d, n_heads_keep * hd), dtype=np.float32)
-        Wk_new = np.zeros((d, n_heads_keep * hd), dtype=np.float32)
-        Wv_new = np.zeros((d, n_heads_keep * hd), dtype=np.float32)
-        Wo_new = np.zeros((n_heads_keep * hd, d), dtype=np.float32)
-        for new_h, old_h in enumerate(keep_heads):
-            sl_old = slice(old_h * hd, (old_h + 1) * hd)
-            sl_new = slice(new_h * hd, (new_h + 1) * hd)
-            Wq_new[:, sl_new] = Wq[:, sl_old]
-            Wk_new[:, sl_new] = P[f"Wk_{l}"][:, sl_old]
-            Wv_new[:, sl_new] = P[f"Wv_{l}"][:, sl_old]
-            Wo_new[sl_new, :] = P[f"Wo_{l}"][sl_old, :]
-        # update params (note: d change -> on garde d mais H change)
-        # Pour simplicite, on stocke dans des cles speciales
-        P2[f"Wq_{l}"] = Wq_new  # (d, n_heads_keep*hd)
-        P2[f"Wk_{l}"] = Wk_new
-        P2[f"Wv_{l}"] = Wv_new
-        P2[f"Wo_{l}"] = Wo_new
-        P2[f"_pruned_heads_{l}"] = np.array(keep_heads)
+        keep_heads = set(h for h, _ in scores[:n_heads_keep])
+        pruned_heads = [h for h in range(H) if h not in keep_heads]
+        # zero out pruned heads
+        for h in pruned_heads:
+            sl = slice(h * hd, (h + 1) * hd)
+            Wq[:, sl] = 0.0
+            Wk[:, sl] = 0.0
+            Wv[:, sl] = 0.0
+            Wo[sl, :] = 0.0
+        P2[f"Wq_{l}"] = Wq
+        P2[f"Wk_{l}"] = Wk
+        P2[f"Wv_{l}"] = Wv
+        P2[f"Wo_{l}"] = Wo
         report[f"L{l}_heads"] = {
-            "kept": keep_heads,
-            "pruned": [h for h in range(H) if h not in keep_heads],
+            "kept": sorted(keep_heads),
+            "pruned": pruned_heads,
             "ratio": round(n_heads_keep / H, 4),
         }
-    return P2, report, n_heads_keep
+    # H and F unchanged
+    return P2, report, H
 
 
 def prune_ffn(P, T, d, L, H, F, keep_ratio=0.5):
@@ -87,12 +84,14 @@ def prune_ffn(P, T, d, L, H, F, keep_ratio=0.5):
         P2[f"W1_{l}"] = W1_new
         P2[f"b1_{l}"] = b1_new
         P2[f"W2_{l}"] = W2_new
-        P2[f"_pruned_ffn_{l}"] = np.array(keep_idx)
+        # store pruned indices as separate (not in P for training)
+        # (removed from P to avoid dtype issues in training)
         report[f"L{l}_ffn"] = {
             "F_orig": F,
             "F_new": n_keep,
             "ratio": round(keep_ratio, 4),
             "params_saved": int((F - n_keep) * (d + d)),
+            "kept_indices": keep_idx.tolist(),
         }
     return P2, report, n_keep
 
