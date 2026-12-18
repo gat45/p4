@@ -31,3 +31,5 @@ SHA-256 de la flash virtuelle de référence, cb4ad4ecd19e012fa63707215d6837e988
 La variante [R2.6-live](R2.6-live.md) utilise la table lue en lecture seule sur le P4 TFT. Elle est simulée avec ESP-EMU 1.6.0 sous WSL2. Les scripts `live_layout_check.py`, `live_migration_check.py` et `live_boot_check.py` vérifient respectivement les limites de 16 MiB, la migration NVS et le transfert Recovery vers le slot `meshtastic` OTA_1.
 
 Les artefacts reproductibles sont dans `../artifacts/R2.6-live/`. Aucun flash physique et aucune commande C6 ne sont nécessaires. Le retour au Recovery après gel est documenté dans [R2.6-live-watchdog.md](R2.6-live-watchdog.md) et vérifié par `live_watchdog_check.py` avec un invité watchdog synthétique isolé du catalogue de production.
+
+La campagne complémentaire [R2.7-JARVIX](R2.7-JARVIX.md) vérifie le remplacement d'un Meck TFT par le JARVIX de démonstration et la restauration Meck aux neuf points de coupure. Elle utilise des images et une carte entièrement virtuelles; le détail et les sorties sont dans `results/R2.7-JARVIX/`.

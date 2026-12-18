@@ -318,8 +318,9 @@ def verify_active(flash, expected):
     actual = raw[ACTIVE_START:ACTIVE_START + len(expected)]
     if actual != expected:
         fail("Active OTA_1 payload differs from the expected ESP image")
-    if any(v != 0xFF for v in raw[ACTIVE_START + len(expected):ACTIVE_END]):
-        fail("Unexpected non-erased data after active payload")
+    # esp_ota_begin(part, image_size) erases only the sectors occupied by the
+    # new image. A smaller app can therefore leave old bytes in the unused tail
+    # of OTA_1; they are outside the verified ESP image and are not booted.
     if raw[JOURNAL[0]:JOURNAL[1]] != b"\xff" * (JOURNAL[1] - JOURNAL[0]):
         fail("Restore journal was not cleared after the verified operation")
     return raw
