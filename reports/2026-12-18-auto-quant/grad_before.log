@@ -1,0 +1,7 @@
+ln1g_0 analytic=-0.0041565 numerical=-0.0005960 abs=0.0035605
+ln1b_0 analytic=-0.0033735 numerical=0.0001192 abs=0.0034927
+ln2g_0 analytic=0.0108271 numerical=0.0144243 abs=0.0035972
+ln2b_0 analytic=0.0023610 numerical=0.0023842 abs=0.0000232
+Wq_0 analytic=-0.0031701 numerical=-0.0032187 abs=0.0000485
+W1_0 analytic=-0.0102762 numerical=-0.0103712 abs=0.0000950
+wte analytic=-0.0303656 numerical=-0.0314713 abs=0.0011057

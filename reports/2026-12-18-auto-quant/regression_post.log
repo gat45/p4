@@ -1,0 +1,26 @@
+Q8 reference 26/26 maxerr 3.33786011e-06 state 151556 bytes
+boundary, allocation, fragmentation, interruption, reset, replay PASS
+host syntax OK: ../firmware/orbe-llm/main
+host syntax OK: firmware_integration_p4/main
+host syntax OK: firmware_integration_standalone
+host syntax OK: firmware_integration
+test_greedy_faults_and_bounds (__main__.Tests.test_greedy_faults_and_bounds) ... ok
+test_mapping (__main__.Tests.test_mapping) ... ok
+test_real_teacher (__main__.Tests.test_real_teacher) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.074s
+
+OK
+test_explicit_anchor_required (__main__.Tests.test_explicit_anchor_required) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.171s
+
+OK
+PASS runtime reset, sensor NaN, bounds, overflow, replay; context=4988

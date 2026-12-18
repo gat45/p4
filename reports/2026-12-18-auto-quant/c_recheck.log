@@ -1,0 +1,2 @@
+MIXED {'c_parity': 128, 'c_tokens': 128, 'max_logit_error': 5.245208740234375e-06, 'state_bytes': 151556}
+G32_TERNARY {'c_parity': 128, 'c_tokens': 128, 'max_logit_error': 4.291534423828125e-06, 'state_bytes': 151556}

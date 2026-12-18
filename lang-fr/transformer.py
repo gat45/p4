@@ -100,10 +100,10 @@ def forward(P, ids, T, d, L, H, F, want_cache=False):
         x2 = x1 + y
         if want_cache:
             layer_caches.append({
-                "x": x, "xhat1": xhat1, "inv1": inv1,
+                "x": x, "xhat1": xhat1, "norm1": xhat1v, "inv1": inv1,
                 "Q": Q, "K": K, "V": Vv, "Qh": Qh, "Kh": Kh, "Vh": Vh,
                 "probs": probs, "attn": attn, "attn_out": attn_out, "x1": x1,
-                "xhat2": xhat2, "inv2": inv2, "a": a, "r": r, "y": y,
+                "xhat2": xhat2, "norm2": xhat2v, "inv2": inv2, "a": a, "r": r, "y": y,
             })
         x = x2
     # final ln
@@ -114,7 +114,7 @@ def forward(P, ids, T, d, L, H, F, want_cache=False):
     return logits
 
 
-def loss_and_grad(P, ids, targets, T, d, L, H, F):
+def loss_and_grad(P, ids, targets, T, d, L, H, F, *, teacher_probs=None, kd_weight=0.0, target_mask=None):
     B, Tn = ids.shape
     hd = d // H
     logits, xf, caches, xfh, invf = forward(P, ids, T, d, L, H, F, want_cache=True)
@@ -125,10 +125,25 @@ def loss_and_grad(P, ids, targets, T, d, L, H, F):
     prob = ex / ex.sum(axis=1, keepdims=True)
     yf = targets.reshape(-1)
     ntok = len(yf)
-    loss = float(-np.log(np.maximum(prob[np.arange(ntok), yf], 1e-30)).mean())
+    if not 0 <= kd_weight <= 1:
+        raise ValueError("kd_weight must be in [0,1]")
+    weights = np.ones(ntok, np.float32) if target_mask is None else np.asarray(target_mask, np.float32).reshape(-1)
+    if weights.shape != (ntok,) or not np.isfinite(weights).all() or (weights < 0).any() or weights.sum() <= 0:
+        raise ValueError("invalid target mask")
+    weights = weights / weights.sum()
+    logprob = flat - mx - np.log(ex.sum(axis=1, keepdims=True))
+    loss_by_token = -(1-kd_weight)*logprob[np.arange(ntok), yf]
     dlogits = prob.copy()
-    dlogits[np.arange(ntok), yf] -= 1.0
-    dlogits /= ntok
+    dlogits[np.arange(ntok), yf] -= 1-kd_weight
+    if kd_weight:
+        q = np.asarray(teacher_probs, dtype=np.float32)
+        if q.shape != logits.shape or not np.isfinite(q).all() or (q < 0).any() or not np.allclose(q.sum(axis=-1), 1, atol=1e-5):
+            raise ValueError("invalid teacher probabilities")
+        q = q.reshape(-1,V)
+        loss_by_token -= kd_weight*(q*logprob).sum(axis=-1)
+        dlogits -= kd_weight*q
+    loss = float(np.sum(weights*loss_by_token))
+    dlogits *= weights[:,None]
     dlogits = dlogits.reshape(B, Tn, V)
 
     grads = {k: np.zeros_like(v) for k, v in P.items()}
@@ -177,7 +192,7 @@ def loss_and_grad(P, ids, targets, T, d, L, H, F):
         g2 = P[f"ln2g_{l}"]
         d_xhat2 = dxhat2 * g2[None, None, :]
         inv2 = c["inv2"]
-        xh2 = c["xhat2"]
+        xh2 = c["norm2"]
         mean_dxh2 = d_xhat2.mean(axis=-1, keepdims=True)
         mean_dxh_xh2 = (d_xhat2 * xh2).mean(axis=-1, keepdims=True)
         dx1_from_ffn = inv2 * (d_xhat2 - mean_dxh2 - xh2 * mean_dxh_xh2)
@@ -213,7 +228,7 @@ def loss_and_grad(P, ids, targets, T, d, L, H, F):
         g1 = P[f"ln1g_{l}"]
         d_xhat1 = dxhat1 * g1[None, None, :]
         inv1 = c["inv1"]
-        xh1 = c["xhat1"]
+        xh1 = c["norm1"]
         mean_dxh1 = d_xhat1.mean(axis=-1, keepdims=True)
         mean_dxh_xh1 = (d_xhat1 * xh1).mean(axis=-1, keepdims=True)
         dx_attn = inv1 * (d_xhat1 - mean_dxh1 - xh1 * mean_dxh_xh1)
@@ -274,10 +289,10 @@ def forward(P, ids, T, d, L, H, F, want_cache=False):
         x2 = x1 + y
         if want_cache:
             layer_caches.append({
-                "x": x, "xhat1": xhat1, "inv1": inv1,
+                "x": x, "xhat1": xhat1, "norm1": xhat1v, "inv1": inv1,
                 "Q": Q, "K": K, "V": Vv, "Qh": Qh, "Kh": Kh, "Vh": Vh,
                 "probs": probs, "attn": attn, "attn_out": attn_out, "x1": x1,
-                "xhat2": xhat2, "inv2": inv2, "a": a, "r": r, "y": y,
+                "xhat2": xhat2, "norm2": xhat2v, "inv2": inv2, "a": a, "r": r, "y": y,
                 "xout": x2,
             })
         x = x2

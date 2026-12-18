@@ -1,0 +1,12 @@
+test_accept_rollback_gate (__main__.Tests.test_accept_rollback_gate) ... ok
+test_checkpoint_round_budget_integrity_and_frozen_vectors (__main__.Tests.test_checkpoint_round_budget_integrity_and_frozen_vectors) ... ok
+test_gradients_affine_norm_and_kd_mask (__main__.Tests.test_gradients_affine_norm_and_kd_mask) ... ok
+test_group_pack_and_budget (__main__.Tests.test_group_pack_and_budget) ... ok
+test_soup_batch_is_supervised_not_teacher (__main__.Tests.test_soup_batch_is_supervised_not_teacher) ... ok
+test_soup_import_and_training_mask (__main__.Tests.test_soup_import_and_training_mask) ... ok
+test_update_does_not_mutate_parent (__main__.Tests.test_update_does_not_mutate_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.058s
+
+OK

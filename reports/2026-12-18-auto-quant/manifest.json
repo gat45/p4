@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "scope_id": "p4-precision-auto-training-v1",
+  "task_id": "p4-precision-auto-training",
+  "base_commit": "1ea3b6c12faf610a76179898d9f5413a0fdc88b8",
+  "requirements": [
+    {
+      "id": "R1",
+      "status": "PASS",
+      "evidence_ids": [
+        "E1",
+        "E5",
+        "E4",
+        "E12"
+      ],
+      "note": "Littérature, gradient et tests."
+    },
+    {
+      "id": "R2",
+      "status": "PASS",
+      "evidence_ids": [
+        "E9",
+        "E8"
+      ],
+      "note": "Deux budgets et quantifications réelles."
+    },
+    {
+      "id": "R3",
+      "status": "PASS",
+      "evidence_ids": [
+        "E9",
+        "E8",
+        "E12"
+      ],
+      "note": "QAT/KD et rollback hôte, reprise testée unitairement."
+    },
+    {
+      "id": "R4",
+      "status": "PASS",
+      "evidence_ids": [
+        "E1",
+        "E12"
+      ],
+      "note": "Import SOUP approuvé testé sur fixtures seulement."
+    },
+    {
+      "id": "R5",
+      "status": "PASS",
+      "evidence_ids": [
+        "E9",
+        "E8",
+        "E2",
+        "E6",
+        "E3"
+      ],
+      "note": "En-têtes exportés et compilés localement, production Q8 préservée; pas de publication de poids."
+    },
+    {
+      "id": "R6",
+      "status": "OPEN",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "Publication après rédaction; accusé distinct."
+    },
+    {
+      "id": "R7",
+      "status": "OPEN",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "SOUP CLI externe, matériel, audit réellement inédit non validés."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "INT3 G32 final PPL 33.9417; ternaire G32 PPL 50.5735 sur le corpus audit.",
+      "status": "OBSERVED",
+      "evidence_ids": [
+        "E8"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Pas de nouvelle mesure matérielle ni de génération SOUP externe.",
+      "status": "UNVERIFIED",
+      "evidence_ids": [],
+      "note": "Exécution hôte seulement; fournisseurs non disponibles."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "README.md",
+      "sha256": "ac6d330a50d91c7b7bdfcb84c6acce80395e7ab8b81cc351af86323ec03c91c7"
+    },
+    {
+      "id": "E2",
+      "path": "c_recheck.log",
+      "sha256": "f22533461cce67168c81f046ef19da3471dbaf91597ab7b21d4a7b868d637a85"
+    },
+    {
+      "id": "E3",
+      "path": "candidate_sha256.txt",
+      "sha256": "b80c6095d8e24e514ec167035ea2359f5b428f88cf7ae9ef7a6c823058d80f23"
+    },
+    {
+      "id": "E4",
+      "path": "grad_after.log",
+      "sha256": "07f3950e69ce40eb431f16aff5fd2a2fa029f5bea081391793cd0b6b5c13c495"
+    },
+    {
+      "id": "E5",
+      "path": "grad_before.log",
+      "sha256": "3fb02da32a52ed69d88a517143ca55c16d15dc8310cc89ddc628189accde1dac"
+    },
+    {
+      "id": "E6",
+      "path": "regression_post.log",
+      "sha256": "6cd8fa52d34bc540c482fd7abe142011585bcec6994688f890da6543fb524ed8"
+    },
+    {
+      "id": "E7",
+      "path": "regression_pre.log",
+      "sha256": "fb91dc8f8e4a7604d2ef1fa5cd0da8e0233ee792fcb248b44b5834053b5acb3c"
+    },
+    {
+      "id": "E8",
+      "path": "results_g32.json",
+      "sha256": "3b365d59889099aac24e291f0369e2d19ac895a93457284630866adc73bba415"
+    },
+    {
+      "id": "E9",
+      "path": "results_mixed.json",
+      "sha256": "2138eb6e64533ac879eb8b206d4ced27e7100a9feead3ec59ea50a2585e1cfd6"
+    },
+    {
+      "id": "E10",
+      "path": "run.log",
+      "sha256": "10d36d061e66980e7137068df507cca1eec455b71fd87db96438d129292268d3"
+    },
+    {
+      "id": "E11",
+      "path": "run_g32.log",
+      "sha256": "314ccd889b4a3278c4ba661968c1a30bec5b7c733e60bc0fa7042a93d20b393d"
+    },
+    {
+      "id": "E12",
+      "path": "tests.log",
+      "sha256": "e84cfbd02e4a78b7f466b7ba4c3eb4eec8bf8c6fa3432e4e8e29d0ae86608616"
+    }
+  ]
+}

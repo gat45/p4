@@ -1,5 +1,6 @@
 #include "transformer_step.h"
 #include <math.h>
+#include <float.h>
 #include <stdint.h>
 #include <string.h>
 #include <esp_heap_caps.h>
@@ -8,17 +9,43 @@
 #else
 #include "transformer_q8.h"
 #endif
+/* Mixed group layout adds binary16 scales. The legacy Q8 and uniform
+ * packed row layouts retain the same on-disk contract. */
+#if defined(TR_MIXED_LAYOUT)
+_Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"binary32 required");
+typedef struct {const uint8_t *q;const uint16_t *sc;unsigned bits,group,cols;} tr_mat;
+#define TR_MAT(n,c) {n,n##_SCALE,n##_BITS,n##_GROUP,c}
+static inline float half_scale(uint16_t h) {
+    unsigned exp=(h>>10)&31u,m=h&1023u;
+    /* Generated scales are finite and positive. Exact binary16->binary32
+       conversion, no per-weight ldexpf call; subnormals explicitly handled. */
+    if(!exp)return (float)m*0x1p-24f;
+    uint32_t bits=((exp+112u)<<23)|(m<<13);
+    float f;memcpy(&f,&bits,sizeof f);return f;
+}
+static inline float weight_at(const tr_mat *w,unsigned row,unsigned col) {
+    unsigned i=row*w->cols+col,bit=i*w->bits,shift=bit&7u,x=w->q[bit>>3];
+    if(shift+w->bits>8u)x|=(unsigned)w->q[(bit>>3)+1]<<8;
+    int q=(int)((x>>shift)&((1u<<w->bits)-1u))-(int)((1u<<(w->bits-1u))-1u);
+    return q*half_scale(w->sc[i/w->group]);
+}
+#else
 #ifdef TR_PACK_BITS
 typedef uint8_t tr_matrix_t;
-/* Fields are packed LSB first; the last read never goes beyond the array. */
-static inline int matrix_at(const tr_matrix_t *p, unsigned i) {
-    unsigned bit=i*TR_PACK_BITS, shift=bit&7u, x=p[bit>>3];
+static inline int matrix_code(const tr_matrix_t *p,unsigned i) {
+    unsigned bit=i*TR_PACK_BITS,shift=bit&7u,x=p[bit>>3];
     if(shift+TR_PACK_BITS>8u)x|=(unsigned)p[(bit>>3)+1]<<8;
     return (int)((x>>shift)&((1u<<TR_PACK_BITS)-1u))-TR_PACK_OFFSET;
 }
 #else
 typedef int8_t tr_matrix_t;
-static inline int matrix_at(const tr_matrix_t *p,unsigned i){return p[i];}
+static inline int matrix_code(const tr_matrix_t *p,unsigned i){return p[i];}
+#endif
+typedef struct {const tr_matrix_t *q;const float *sc;unsigned cols;} tr_mat;
+#define TR_MAT(n,c) {n,n##_SCALE,c}
+static inline float weight_at(const tr_mat *w,unsigned row,unsigned col) {
+    return (float)matrix_code(w->q,row*w->cols+col)*w->sc[row];
+}
 #endif
 _Static_assert(TR_L==3 && TR_D==TR_H*TR_HD,"export/runtime shape mismatch");
 typedef struct {
@@ -41,18 +68,13 @@ unsigned transformer_vocab_size(void){return TR_VOCAB;}
 size_t transformer_state_bytes(void){return sizeof(tr_state);}
 const float *transformer_logits(void){return state?state->logits:NULL;}
 
-static const tr_matrix_t *const WQ[TR_L] = { TR_WQ_0, TR_WQ_1, TR_WQ_2 };
-static const float  *SQ[TR_L] = { TR_WQ_0_SCALE, TR_WQ_1_SCALE, TR_WQ_2_SCALE };
-static const tr_matrix_t *const WK[TR_L] = { TR_WK_0, TR_WK_1, TR_WK_2 };
-static const float  *SK[TR_L] = { TR_WK_0_SCALE, TR_WK_1_SCALE, TR_WK_2_SCALE };
-static const tr_matrix_t *const WV[TR_L] = { TR_WV_0, TR_WV_1, TR_WV_2 };
-static const float  *SV[TR_L] = { TR_WV_0_SCALE, TR_WV_1_SCALE, TR_WV_2_SCALE };
-static const tr_matrix_t *const WO[TR_L] = { TR_WO_0, TR_WO_1, TR_WO_2 };
-static const float  *SO[TR_L] = { TR_WO_0_SCALE, TR_WO_1_SCALE, TR_WO_2_SCALE };
-static const tr_matrix_t *const W1[TR_L] = { TR_W1_0, TR_W1_1, TR_W1_2 };
-static const float  *S1[TR_L] = { TR_W1_0_SCALE, TR_W1_1_SCALE, TR_W1_2_SCALE };
-static const tr_matrix_t *const W2[TR_L] = { TR_W2_0, TR_W2_1, TR_W2_2 };
-static const float  *S2[TR_L] = { TR_W2_0_SCALE, TR_W2_1_SCALE, TR_W2_2_SCALE };
+static const tr_mat WTE=TR_MAT(TR_WTE,TR_D),WPE=TR_MAT(TR_WPE,TR_D);
+static const tr_mat WQ[TR_L]={TR_MAT(TR_WQ_0,TR_D),TR_MAT(TR_WQ_1,TR_D),TR_MAT(TR_WQ_2,TR_D)};
+static const tr_mat WK[TR_L]={TR_MAT(TR_WK_0,TR_D),TR_MAT(TR_WK_1,TR_D),TR_MAT(TR_WK_2,TR_D)};
+static const tr_mat WV[TR_L]={TR_MAT(TR_WV_0,TR_D),TR_MAT(TR_WV_1,TR_D),TR_MAT(TR_WV_2,TR_D)};
+static const tr_mat WO[TR_L]={TR_MAT(TR_WO_0,TR_D),TR_MAT(TR_WO_1,TR_D),TR_MAT(TR_WO_2,TR_D)};
+static const tr_mat W1[TR_L]={TR_MAT(TR_W1_0,TR_F),TR_MAT(TR_W1_1,TR_F),TR_MAT(TR_W1_2,TR_F)};
+static const tr_mat W2[TR_L]={TR_MAT(TR_W2_0,TR_D),TR_MAT(TR_W2_1,TR_D),TR_MAT(TR_W2_2,TR_D)};
 static const int8_t *B1[TR_L] = { TR_B1_0, TR_B1_1, TR_B1_2 };
 static const float  *SB1[TR_L] = { &TR_B1_0_SCALE, &TR_B1_1_SCALE, &TR_B1_2_SCALE };
 static const int8_t *B2[TR_L] = { TR_B2_0, TR_B2_1, TR_B2_2 };
@@ -86,15 +108,15 @@ int transformer_step(int tok) {
     float *logits_out=state->logits;
     float x[TR_D];
     for (int i=0;i<TR_D;i++)
-        x[i] = (float)matrix_at(TR_WTE, tok*TR_D+i)*TR_WTE_SCALE[tok] + (float)matrix_at(TR_WPE, curpos*TR_D+i)*TR_WPE_SCALE[curpos];
+        x[i] = weight_at(&WTE,tok,i) + weight_at(&WPE,curpos,i);
     for (int l=0;l<TR_L;l++){
         /* ln1 */
         float xr[TR_D]; memcpy(xr,x,sizeof(x));
         layernorm(xr, LN1G[l], SLN1G[l], LN1B[l], SLN1B[l]);
         float q[TR_D],k[TR_D],v[TR_D];
-        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*(float)matrix_at(WQ[l], i*TR_D+o)*SQ[l][i]; q[o]=acc; }
-        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*(float)matrix_at(WK[l], i*TR_D+o)*SK[l][i]; k[o]=acc; }
-        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*(float)matrix_at(WV[l], i*TR_D+o)*SV[l][i]; v[o]=acc; }
+        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*weight_at(&WQ[l],i,o); q[o]=acc; }
+        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*weight_at(&WK[l],i,o); k[o]=acc; }
+        for (int o=0;o<TR_D;o++){ float acc=0; for (int i=0;i<TR_D;i++) acc += xr[i]*weight_at(&WV[l],i,o); v[o]=acc; }
         /* store kv */
         for (int i=0;i<TR_D;i++){ state->k[l][curpos][i]=k[i]; state->v[l][curpos][i]=v[i]; }
         /* attention per head */
@@ -121,7 +143,7 @@ int transformer_step(int tok) {
             for (int i=0;i<TR_HD;i++) attn[off+i]=ah[i];
         }
         float attnout[TR_D];
-        for (int o=0;o<TR_D;o++){ float acc=0; for (int j=0;j<TR_D;j++) acc += attn[j]*(float)matrix_at(WO[l], j*TR_D+o)*SO[l][j]; attnout[o]=acc; }
+        for (int o=0;o<TR_D;o++){ float acc=0; for (int j=0;j<TR_D;j++) acc += attn[j]*weight_at(&WO[l],j,o); attnout[o]=acc; }
         /* residual x1 = x + attnout */
         float x1[TR_D];
         for (int i=0;i<TR_D;i++) x1[i]=x[i]+attnout[i];
@@ -131,7 +153,7 @@ int transformer_step(int tok) {
         float a[TR_F];
         for (int o=0;o<TR_F;o++){
             float acc=(float)B1[l][o]*SB1[l][0];
-            for (int j=0;j<TR_D;j++) acc += x2r[j]*(float)matrix_at(W1[l], j*TR_F+o)*S1[l][j];
+            for (int j=0;j<TR_D;j++) acc += x2r[j]*weight_at(&W1[l],j,o);
             a[o]=acc;
         }
         float r[TR_F];
@@ -139,7 +161,7 @@ int transformer_step(int tok) {
         float y[TR_D];
         for (int o=0;o<TR_D;o++){
             float acc=(float)B2[l][o]*SB2[l][0];
-            for (int j=0;j<TR_F;j++) acc += r[j]*(float)matrix_at(W2[l], j*TR_D+o)*S2[l][j];
+            for (int j=0;j<TR_F;j++) acc += r[j]*weight_at(&W2[l],j,o);
             y[o]=acc;
         }
         /* residual */
@@ -161,9 +183,8 @@ int transformer_step(int tok) {
     }
     /* logits = xf @ wte.T  (tied) : out[v] = sum_i xf[i] * wte[v*TR_D+i]*scale[v] */
     for (int v=0;v<TR_VOCAB;v++){
-        float s=TR_WTE_SCALE[v];
         float acc=0.0f;
-        for (int i=0;i<TR_D;i++) acc += xf[i] * (float)matrix_at(TR_WTE, v*TR_D+i)*s;
+        for (int i=0;i<TR_D;i++) acc += xf[i] * weight_at(&WTE,v,i);
         logits_out[v]=acc;
     }
     for(int i=0;i<TR_VOCAB;i++)if(!isfinite(logits_out[i]))return -2;
