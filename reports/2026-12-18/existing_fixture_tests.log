@@ -1,0 +1,8 @@
+test_corpus_hash_and_split PASS
+test_corpus_rejects_tampered_file PASS
+test_bpe_roundtrip_and_vocab PASS
+test_bpe_compression_on_test PASS
+test_mlp_c_matches_python_q8 PASS
+test_gru_c_matches_python_q8 PASS
+test_save_load_generate PASS
+Existing tests with explicit fixtures: 7

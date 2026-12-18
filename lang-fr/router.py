@@ -114,6 +114,27 @@ class Router:
     def route(self, s: str) -> int:
         return int((self.vector(s) @ self.w).argmax())
 
+    def tool_candidate(self, s: str) -> int:
+        """Conservative suggestion only; never authorizes or executes a tool.
+        Caller must independently authorize and validate all tool arguments.
+        The unconstrained route() remains for benchmark comparisons.
+        """
+        words = set(norm(s).split())
+        if not words or words & {"pas", "jamais", "aucun", "annule", "arrete", "non"}:
+            return 5
+        anchors = [
+            {"batterie", "charge", "autonomie", "energie", "chargee"},
+            {"meteo", "previsions", "pluie", "pleuvoir"},
+            {"heure", "horloge"},
+            {"calcul", "calcule", "addition", "additionne", "multiplie", "somme"},
+            {"recherche", "cherche", "consulte", "wikipedia", "definition", "encyclopedie"},
+        ]
+        supported = [i for i, terms in enumerate(anchors) if words & terms]
+        if len(supported) != 1:
+            return 5
+        return supported[0] if self.route(s) == supported[0] else 5
+
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()

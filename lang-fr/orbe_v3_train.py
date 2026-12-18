@@ -1,4 +1,7 @@
-"""Entrainement ORBE V3 — backprop complet (soft MoE + PLE + Engram)."""
+"""Entrainement ORBE V3 (soft MoE + PLE + Engram).
+Le SNN reçoit ici uniquement un proxy déterministe des tokens, pas des capteurs réels.
+Le test compare ce proxy à des entrées nulles; aucun gain sensoriel réel n’en découle.
+"""
 from __future__ import annotations
 
 import argparse
@@ -319,7 +322,10 @@ def main():
         snn_test[:, :, c] = (test_chunks[:, :-1] % 4 == c).astype(np.float32)
     bpt = ov3.bits_per_token(P, test_chunks[:, :-1], test_chunks[:, 1:], snn_test, T, d, L, H, Fe, r, E, ple, ed, es)
     acc = ov3.accuracy(P, test_chunks[:, :-1], test_chunks[:, 1:], snn_test, T, d, L, H, Fe, r, E, ple, ed, es)
-    print(f"trained V3 test bpt={bpt:.4f} acc={acc:.4f}")
+    zero = np.zeros_like(snn_test)
+    zero_bpt = ov3.bits_per_token(P, test_chunks[:, :-1], test_chunks[:, 1:], zero, T, d, L, H, Fe, r, E, ple, ed, es)
+    zero_acc = ov3.accuracy(P, test_chunks[:, :-1], test_chunks[:, 1:], zero, T, d, L, H, Fe, r, E, ple, ed, es)
+    print(f"V3 TOKEN-PROXY only bpt={bpt:.4f} acc={acc:.4f}; zero-input bpt={zero_bpt:.4f} acc={zero_acc:.4f}")
     arrays = {}
     for k, v in P.items():
         if isinstance(v, list):
@@ -329,7 +335,7 @@ def main():
                         arrays[f"{k}_{l}_{e}_{kk}"] = vv
         else:
             arrays[k] = v
-    arrays["meta"] = np.array(json.dumps({"T": T, "d": d, "L": L, "H": H, "Fe": Fe, "r": r, "E": E, "V": V, "ple": ple, "engram_dim": ed, "engram_size": es}))
+    arrays["meta"] = np.array(json.dumps({"T": T, "d": d, "L": L, "H": H, "Fe": Fe, "r": r, "E": E, "V": V, "ple": ple, "engram_dim": ed, "engram_size": es, "sensor_source": "token_mod4_proxy", "proxy_bpt": float(bpt), "proxy_acc": float(acc), "zero_bpt": float(zero_bpt), "zero_acc": float(zero_acc)}))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(args.out, **arrays)
     (args.out.with_suffix(".tokenizer.json")).write_text(json.dumps(tok, separators=(",", ":")), encoding="utf-8")

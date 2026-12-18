@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "p4-repair-quant",
+  "scope_id": "p4-repair-quant-2026-12-18",
+  "requirements": [
+    {
+      "id": "R1",
+      "description": "Corriger compilation et gestion état du Transformer embarqué, miroirs et tests de régression."
+    },
+    {
+      "id": "R2",
+      "description": "Corriger repli tokenizer et limites du décodage spéculatif."
+    },
+    {
+      "id": "R3",
+      "description": "Corriger validation ressources et erreurs état runtime exposées."
+    },
+    {
+      "id": "R4",
+      "description": "Tester véritable Q8 exporté contre ternaire, INT3 et INT4 avec mesures qualité et taille; séparer données et limites."
+    },
+    {
+      "id": "R5",
+      "description": "Rejouer les tests et publier code et preuves P4 sur main sans écraser."
+    },
+    {
+      "id": "R7",
+      "description": "Build ESP-IDF, mesures sur P4/C6 physiques et validation de toutes les autres intégrations matérielles."
+    }
+  ]
+}

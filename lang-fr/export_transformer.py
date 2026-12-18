@@ -16,7 +16,7 @@ import bpe
 
 
 def _fmt(v):
-    return f"{np.float32(v).item():.9g}f"
+    return f"{np.float32(v).item():.9e}f"
 
 
 def emit_i8(f, name, arr):

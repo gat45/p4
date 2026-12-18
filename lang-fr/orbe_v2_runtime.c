@@ -43,8 +43,9 @@ static void norm(const float *x,float *y,const ow *g,const ow *b){
 }
 int ov_step(ov_context *c,int id,const float *rates,float *logits,int *route){
     if(!c||!logits||id<0||id>=OV||c->pos>=OT)return -1;
-    if(rates)for(unsigned j=0;j<4;j++)if(!isfinite(rates[j]))return -2;
+    if(rates)for(unsigned j=0;j<4;j++)if(!isfinite(rates[j])||rates[j]<0.0f||rates[j]>1.0f)return -2;
     unsigned t=c->pos,hd=OD/OH;
+    int routes[OL];
     for(unsigned j=0;j<OD;j++)c->x[j]=at(&w_wte,id*OD+j)+at(&w_wpe,t*OD+j);
     if(rates){mv(&w_snn_proj,rates,c->tmp,4,OD);for(unsigned j=0;j<OD;j++)c->x[j]+=c->tmp[j];}
     for(unsigned l=0;l<OL;l++){
@@ -61,7 +62,7 @@ int ov_step(ov_context *c,int id,const float *rates,float *logits,int *route){
         mv(w->o,c->a,c->tmp,OD,OD);for(unsigned j=0;j<OD;j++)c->x[j]+=c->tmp[j];
         norm(c->x,c->n,w->g2,w->b2);mv(w->router,c->n,c->r,OD,OE);
         unsigned e=0;for(unsigned j=1;j<OE;j++)if(c->r[j]>c->r[e])e=j;
-        if(route)route[l]=(int)e;
+        routes[l]=(int)e;
         mv(w->base[e],c->n,c->f,OD,OF);mv(w->ea[e],c->n,c->lo,OD,OR);
         for(unsigned j=0;j<OF;j++){float z=c->f[j]+at(w->ebias[e],j);for(unsigned i=0;i<OR;i++)z+=c->lo[i]*at(w->eb[e],i*OF+j);c->f[j]=OISV2?fmaxf(z,0):z;}
         mv(w->out,c->f,c->tmp,OF,OD);for(unsigned j=0;j<OD;j++)c->x[j]+=c->tmp[j]+at(w->bias,j);
@@ -89,15 +90,18 @@ int ov_step(ov_context *c,int id,const float *rates,float *logits,int *route){
 #else
         for(unsigned i=0;i<OD;i++)s+=c->n[i]*at(&w_wte,j*OD+i);
 #endif
-        logits[j]=s;
         if(!isfinite(s))return -3;
+        logits[j]=s;
     }
+    if(route)memcpy(route,routes,sizeof routes);
     c->pos++;return 0;
 }
 /* Optional 4 sensor inputs -> fixed 8 LIF -> 4 rates. */
 int ov_step_sensor(ov_context *c,int id,const float *sensors,float *logits,int *route){
     if(!c||!sensors||!logits||id<0||id>=OV||c->pos>=OT)return -1;
     for(unsigned i=0;i<4;i++)if(!isfinite(sensors[i])||fabsf(sensors[i])>1)return -2;
-    float r[4]={0};for(unsigned i=0;i<8;i++){c->snn[i]=.9f*c->snn[i]+sensors[i/2];if(c->snn[i]>.5f){r[i/2]+=.5f;c->snn[i]=0;}}
-    return ov_step(c,id,r,logits,route);
+    float r[4]={0},next[8];for(unsigned i=0;i<8;i++){next[i]=.9f*c->snn[i]+sensors[i/2];if(next[i]>.5f){r[i/2]+=.5f;next[i]=0;}}
+    int rc=ov_step(c,id,r,logits,route);
+    if(rc==0)memcpy(c->snn,next,sizeof next);
+    return rc;
 }

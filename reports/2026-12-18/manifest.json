@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task_id": "p4-repair-quant",
+  "scope_id": "p4-repair-quant-2026-12-18",
+  "base_commit": "0b476be0dd742561b7cd692dbd9339e9f8bcd805",
+  "requirements": [
+    {
+      "id": "R1",
+      "status": "PASS",
+      "evidence_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E13"
+      ],
+      "note": "Q8 original et runtime corrigé, intégrations syntaxe hôte."
+    },
+    {
+      "id": "R2",
+      "status": "PASS",
+      "evidence_ids": [
+        "E5",
+        "E13"
+      ],
+      "note": "Greedy et mapping, sortie exacte."
+    },
+    {
+      "id": "R3",
+      "status": "PASS",
+      "evidence_ids": [
+        "E3",
+        "E6",
+        "E7",
+        "E10"
+      ],
+      "note": "Ressources, états et politique; V3 entraînement non vérifié."
+    },
+    {
+      "id": "R4",
+      "status": "PASS",
+      "evidence_ids": [
+        "E8",
+        "E9"
+      ],
+      "note": "Vrai Q8 et 3 formats; rejeu exact."
+    },
+    {
+      "id": "R5",
+      "status": "OPEN",
+      "evidence_ids": [
+        "E13"
+      ],
+      "note": "Rejeu local exécuté; publication et relecture restent à vérifier."
+    },
+    {
+      "id": "R7",
+      "status": "OPEN",
+      "evidence_ids": [],
+      "note": "ESP-IDF et cartes absents; test session incomplet."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Banc Q8 et trois variantes identique au rejeu",
+      "status": "OBSERVED",
+      "evidence_ids": [
+        "E8",
+        "E9"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "README.md",
+      "sha256": "6a98f4b0a2bb89dfad60e0bb20892ccc1f8277b5b09bfe4957c06553df5c48c2"
+    },
+    {
+      "id": "E2",
+      "path": "baseline_c.log",
+      "sha256": "68a8ada2a2f0017625eac5f2c750e063ff68a53bcda523f365504da91d2ff2c1"
+    },
+    {
+      "id": "E3",
+      "path": "repair_c.log",
+      "sha256": "bf5e1d3f23921153eb9997c84ed1cc587d376dfd94ef5c595e5ebb4b1c2e7472"
+    },
+    {
+      "id": "E4",
+      "path": "integrations.log",
+      "sha256": "0d16f9fcc2dfdd4d2e6b2c043c71f151be8a0b5d11dd28b56ed041580ddd8915"
+    },
+    {
+      "id": "E5",
+      "path": "speculative.log",
+      "sha256": "05de74d5f2c1b5a7fa4c6781513ffb7700e5616d0a7ad09bac0a5eaab08bf2f1"
+    },
+    {
+      "id": "E6",
+      "path": "v2_c.log",
+      "sha256": "cacd1025d185f571ca61cef4216da202576948a76209ddc5ae2406154af23222"
+    },
+    {
+      "id": "E7",
+      "path": "v2_python.log",
+      "sha256": "e452bb94e8fccfa1d533d78aae3dcfc275f2386ed187a13f7435a9185a41d7e2"
+    },
+    {
+      "id": "E8",
+      "path": "quant_results.json",
+      "sha256": "736194f463a7dbddb9e2590e3c74ababe7844ea6eb41208907c3e9c2d1b64931"
+    },
+    {
+      "id": "E9",
+      "path": "quant_replay.log",
+      "sha256": "af03c7d75879c20c444b88966a67414e75bf8038d5f75e641fa4dff67d34d9d7"
+    },
+    {
+      "id": "E10",
+      "path": "router_policy.log",
+      "sha256": "30ee024613637d27e56c747cc4951433e4eb60ec82ea8f2a97543f481cd7b441"
+    },
+    {
+      "id": "E11",
+      "path": "existing_tests.log",
+      "sha256": "42e86c80377b950f8cf2bade511ac80888a59ea5709275448593b591383a255e"
+    },
+    {
+      "id": "E12",
+      "path": "existing_fixture_tests.log",
+      "sha256": "629fda9dd623c4543ded534c4de63fec023d438591aa73efbbd9361dc6a8ee3b"
+    },
+    {
+      "id": "E13",
+      "path": "host_replay.log",
+      "sha256": "30af23f41a21ededdb0510b0b86be397d86e97cbe6796e200e056b61d5ce50ae"
+    }
+  ]
+}

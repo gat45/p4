@@ -1,0 +1,8 @@
+test_greedy_faults_and_bounds (__main__.Tests.test_greedy_faults_and_bounds) ... ok
+test_mapping (__main__.Tests.test_mapping) ... ok
+test_real_teacher (__main__.Tests.test_real_teacher) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.054s
+
+OK

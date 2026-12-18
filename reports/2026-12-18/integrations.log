@@ -1,0 +1,4 @@
+host syntax OK: ../firmware/orbe-llm/main
+host syntax OK: firmware_integration_p4/main
+host syntax OK: firmware_integration_standalone
+host syntax OK: firmware_integration

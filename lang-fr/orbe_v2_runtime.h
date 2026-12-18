@@ -8,7 +8,8 @@ typedef struct ov_context ov_context;
 /* Caller supplies aligned storage (malloc or a suitably aligned static buffer).
  * One owner per context. Reset before first use and after reaching max context.
  * Caller output arrays: vocab floats, layers ints (route optional).
- * rates: NULL (language only) or four finite floats. Sensor API experimental.
+ * rates: NULL (language only) or four finite floats in [0,1]. Sensor API experimental. On error discard logits; route and committed
+ * position/SNN state unchanged. Scratch/current uncommitted KV may change.
  */
 size_t ov_size(void);
 size_t ov_align(void);

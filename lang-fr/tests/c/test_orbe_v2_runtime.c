@@ -12,7 +12,12 @@ int main(void){
     float z[OV],ref[OV],s[4]={.1f,.2f,.3f,.4f};int route[OL];
     ov_reset(c);assert(ov_step(c,-1,NULL,z,route)==-1);
     float bad[4]={NAN,0,0,0};assert(ov_step_sensor(c,0,bad,z,route)==-2);
+    assert(ov_step_sensor(c,0,NULL,z,route)==-1);
+    float out_of_range[4]={1.1f,0,0,0};
+    assert(ov_step(c,0,out_of_range,z,route)==-2);
+    assert(ov_step(c,0,bad,z,route)==-2);
     assert(ov_step_sensor(c,1,s,ref,route)==0);
+    assert(ov_step_sensor(c,1,out_of_range,z,route)==-2);
     for(unsigned i=1;i<OT;i++)assert(ov_step_sensor(c,(int)(i%OV),s,z,route)==0);
     assert(ov_step(c,0,NULL,z,route)==-1);
     ov_reset(c);assert(ov_step_sensor(c,1,s,z,route)==0);

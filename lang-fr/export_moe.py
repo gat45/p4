@@ -33,6 +33,8 @@ def pack_mlp(P, bits=8):
 
 
 def pack_gru(P, tok, bits=8):
+    if bits != 8:
+        raise ValueError("GRU expert export supports Q8 only")
     Q, scales = gru.quantize_q8(P)
     # pack int8 + scales per tensor
     data = b""
@@ -48,6 +50,8 @@ def pack_gru(P, tok, bits=8):
 
 
 def pack_transformer(P, meta, bits=8):
+    if bits != 8:
+        raise ValueError("Transformer expert export supports Q8 only; use quant_transformer.py for low bits")
     Q, scales = tr.quantize_q8_rowwise(P)
     data = b""
     # store each tensor: ndim u8, shape, scale (per-row or scalar), int8 data

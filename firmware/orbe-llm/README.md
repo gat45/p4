@@ -1,51 +1,19 @@
-# Integration complete ESP32-P4 (T-Display P4) : SNN + ANN + LLM
+# Transformer embarqué P4 (diagnostic tokenisé)
 
-Base sur Meck-P4 (ESP-IDF v5.4.1, ESP32-P4, 32 Mo PSRAM, 16 Mo flash).
-Pas de SDK Muse. Autonome.
+Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas un assistant vocal complet. Poids Q8 réels inclus dans main/transformer_q8.h. Les vecteurs main/transformer_vectors.h contiennent une référence Python Q8.
+- 327 840 paramètres, vocabulaire 1024, d=96, 3 couches, contexte 64.
+- État singleton à propriétaire unique, allocation PSRAM à l'initialisation (151 556 octets avec logits sur hôte). Poids constants; vérifier leur placement par la carte des sections du build IDF.
+- Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
+- API int IDs, pas de tokenizer C; exemple de diagnostic [527,374,795]. Aucun SNN/audio/radio/outil branché dans cette démo.
+- Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
 
-## Structure
-```
-firmware_integration_p4/
-├── CMakeLists.txt
-├── sdkconfig.defaults
-├── partitions.csv
-├── main/
-│   ├── CMakeLists.txt
-│   ├── main.c
-│   ├── world_guard.h
-│   ├── finite_guard.h
-│   ├── agent_personality.h
-│   ├── lang_model.h / lang_model.c
-│   └── transformer_step.c
-├── components/
-│   └── snn/
-│       └── cortex.h   (copier depuis muse-spyke-orbe)
-└── (poids : copier artifacts/c/*.h ici)
-```
-
-## Composants C disponibles
-- `world_guard.h` : garde heap/DMA/PSRAM.
-- `finite_guard.h` : garde NaN/Inf, sanitation, bornes.
-- `agent_personality.h` : prefix de prompt (regles, contraintes, preferences).
-- `lang_model.h/c` : API LLM (init, generate, reset).
-- `transformer_step.c` : inference Transformer C (cache KV, Q8).
-- `cortex.h` : SNN 200 cellules (depuis muse-spyke-orbe).
-- `transformer_q8.h` + `transformer_vectors.h` : poids Q8.
-
-## Build
-```bash
+## Construire (à valider sur carte)
+```sh
 idf.py set-target esp32p4
 idf.py build
-idf.py -p /dev/ttyACM0 flash monitor
+# Option format bas bits, chemin absolu généré par quant_transformer.py
+idf.py -DORBE_QUANT_HEADER=/chemin/absolu/INT3.h build
 ```
-
-## Ressources
-- PSRAM 32 Mo : SNN (7,3 Ko) + world (2,2 Ko) + Transformer (340 Ko) +
-  cache KV (147 Ko) + audio buffers + LVGL.
-- Flash 16 Mo : firmware (~2 Mo) + poids (5 Mo partition model) + OTA.
-- CPU 360 MHz dual RISC-V : PIE non disponible, utiliser RISC-V vector ext.
-
-## Limites
-- Pas d'audio/BT/Wi-Fi (a ajouter selon besoin).
-- LoRa/SX1262 : desactiver si non utilise.
-- RISC-V vector : adapter les noyaux esp-dsp.
+Le build IDF et la mesure d'énergie/débit P4 nécessitent la cible; ne pas assimiler aux tests hôte.
+## Reproduire sur hôte
+Depuis lang-fr, exécuter `python quant_transformer.py --out /tmp/quant_p4` (NumPy et cc). Le banc reconstruit le BPE sur le corpus vérifié, teste le split de 100 récits et vérifie la parité C/Python de quatre variantes. Voir reports/2026-12-18/README.md. Les poids FP32 d'origine ne sont pas inclus; la requantification part du Q8. Le tokenizer original n'est pas archivé, la reconstruction est contrôlée par le prompt et le résultat Q8 de référence.
