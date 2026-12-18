@@ -80,6 +80,9 @@ def step_prune(P, tok, meta, args):
     P3, r_f, nf = prune.prune_ffn(P2, T, d, L, nh, F, args.ff_ratio)
     print(f"heads: {H} -> {nh}, ffn: {F} -> {nf}")
     print(f"params: {sum(v.size for v in P.values())} -> {sum(v.size for v in P3.values())}")
+    # update meta
+    meta["H"] = nh
+    meta["F"] = nf
     return P3
 
 
