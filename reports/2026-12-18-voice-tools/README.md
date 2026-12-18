@@ -81,8 +81,11 @@ Aucun test avec le Transformer P4 (token IDs) : il ne génère pas de JSON.
   `sdkconfig.defaults` (sinon `spi_flash_hpm_dummy_adjust` non défini avec le
   flash 120 MHz en IDF 5.5).
 - Cartes : COM4 et COM6 sont des **ESP32-S3** (erreur esptool « This chip is
-  ESP32-S3, not ESP32-P4 »), COM1 ne répond pas. **Aucun flash et aucun test
-  carte effectués.**
+  ESP32-S3, not ESP32-P4 »), COM1 ne répond pas. Aucun flash sur carte.
+- **Test émulateur** : le firmware tourne dans ESP-EMU 1.6.0 (ROM P4 v1.0,
+  32 Mo PSRAM) avec le build `sdkconfig.emu` + `assemble_virtual.py` : boot
+  v1.0, outils exécutés, génération 16 tokens (~29 ms/token en temps émulé).
+  Détails et journal : `reports/2026-12-18-emulator/`.
 - Tailles de poids mesurées (`model.safetensors`) : Whisper tiny 151,1 Mo ;
   MMS-TTS-fra 145,2 Mo ; Qwen2.5-0.5B 988,1 Mo. La PSRAM P4 maximale annoncée
   est 32 Mo : les modèles voix hôtes n'y tiennent pas.

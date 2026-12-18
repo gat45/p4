@@ -27,7 +27,7 @@ void app_main(void) {
        neuron_status n'est pas expose ici (0/0) faute d'etat neuronal en firmware. */
     orbe_tool_snapshot snap={
         (uint32_t)heap_caps_get_free_size(MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT),
-        (uint32_t)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),
+        131072u, /* reserve PSRAM alignee sur world_guard */
         0u,0u,false};
     orbe_tool_call calls[2]={{1u,ORBE_TOOL_RESOURCE_STATUS,0u},{2u,ORBE_TOOL_MEMORY_FIT,131072u}};
     orbe_tool_result res[2];

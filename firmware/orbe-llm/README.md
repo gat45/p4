@@ -6,6 +6,10 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
 - API int IDs, pas de tokenizer C; exemple de diagnostic [527,374,795]. Aucun SNN/audio/radio/outil branché dans cette démo.
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
+- **Test emule** (ESP-EMU 1.6.0, ROM P4 v1.0) : boot OK, 32 Mo PSRAM, outils
+  executes (`fit131072=1`), generation 16 tokens (env. 29 ms/token en temps
+  emule). Voir `reports/2026-12-18-emulator/`. Build emu : `sdkconfig.emu`
+  (rev < 3.0) et `assemble_virtual.py`.
 - Build ESP-IDF 5.5 verifie le 18/12/2026 pour `esp32p4` : `idf.py build` OK,
   `lang_p4.bin` 570 288 octets, image totale 569 914 octets. `sdkconfig.defaults`
   ajoute `CONFIG_BOOTLOADER_FLASH_DC_AWARE=y` requis pour le flash 120 MHz.

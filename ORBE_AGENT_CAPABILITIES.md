@@ -1,8 +1,10 @@
 # ORBE — capacités de l'agent (état vérifié au 18/12/2026)
 
 Build ESP-IDF 5.5 pour `esp32p4` vérifié le 18/12/2026 (`lang_p4.bin`
-570 288 octets, image 569 914 octets). Aucune carte P4 connectée : pas de flash
-ni de mesure sur carte. Ce document synthétise les exigences agent : culture française et personnalité,
+570 288 octets, image 569 914 octets). Le firmware tourne aussi dans ESP-EMU
+1.6.0 (ROM P4 v1.0) : boot v1.0, 32 Mo PSRAM, outils exécutés, génération
+16 tokens (~29 ms/token en temps émulé). Aucune carte P4 connectée : pas de
+flash ni de mesure silicium. Ce document synthétise les exigences agent : culture française et personnalité,
 données MemLLM privées, Engram et déport C6, outils, STT/TTS et quantification
 dynamique. Il distingue ce qui est intégré et testé côté hôte de ce qui reste
 une exigence ou une piste non déployée. Aucun flash ni build ESP-IDF n'a été fait.
@@ -85,8 +87,8 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
 - Portage C : `firmware/orbe-llm/main/agent_tools.{h,c}` (validation complète
   avant exécution, 4 appels max, lecture seule, sans allocation/I/O), diagnostic
   optionnel `-DORBE_AGENT_TOOLS=1` dans `main.c` ; test C hôte OK.
-- Limite : aucun LLM embarqué (token IDs) ne produit de JSON ; pas de build
-  ESP-IDF ni de test carte.
+- Limite : aucun LLM embarqué (token IDs) ne produit de JSON ; build ESP-IDF et
+  exécution ESP-EMU OK, mais aucun test sur carte P4 réelle.
 - Tests : `cd lang-fr/tool_calling && python -m unittest -v` (15 tests) et
   `lang-fr/tests/test_agent_tools_c.py`.
 
