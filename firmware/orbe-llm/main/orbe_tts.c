@@ -6,6 +6,9 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "picotts.h"
+#ifdef ORBE_TTS_I2S
+#include "orbe_audio_out.h"
+#endif
 
 static const char *TAG = "orbe_tts";
 
@@ -16,6 +19,10 @@ static volatile uint32_t s_nonzero;
 static volatile uint32_t s_peak;
 static volatile uint64_t s_abs_sum;
 static volatile bool s_error;
+#ifdef ORBE_TTS_I2S
+static bool s_audio_ok;
+static volatile uint32_t s_audio_rejected;
+#endif
 
 static void on_samples(int16_t *buf, unsigned count)
 {
@@ -32,6 +39,11 @@ static void on_samples(int16_t *buf, unsigned count)
         s_abs_sum += (uint32_t)a;
     }
     s_samples += count;
+#ifdef ORBE_TTS_I2S
+    if (s_audio_ok && !orbe_audio_out_write(buf, count)) {
+        s_audio_rejected += count;
+    }
+#endif
 }
 
 static void on_idle(void)
@@ -67,6 +79,12 @@ bool orbe_tts_init(void)
     }
     picotts_set_idle_notify(on_idle);
     picotts_set_error_notify(on_error);
+#ifdef ORBE_TTS_I2S
+    /* Sortie haut-parleur optionnelle : si le codec manque, on garde le
+       diagnostic PCM (les échantillons sont comptés puis jetés). */
+    s_audio_ok = orbe_audio_out_init();
+    s_audio_rejected = 0;
+#endif
     ESP_LOGI(TAG, "PicoTTS fr-FR initialized");
     return true;
 }
@@ -119,6 +137,10 @@ bool orbe_tts_speak(const char *text)
         ESP_LOGI(TAG, "pcm ok: blocks=%u samples=%u ms=%u peak=%u mean_abs=%u nonzero=%u",
                  (unsigned)s_blocks, (unsigned)s_samples, ms,
                  (unsigned)s_peak, mean_abs, (unsigned)s_nonzero);
+#ifdef ORBE_TTS_I2S
+        ESP_LOGI(TAG, "i2s out: %s rejected=%u", s_audio_ok ? "on" : "off",
+                 (unsigned)s_audio_rejected);
+#endif
         return true;
     }
     ESP_LOGE(TAG, "pcm failed: blocks=%u samples=%u ms=%u err=%d",
@@ -132,6 +154,12 @@ void orbe_tts_shutdown(void)
         return;
     }
     picotts_shutdown();
+#ifdef ORBE_TTS_I2S
+    if (s_audio_ok) {
+        s_audio_ok = false;
+        orbe_audio_out_shutdown();
+    }
+#endif
     vSemaphoreDelete(s_idle);
     s_idle = NULL;
 }

@@ -1,4 +1,4 @@
-idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log picotts)
+idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log picotts esp_driver_i2s esp_driver_i2c)
 # Off by default. Compile only the read-only tool registry diagnostic.
 if(ORBE_AGENT_TOOLS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_AGENT_TOOLS=1)
@@ -16,6 +16,16 @@ endif()
 if(ORBE_TTS)
     target_sources(${COMPONENT_LIB} PRIVATE "orbe_tts.c")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_TTS=1)
+endif()
+
+# Off by default. Requiert ORBE_TTS. Sort le PCM PicoTTS sur I2S + ES8311
+# (LilyGO T-Display P4 rev 1.0). Compile seulement : pas testé sur carte.
+if(ORBE_TTS_I2S)
+    if(NOT ORBE_TTS)
+        message(FATAL_ERROR "ORBE_TTS_I2S requires -DORBE_TTS=1")
+    endif()
+    target_sources(${COMPONENT_LIB} PRIVATE "orbe_audio_out.c")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_TTS_I2S=1)
 endif()
 
 # Off by default. Compile only the bounded ALGO diagnostic, not neural tool execution.

@@ -189,7 +189,12 @@ Points d'intégration :
   Voir `reports/2026-12-18-p4-tts/README.md`.
 - Le reste du projet entraîné n'est pas modifié : Engram, SNN, MoE, PLE et
   JEPA restent des prototypes Python, pas des blocs du firmware. Le STT
-  (Kroko-FR) et l'audio I2S restent à faire.
+  (Kroko-FR) reste à faire.
+- **Mise à jour 18/12 : sortie I2S/ES8311 ajoutée** (`-DORBE_TTS_I2S=1`,
+  `main/orbe_audio_out.c`, broches LilyGO T-Display P4). Compilée
+  (`lang_p4.bin` 2 064 560 o) et exécutée en émulation où le codec est absent
+  (`i2s out: off`). Le chemin « codec présent » n'a jamais tourné : pas de
+  carte P4. Voir `reports/2026-12-18-p4-tts/README.md`.
 
 ## Limites
 
