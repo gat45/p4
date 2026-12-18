@@ -1,0 +1,164 @@
+
+    ╻ ╻ ╻ ╻
+   ┏┻━┻━┻━┻┓    ┏━╸┏━┓┏━┓   ┏━╸┏┳┓╻ ╻
+  ━┫       ┣━   ┣╸ ┗━┓┣━┛╺━╸┣╸ ┃┃┃┃ ┃
+  ━┫ ESP32 ┣━   ┗━╸┗━┛╹     ┗━╸╹ ╹┗━┛
+  ━┫       ┣━
+   ┗┳━┳━┳━┳┛    ESP32 series emulator · v1.6.0
+    ╹ ╹ ╹ ╹     https://github.com/espressif/esp-emulator
+
+[INFO  cli::run] Loaded firmware: 16777216 bytes
+[INFO  machine] WiFi SoftAP: WPA2/WPA3 transition enabled (PWE Both) for SSID 'myssid'
+[INFO  host::net_user] user-net: DNS forwarder upstream [10.255.255.254:53], restrict=false
+[INFO  host::net_user] user-net: backend ready (192.168.4.0/24 (gateway 192.168.4.1, firmware 192.168.4.2), 0 hostfwd rules)
+[INFO  cli::run] Network backend: user-mode (smoltcp NAT, 192.168.4.0/24 (gateway 192.168.4.1, firmware 192.168.4.2); the gateway is host loopback)
+[WARN  cli::run] the emulator's network defaults to 192.168.4.0/24, the subnet ESP-IDF gives a firmware's own soft AP; a future release changes the default to 10.0.2.0/24. Add net=192.168.4.0/24 to --net to keep it, or net=10.0.2.0/24 to switch now
+[INFO  cli::run] Loaded ROM ELF: esp32p4_rev0_rom.elf (243316 bytes)
+[INFO  cli::run] Booting from real ROM reset vector (use --skip-rom to bypass)
+[INFO  machine] ROM ELF: 2083 symbols loaded
+[INFO  machine] ROM ELF loaded, 14 functions patched for interception
+[INFO  cli::run] Loaded eFuse file: 336 bytes
+[INFO  machine] PSRAM configured as 32768 KB
+[INFO  machine] CPU reset at ROM entry: PC=0x4FC00000, SP=0x4FF3CFC0
+[INFO  cli::run] Starting emulation (chip=esp32p4, batch_size=50000)
+ESP-ROM:esp32p4-20230811
+Build:Aug 11 2023
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPI mode:DOUT, clock div:1
+load:0x4ff33ce0,len:0x155c
+load:0x4ff29ed0,len:0xdfc
+load:0x4ff2cbd0,len:0x3658
+entry 0x4ff29eda
+I (6) boot: ESP-IDF a45de8cc-dirty 2nd stage bootloader
+I (6) boot: compile time Dec 18 2026 19:28:15
+I (6) boot: chip revision: v1.0
+I (6) boot.esp32p4: SPI Speed      : 80MHz
+I (6) boot.esp32p4: SPI Mode       : DOUT
+I (6) boot.esp32p4: SPI Flash Size : 16MB
+I (6) boot: Partition Table:
+I (6) boot: ## Label            Usage          Type ST Offset   Length
+I (6) boot:  0              nvs        WiFi data 01 02 00009000 00006000
+I (6) boot:  1         phy_init          RF data 01 01 0000f000 00001000
+I (6) boot:  2          factory      factory app 00 00 00010000 00a00000
+I (6) boot:  3            model     Unknown data 01 82 00a10000 0050c000
+I (6) esp_image: segment 0: paddr=00010020 vaddr=40050020 size=189744h (1611588) map
+I (111) esp_image: segment 1: paddr=0019976c vaddr=30100000 size=0007ch (   124) load
+I (111) esp_image: segment 2: paddr=001997f0 vaddr=4ff00000 size=06828h ( 26664) load
+I (114) esp_image: segment 3: paddr=001a0020 vaddr=40000020 size=49544h (300356) map
+I (133) esp_image: segment 4: paddr=001e956c vaddr=4ff06828 size=0baf0h ( 47856) load
+I (137) esp_image: segment 5: paddr=001f5064 vaddr=4ff12380 size=02acch ( 10956) load
+I (142) boot: Loaded app from partition at offset 0x10000
+W (142) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
+W (143) flash HPM: HPM mode is optional feature that depends on flash model. Read Docs First!
+I (143) flash HPM: with HPM-DC support
+W (143) flash HPM: High performance mode of this flash model hasn't been supported.
+I (143) MSPI Timing: Enter flash timing tuning
+I (143) hex_psram: vendor id    : 0x0d (AP)
+I (143) hex_psram: Latency      : 0x01 (Fixed)
+I (143) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (143) hex_psram: dev id       : 0x01 (generation 2)
+I (143) hex_psram: density      : 0x07 (256 Mbit)
+I (143) hex_psram: good-die     : 0x06 (Pass)
+I (143) hex_psram: SRF          : 0x00 (Slow Refresh)
+I (143) hex_psram: BurstType    : 0x00 ( Wrap)
+I (143) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (143) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (143) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+I (143) hex_psram: DriveStrength: 0x00 (1/1)
+I (143) MSPI Timing: Enter psram timing tuning
+I (238) esp_psram: Found 32MB PSRAM device
+I (238) esp_psram: Speed: 200MHz
+I (239) hex_psram: psram CS IO is dedicated
+I (239) cpu_start: Multicore app
+I (495) esp_psram: SPI SRAM memory test OK
+I (453) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (453) cpu_start: Pro cpu start user code
+I (453) cpu_start: cpu freq: 360000000 Hz
+I (453) app_init: Application information:
+I (453) app_init: Project name:     lang_p4
+I (453) app_init: App version:      eca0bd2-dirty
+I (453) app_init: Compile time:     Dec 18 2026 20:53:34
+I (453) app_init: ELF file SHA256:  83ffede1b...
+I (453) app_init: ESP-IDF:          a45de8cc-dirty
+I (453) efuse_init: Min chip rev:     v1.0
+I (453) efuse_init: Max chip rev:     v1.99 
+I (453) efuse_init: Chip rev:         v1.0
+I (453) heap_init: Initializing. RAM available for dynamic allocation:
+I (453) heap_init: At 4FF166A0 len 00024920 (146 KiB): RETENT_RAM
+I (453) heap_init: At 4FF3AFC0 len 00004BE4 (18 KiB): RAM
+I (453) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+I (453) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (453) heap_init: At 3010007C len 00001F84 (7 KiB): SPM
+I (453) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+I (453) spi_flash: detected chip: gd
+I (453) spi_flash: flash io: dio
+I (453) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (453) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (453) main_task: Started on CPU0
+I (453) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (453) main_task: Calling app_main()
+I (453) lang_main: bpe encode: ok
+I (453) lang_main: agent tools: free=33264992 reserve=131072 fit131072=1
+I (923) lang_main: generated 16 tokens
+I (923) lang_main: tok=305
+I (923) lang_main: tok=402
+I (923) lang_main: tok=286
+I (923) lang_main: tok=108
+I (923) lang_main: tok=346
+I (923) lang_main: tok=46
+I (923) lang_main: tok=10
+I (923) lang_main: tok=10
+I (923) lang_main: tok=290
+I (923) lang_main: tok=305
+I (923) lang_main: tok=312
+I (923) lang_main: tok=411
+I (923) lang_main: tok=44
+I (923) lang_main: tok=323
+I (923) lang_main: tok=431
+I (923) lang_main: tok=354
+I (923) lang_main: text: Le petit chat était très flée.
+
+Il était une fois, il y avait
+I (923) picotts: Loading text analysis resource from 0x400aebb8
+I (923) picotts: Loading signal generator resource from 0x4010bfac
+I (923) picotts: Task started
+I (923) orbe_tts: PicoTTS fr-FR initialized
+I (2163) orbe_tts: pcm ok: blocks=2192 samples=70144 ms=1240 peak=14266 mean_abs=1558 nonzero=49519
+I (2263) picotts: Exiting task
+I (2263) lang_main: tts: ok
+I (7723) lang_main: generated 16 tokens
+I (7723) lang_main: tok=305
+I (7723) lang_main: tok=402
+I (7723) lang_main: tok=286
+I (7723) lang_main: tok=108
+I (7723) lang_main: tok=346
+I (7723) lang_main: tok=46
+I (7723) lang_main: tok=10
+I (7723) lang_main: tok=10
+I (7723) lang_main: tok=290
+I (7723) lang_main: tok=305
+I (7723) lang_main: tok=312
+I (7723) lang_main: tok=411
+I (7723) lang_main: tok=44
+I (7723) lang_main: tok=323
+I (7723) lang_main: tok=431
+I (7723) lang_main: tok=354
+I (13183) lang_main: generated 16 tokens
+I (13183) lang_main: tok=305
+I (13183) lang_main: tok=402
+I (13183) lang_main: tok=286
+I (13183) lang_main: tok=108
+I (13183) lang_main: tok=346
+I (13183) lang_main: tok=46
+I (13183) lang_main: tok=10
+I (13183) lang_main: tok=10
+I (13183) lang_main: tok=290
+I (13183) lang_main: tok=305
+I (13183) lang_main: tok=312
+I (13183) lang_main: tok=411
+I (13183) lang_main: tok=44
+I (13183) lang_main: tok=323
+I (13183) lang_main: tok=431
+I (13183) lang_main: tok=354
+[INFO  cli::run] Timeout reached after 25.000614161s
+[INFO  cli::run] eFuse state saved to 'rev1.virtual.efuse'

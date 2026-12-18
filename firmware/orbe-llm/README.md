@@ -4,7 +4,7 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - 327 840 paramètres, vocabulaire 1024, d=96, 3 couches, contexte 64.
 - État singleton à propriétaire unique, allocation PSRAM à l'initialisation (151 556 octets avec logits sur hôte). Poids constants; vérifier leur placement par la carte des sections du build IDF.
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
-- API int IDs; `orbe_text.c` décode les IDs en UTF-8 avec la table BPE 1024 (`orbe_tokens.h`, sans encodeur BPE). Exemple de diagnostic [527,374,795]. Aucun SNN/radio/outil branché dans cette démo.
+- API int IDs; `orbe_text.c` décode les IDs en UTF-8 avec la table BPE 1024 (`orbe_tokens.h`). `orbe_bpe.c` encode le texte UTF-8 dans l'autre sens (mêmes fusions que `lang-fr/bpe.py`, table `orbe_bpe_merges.h` générée par `gen_bpe_header.py`). Diagnostic firmware : `bpe encode: ok` pour "Le petit chat" → [527,374,795]. Test hôte : `tests/test_orbe_bpe.py`. Aucun SNN/radio/outil branché dans cette démo.
 - **TTS français optionnel** : `-DORBE_TTS=1` ajoute `orbe_tts.c` et le composant local `components/picotts` (PicoTTS fr-FR, Apache-2.0). Le diagnostic décode le prompt + les 16 tokens, synthétise une fois en PCM 16 kHz et vérifie le signal sans haut-parleur (pas d'I2S). Ressources 1 215 172 o en flash, 1,1 Mo de tas PSRAM. Preuve émulateur : `reports/2026-12-18-p4-tts/` (70 144 échantillons = 4,384 s de PCM, pas une mesure silicium). Test hôte : `tests/test_orbe_text.py`. Engram/SNN/MoE/PLE/JEPA restent hors firmware.
 - **Sortie haut-parleur optionnelle** : `-DORBE_TTS_I2S=1` (avec `-DORBE_TTS=1`) ajoute `orbe_audio_out.c` : I2S maître 16 kHz stéréo 16 bits + codec ES8311 (esclave, MCLK 256×) + alim 5 V via XL9535, broches LilyGO T-Display P4 (MCLK 13, BCLK 12, WS 9, DOUT 10, I2C 20/21, XL9535 7/8). Séquence de registres ES8311 reprise de `espressif/esp_codec_dev` (Apache-2.0). **Compilé seulement** : `lang_p4.bin` 2 064 560 o (0x1f80b0), pas testé sur carte. Dans l'émulateur, XL9535/ES8311 absents = avertissement et PCM toujours compté (`i2s out: off`).
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
@@ -19,6 +19,8 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - `ngram_safe.c` / `ngram_lookup.c` : table N-gram triee et melange de logits
   (test hote C OK, aucune table binaire flashee par defaut).
 - `agent_tools.c` : registre d'outils en lecture seule (3 outils, 4 appels max, validation avant exécution, sans allocation). Diagnostic optionnel `-DORBE_AGENT_TOOLS=1` dans `main.c` ; test hôte C dans `lang-fr/tests/test_agent_tools_c.py`. Aucun I/O, aucun réseau, pas d'appel par le modèle P4.
+- `orbe_engram.c/.h` : Engram (table 4096 × 64, gate 64 × 64, proj 64 × 64, n-gram 3, vocab 512, 270 400 paramètres, Q8 dans `orbe_engram_q8.h` généré par `gen_engram_header.py`). Parité hôte vérifiée contre `lang-fr/engram.py` (`tests/test_orbe_engram_c.py`). **Non branché dans `main.c`** : l'artefact `engram.npz` correspond au Transformer V512/d64, alors que le Transformer P4 du firmware est V1024/d96/L3.
+- `orbe_mingru.c/.h` : minGRU borné d224, 331 200 paramètres, V1024, poids Q8 dans `orbe_mingru_q8.h` généré par `gen_mingru_header.py` depuis `lang-fr/artifacts/mingru224_seed63.npz` (produit par `python -m precision_lab.train_mingru224`). Option `-DORBE_MINGRU=1` : diagnostic `main.c` (3 tokens du prompt + 8 gloutons, chronomètre émulé). Parité hôte contre Python : `tests/test_orbe_mingru_c.py`. Calcul flottant sur poids Q8 (pas de kernels int8/PIE). Détails : `reports/2026-12-18-p4-modules/`.
 
 ## Construire (à valider sur carte)
 ```sh
@@ -34,6 +36,10 @@ idf.py -B build/emu_tts -D SDKCONFIG=build/emu_tts/sdkconfig \
 idf.py -B build/emu_tts_i2s -D SDKCONFIG=build/emu_tts_i2s/sdkconfig \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.emu" \
   -D ORBE_AGENT_TOOLS=1 -D ORBE_TTS=1 -D ORBE_TTS_I2S=1 build
+# Variante minGRU borné d224 (diagnostic, 331 200 paramètres Q8)
+idf.py -B build/emu_mingru -D SDKCONFIG=build/emu_mingru/sdkconfig \
+  -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.emu" \
+  -D ORBE_AGENT_TOOLS=1 -D ORBE_MINGRU=1 build
 ```
 Le build IDF et la mesure d'énergie/débit P4 nécessitent la cible; ne pas assimiler aux tests hôte.
 ## Reproduire sur hôte

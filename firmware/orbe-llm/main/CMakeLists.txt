@@ -1,4 +1,4 @@
-idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log picotts esp_driver_i2s esp_driver_i2c)
+idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" "orbe_bpe.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log esp_timer picotts esp_driver_i2s esp_driver_i2c)
 # Off by default. Compile only the read-only tool registry diagnostic.
 if(ORBE_AGENT_TOOLS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_AGENT_TOOLS=1)
@@ -26,6 +26,13 @@ if(ORBE_TTS_I2S)
     endif()
     target_sources(${COMPONENT_LIB} PRIVATE "orbe_audio_out.c")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_TTS_I2S=1)
+endif()
+
+# Off by default. Runtime minGRU borné d224 (331 200 paramètres, poids Q8) :
+# diagnostic de génération et chronométrage émulé, pas une mesure silicium.
+if(ORBE_MINGRU)
+    target_sources(${COMPONENT_LIB} PRIVATE "orbe_mingru.c")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_MINGRU=1)
 endif()
 
 # Off by default. Compile only the bounded ALGO diagnostic, not neural tool execution.

@@ -10,6 +10,11 @@
 #include "p4_algo_protocol.h"
 #include <string.h>
 #endif
+#include "orbe_bpe.h"
+#ifdef ORBE_MINGRU
+#include "orbe_mingru.h"
+#include "esp_timer.h"
+#endif
 #ifdef ORBE_TTS
 #include "orbe_text.h"
 #include "orbe_tts.h"
@@ -24,6 +29,35 @@ void app_main(void) {
         ESP_LOGE(TAG,"ALGO diagnostic failed");return;
     }
     ESP_LOGI(TAG,"ALGO diagnostic passed");
+#endif
+    /* Encodeur BPE 1024 (texte -> IDs), contrôle aller simple. */
+    {
+        static const char probe[]="Le petit chat";
+        static const int expect[3]={527,374,795};
+        int ids[16];
+        size_t nb=orbe_encode(probe,sizeof probe-1,ids,16);
+        if(nb==3&&ids[0]==expect[0]&&ids[1]==expect[1]&&ids[2]==expect[2])
+            ESP_LOGI(TAG,"bpe encode: ok");
+        else ESP_LOGE(TAG,"bpe encode: failed");
+    }
+#ifdef ORBE_MINGRU
+    /* Diagnostic minGRU borné d224 : 3 tokens du prompt + 8 tokens gloutons. */
+    if(orbe_mingru_init()==0){
+        static const int mq[3]={527,374,795};
+        int mok=1,mout[8];
+        int64_t t0=esp_timer_get_time();
+        for(int i=0;i<3;i++)if(orbe_mingru_step(mq[i])!=0)mok=0;
+        for(int i=0;i<8;i++){
+            const float*lg=orbe_mingru_logits();
+            int best=0;
+            for(unsigned v=1;v<orbe_mingru_vocab_size();v++)if(lg[v]>lg[best])best=(int)v;
+            mout[i]=best;
+            if(orbe_mingru_step(best)!=0)mok=0;
+        }
+        int64_t dt=esp_timer_get_time()-t0;
+        ESP_LOGI(TAG,"mingru: %s tokens=11 us=%lld tok0=%d tok1=%d tok2=%d",
+                 mok?"ok":"failed",(long long)dt,mout[0],mout[1],mout[2]);
+    }else ESP_LOGE(TAG,"mingru init failed");
 #endif
     if(lang_model_init()!=ESP_OK){ESP_LOGE(TAG,"PSRAM allocation failed");return;}
 #ifdef ORBE_AGENT_TOOLS
