@@ -1,0 +1,11 @@
+Transformer P4 relu : V=1024 d=96 L=3 T_modele=64 sha256=b464df4c6f5aa149
+train: 300 recits, 95508 tokens, 1492 chunks ; test: 1046 chunks
+contrôle transformer_q8.h : prompt Le petit chat -> 305 (ok)
+Engram: 411744 parametres, d=96, table=4096, ngram=3, V=1024
+test avant entrainement : sans Engram 4.87213 b/tok, avec Engram initial 4.87213 b/tok
+epoch 1/4 loss=3.2164
+epoch 2/4 loss=3.1955
+epoch 3/4 loss=3.1605
+epoch 4/4 loss=3.1369
+test apres entrainement : avec Engram 4.83854 b/tok (sans Engram 4.87213)
+saved artifacts\engram_p4.npz (1528899 octets) en 198.3 s

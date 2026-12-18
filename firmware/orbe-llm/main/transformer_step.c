@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <esp_heap_caps.h>
+#ifdef ORBE_ENGRAM
+#include "orbe_engram.h"
+#endif
 #ifdef TR_QUANT_HEADER
 #include TR_QUANT_HEADER
 #else
@@ -60,7 +63,12 @@ int transformer_init(void) {
     transformer_reset();
     return 0;
 }
-void transformer_reset(void) {if(state) state->pos=0;}
+void transformer_reset(void) {
+    if(state) state->pos=0;
+#ifdef ORBE_ENGRAM
+    orbe_engram_reset();
+#endif
+}
 void transformer_deinit(void) {if(state)heap_caps_free(state);state=NULL;}
 unsigned transformer_position(void){return state?state->pos:0;}
 unsigned transformer_capacity(void){return TR_T;}
@@ -167,6 +175,10 @@ int transformer_step(int tok) {
         /* residual */
         for (int i=0;i<TR_D;i++) x[i]=x1[i]+y[i];
     }
+#ifdef ORBE_ENGRAM
+    /* Engram P4 : résidu conditionnel avant la LayerNorm finale. */
+    if (orbe_engram_step(tok, x) != 0) return -1;
+#endif
     /* final ln */
     float xf[TR_D]; memcpy(xf,x,sizeof(x));
     // layernorm with LNFG/LNFB (scalars? they are arrays size d)

@@ -19,6 +19,11 @@ unsigned orbe_engram_dim(void)
     return ORBE_ENGRAM_D;
 }
 
+unsigned orbe_engram_vocab(void)
+{
+    return ORBE_ENGRAM_VOCAB;
+}
+
 static float sigmoid(float x)
 {
     if (x >= 0.0f) {

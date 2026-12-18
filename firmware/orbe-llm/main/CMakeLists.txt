@@ -35,6 +35,13 @@ if(ORBE_MINGRU)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_MINGRU=1)
 endif()
 
+# Off by default. Engram P4 (table 4096 x 96, V1024, d96, 411 744 paramètres Q8)
+# branché dans transformer_step.c avant la LayerNorm finale.
+if(ORBE_ENGRAM)
+    target_sources(${COMPONENT_LIB} PRIVATE "orbe_engram.c")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_ENGRAM=1)
+endif()
+
 # Off by default. Compile only the bounded ALGO diagnostic, not neural tool execution.
 if(ORBE_ALGO_PROTOCOL)
     set(ALGO_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../lang-fr/precision_lab")

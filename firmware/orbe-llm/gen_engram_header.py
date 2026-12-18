@@ -1,8 +1,9 @@
-"""Génère main/orbe_engram_q8.h depuis lang-fr/artifacts/engram.npz.
+"""Génère main/orbe_engram_q8.h depuis lang-fr/artifacts/engram_p4.npz.
 
 Quantification Q8 par tenseur (int8 + une échelle float par tenseur), comme
-export_c.py. Le modèle est celui de lang-fr/engram.py : table 4096 × 64,
-gate_W 64 × 64, gate_b 64, proj 64 × 64, n-gram 3, vocabulaire 512.
+export_c.py. L'artefact est produit par lang-fr/train_engram_p4.py pour le
+Transformer P4 du firmware (V1024, d96, L3) : table 4096 × 96, gate_W 96 × 96,
+gate_b 96, proj 96 × 96, n-gram 3, vocabulaire 1024.
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACT = ROOT / "lang-fr" / "artifacts" / "engram.npz"
+ARTIFACT = ROOT / "lang-fr" / "artifacts" / "engram_p4.npz"
 HEADER = Path(__file__).resolve().parent / "main" / "orbe_engram_q8.h"
 
 
@@ -47,17 +48,24 @@ def render(artifact: Path = ARTIFACT) -> str:
     proj = np.asarray(z["proj"], np.float32)
     table_size, ngram = int(meta["table_size"]), int(meta["ngram"])
     d = table.shape[1]
+    vocab = int(meta["vocab"])
+    if int(meta["d"]) != d:
+        raise ValueError("meta d incohérent avec la table")
     if table.shape != (table_size, d) or gate_w.shape != (d, d) or gate_b.shape != (d,) \
             or proj.shape != (d, d):
         raise ValueError("formes Engram inattendues")
     lines = [
-        "/* Généré par gen_engram_header.py depuis lang-fr/artifacts/engram.npz. Ne pas éditer. */",
+        "/* Généré par gen_engram_header.py depuis lang-fr/artifacts/engram_p4.npz. Ne pas éditer. */",
+        "/* Engram P4 pour le Transformer V1024/d96/L3, branché avant la LayerNorm finale. */",
+        f"/* transformer_sha256={meta.get('transformer_header_sha256')} "
+        f"test_bits_no_engram={meta.get('test_bits_no_engram')} "
+        f"test_bits_engram={meta.get('test_bits_engram')} */",
         "#pragma once",
         "#include <stdint.h>",
         f"#define ORBE_ENGRAM_D {d}",
         f"#define ORBE_ENGRAM_TABLE_SIZE {table_size}",
         f"#define ORBE_ENGRAM_NGRAM {ngram}",
-        f"#define ORBE_ENGRAM_VOCAB 512",
+        f"#define ORBE_ENGRAM_VOCAB {vocab}",
     ]
     for cname, arr in (("TABLE", table), ("GATE_W", gate_w), ("GATE_B", gate_b), ("PROJ", proj)):
         q, s = quantize_q8(arr)

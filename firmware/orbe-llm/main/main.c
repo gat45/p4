@@ -11,6 +11,9 @@
 #include <string.h>
 #endif
 #include "orbe_bpe.h"
+#ifdef ORBE_ENGRAM
+#include "orbe_engram.h"
+#endif
 #ifdef ORBE_MINGRU
 #include "orbe_mingru.h"
 #include "esp_timer.h"
@@ -20,6 +23,27 @@
 #include "orbe_tts.h"
 #endif
 static const char *TAG="lang_main";
+#ifdef ORBE_MINGRU
+/* Sonde minGRU : 3 tokens du prompt + 8 tokens gloutons, 11 pas. */
+static int mingru_probe(int int8, int out[8], float *final_logits, int64_t *us) {
+    if(orbe_mingru_init()!=0)return -1;
+    orbe_mingru_set_int8(int8);
+    static const int mq[3]={527,374,795};
+    int ok=1;
+    int64_t t0=esp_timer_get_time();
+    for(int i=0;i<3;i++)if(orbe_mingru_step(mq[i])!=0)ok=0;
+    for(int i=0;i<8;i++){
+        const float*lg=orbe_mingru_logits();
+        int best=0;
+        for(unsigned v=1;v<orbe_mingru_vocab_size();v++)if(lg[v]>lg[best])best=(int)v;
+        out[i]=best;
+        if(orbe_mingru_step(best)!=0)ok=0;
+    }
+    *us=esp_timer_get_time()-t0;
+    if(final_logits)for(unsigned v=0;v<orbe_mingru_vocab_size();v++)final_logits[v]=orbe_mingru_logits()[v];
+    return ok?0:-1;
+}
+#endif
 void app_main(void) {
 #ifdef ORBE_ALGO_PROTOCOL
     /* Opt-in diagnostic. Never route arbitrary text or auto-execute model suggestions. */
@@ -40,23 +64,32 @@ void app_main(void) {
             ESP_LOGI(TAG,"bpe encode: ok");
         else ESP_LOGE(TAG,"bpe encode: failed");
     }
+#ifdef ORBE_ENGRAM
+    ESP_LOGI(TAG,"engram: d=%u vocab=%u",orbe_engram_dim(),orbe_engram_vocab());
+#endif
 #ifdef ORBE_MINGRU
-    /* Diagnostic minGRU borné d224 : 3 tokens du prompt + 8 tokens gloutons. */
+    /* Diagnostic minGRU borné d224 : chemin flottant vs int8 + accumulate int32. */
     if(orbe_mingru_init()==0){
-        static const int mq[3]={527,374,795};
-        int mok=1,mout[8];
-        int64_t t0=esp_timer_get_time();
-        for(int i=0;i<3;i++)if(orbe_mingru_step(mq[i])!=0)mok=0;
-        for(int i=0;i<8;i++){
+        static float ref_logits[1024];
+        int of[8],oi[8];
+        int64_t tf=0,ti=0;
+        int rf=mingru_probe(0,of,ref_logits,&tf);
+        int ri=mingru_probe(1,oi,NULL,&ti);
+        if(rf==0&&ri==0){
+            int same=1;
+            for(int i=0;i<8;i++)if(of[i]!=oi[i])same=0;
             const float*lg=orbe_mingru_logits();
-            int best=0;
-            for(unsigned v=1;v<orbe_mingru_vocab_size();v++)if(lg[v]>lg[best])best=(int)v;
-            mout[i]=best;
-            if(orbe_mingru_step(best)!=0)mok=0;
-        }
-        int64_t dt=esp_timer_get_time()-t0;
-        ESP_LOGI(TAG,"mingru: %s tokens=11 us=%lld tok0=%d tok1=%d tok2=%d",
-                 mok?"ok":"failed",(long long)dt,mout[0],mout[1],mout[2]);
+            float maxd=0.0f;
+            for(unsigned v=0;v<orbe_mingru_vocab_size();v++){
+                float d=lg[v]-ref_logits[v];
+                if(d<0.0f)d=-d;
+                if(d>maxd)maxd=d;
+            }
+            ESP_LOGI(TAG,"mingru float: ok tokens=11 us=%lld tok0=%d tok1=%d tok2=%d",
+                     (long long)tf,of[0],of[1],of[2]);
+            ESP_LOGI(TAG,"mingru int8: ok tokens=11 us=%lld same=%d maxd=%.5g tok0=%d tok1=%d tok2=%d",
+                     (long long)ti,same,maxd,oi[0],oi[1],oi[2]);
+        }else ESP_LOGE(TAG,"mingru: failed float=%d int8=%d",rf,ri);
     }else ESP_LOGE(TAG,"mingru init failed");
 #endif
     if(lang_model_init()!=ESP_OK){ESP_LOGE(TAG,"PSRAM allocation failed");return;}
