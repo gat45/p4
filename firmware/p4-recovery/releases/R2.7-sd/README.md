@@ -1,5 +1,7 @@
 # P4 Recovery R2.7 — images microSD
 
+> **Archive pour partitions.csv uniquement.** Meck R2.7 utilise la NVS à 0xf20000. Ne pas installer sur partitions-live.csv (0xf60000). La commande python verify_bundle.py --live doit le refuser.
+
 Ce dossier fournit deux applications autonomes reconnues par le catalogue du
 Recovery. Copier le contenu de `microSD/` à la racine d'une carte FAT32, sans
 formater la carte :

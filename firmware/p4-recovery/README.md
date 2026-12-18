@@ -1,5 +1,10 @@
 # P4 Recovery TFT
 
+## [R2.10 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.10-live/README.md)
+
+Compilation et tests sur PC terminés. Validation sur carte en attente.
+Pilote SDIO ESP-AT corrigé, allocations LVGL de Meck en PSRAM et suivi de la RAM DMA.
+
 Recovery permanent pour le LILYGO T-Display P4 TFT HI8561, avec une seule
 application invitée et sélection depuis microSD. Le Recovery reste dans la
 partition `factory`; les images invitées sont vérifiées puis remplacées dans

@@ -105,7 +105,7 @@ int main(int argc,char **argv){
   lv_init();
   screen=lv_sdl_window_create(540,1168);
   assert(screen);
-  lv_sdl_window_set_title(screen,"P4 Recovery R2.9 - Simulation PC / RAM");
+  lv_sdl_window_set_title(screen,"P4 Recovery R2.10 - Simulation PC / RAM");
   lv_sdl_window_set_resizeable(screen,false);
   SDL_Rect area{};
   if(!test && SDL_GetDisplayUsableBounds(0,&area)==0 && area.h<1220)

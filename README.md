@@ -1,5 +1,10 @@
 # p4
 
+## [R2.10 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.10-live/README.md)
+
+Compilation et tests sur PC terminés. Validation sur carte en attente.
+Pilote SDIO ESP-AT corrigé, allocations LVGL de Meck en PSRAM et suivi de la RAM DMA.
+
 ## Recovery TFT R2.9 · Meck 0.9.2 Wi-Fi
 
 [Sources, diagnostic et binaires](firmware/p4-recovery/artifacts/R2.9-live/README.md)

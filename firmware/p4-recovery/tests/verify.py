@@ -1,6 +1,9 @@
 """Offline checks for a complete ESP-IDF build. No device I/O."""
 import hashlib
 import pathlib
+import re
+project = pathlib.Path(__file__).resolve().parents[1]
+version = re.search(r'set\(PROJECT_VER "([^"]+)"', (project/"CMakeLists.txt").read_text()).group(1).encode()
 import struct
 import sys
 
@@ -49,7 +52,7 @@ def image(path, limit, project=None):
     check(data[23] == 1, "missing embedded SHA")
     if project:
         check(data[80:112].split(b"\0")[0] == project, "application identity")
-        check(data[48:80].split(b"\0")[0] == b"0.2.5-tft", "version")
+        check(data[48:80].split(b"\0")[0] == version, "version")
     checksum, pos = 0xef, 24
     for _ in range(data[1]):
         length = struct.unpack_from("<I", data, pos + 4)[0]
