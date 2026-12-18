@@ -68,14 +68,27 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
   (abstention si demande non explicite/ambiguë/négative) ; elle n'autorise ni
   n'exécute rien. Toute action réelle exige une liste blanche, une validation
   d'arguments, une autorisation et une confirmation.
-- Limite : aucun LLM embarqué n'a encore produit d'appels structurés valides
-  mesurés sur corpus distinct ; pas de portage C ni de wiring firmware.
-- Tests : `cd lang-fr/tool_calling && python -m unittest -v` (9 tests).
+- Adaptateurs réels ajoutés : `adapters.py` (endpoint compatible OpenAI et
+  LLM local transformers avec template chat natif), `cli.py` (tour complet).
+- Mesure hôte du 18/12/2026 (`eval_local.py`, Qwen/Qwen2.5-0.5B-Instruct,
+  10 demandes françaises) : 10/10 lots valides, 7/10 outils attendus,
+  10/10 réponses finales, 0 erreur. Un 0,5 B se trompe encore d'outil.
+- Portage C : `firmware/orbe-llm/main/agent_tools.{h,c}` (validation complète
+  avant exécution, 4 appels max, lecture seule, sans allocation/I/O), diagnostic
+  optionnel `-DORBE_AGENT_TOOLS=1` dans `main.c` ; test C hôte OK.
+- Limite : aucun LLM embarqué (token IDs) ne produit de JSON ; pas de build
+  ESP-IDF ni de test carte.
+- Tests : `cd lang-fr/tool_calling && python -m unittest -v` (15 tests) et
+  `lang-fr/tests/test_agent_tools_c.py`.
 
 ## 5. STT / TTS (voix)
 
-- État : **non intégrés** dans `orbe-llm` aujourd'hui ; aucun moteur ASR/TTS
-  français n'est présent ou compilé dans ce dépôt.
+- État : **banc hôte intégré et vérifié** dans `lang-fr/voice/` (Whisper tiny
+  pour le STT français, MMS-TTS-fra pour le TTS, pipeline audio → texte →
+  agent → audio, CLI). Round-trip réel TTS→STT exécuté avec succès.
+- État firmware : **toujours non intégré** dans `orbe-llm` ; les modèles hôtes
+  (plusieurs centaines de Mo) ne tiennent pas dans la PSRAM P4. Aucune mesure
+  PSRAM/latence P4.
 - Ce que disent les rapports :
   - `reports/2026-12-18-model-first/README.md` signale l'ASR `esp32-pie-asr`
     (65,7 M, ~26,65 Mo de poids, 0,90/1,28 s rapportés, version française v1.2
@@ -106,6 +119,8 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
   | Mixte G64 QAT+KD | 136 500 | 34,9350 | 24,72 % |
   | Ternaire G32 QAT+KD | 104 052 | 50,5735 | 20,58 % |
 
+- Sélection sous budget : `lang-fr/precision_lab/selector.py` (Q8 par défaut,
+  profils expérimentaux sur opt-in, garde PPL, suggestion seulement).
 - La quantification « dynamique » ici = précision mixte par tenseur/groupe et
   sélection sous budget avec garde dev/ancre, pas un changement de bit-width à
   l'exécution. Q8 reste le défaut de production ; les en-têtes basse précision
@@ -115,10 +130,10 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
 
 ## 7. Prochaines actions
 
-1. Brancher le contrat `tool_calling` sur un adaptateur LLM réel et mesurer la
-   validité des appels sur un corpus français disjoint (avant tout portage C).
-2. Définir et tester un pipeline voix minimal côté hôte avec backends injectés,
-   puis mesurer la coexistence audio/LLM sur P4.
+1. Tester les outils sur un corpus plus large et un modèle plus fort ; mesurer
+   la coexistence audio/LLM sur P4 avec un vrai build ESP-IDF.
+2. Choisir un backend voix embarqué (local contraint ou serveur avec
+   consentement) et mesurer PSRAM/latence sur carte.
 3. Garder l'Engram N-gram/neuronal sur P4 ; mesurer la latence SDIO avant toute
    déportation d'expert vers le C6.
 4. Comparer plusieurs seeds et un corpus réel inédit pour la quantification

@@ -6,6 +6,7 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
 - API int IDs, pas de tokenizer C; exemple de diagnostic [527,374,795]. Aucun SNN/audio/radio/outil branché dans cette démo.
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
+- `agent_tools.c` : registre d'outils en lecture seule (3 outils, 4 appels max, validation avant exécution, sans allocation). Diagnostic optionnel `-DORBE_AGENT_TOOLS=1` dans `main.c` ; test hôte C dans `lang-fr/tests/test_agent_tools_c.py`. Aucun I/O, aucun réseau, pas d'appel par le modèle P4.
 
 ## Construire (à valider sur carte)
 ```sh
