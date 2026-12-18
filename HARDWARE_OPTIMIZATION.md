@@ -87,6 +87,11 @@ Pipeline cible : calcul et transferts simultanes.
 Les modes UHS-I dependent du cablage, de l'alimentation, du controleur et de
 la version ESP-IDF. Ne pas supposer la compatibilite.
 
+Le P4 expose 2 slots SDMMC dans le silicium, mais un seul controleur bascule
+de slot avant chaque commande (pas de transfert simultane). La carte LilyGO
+n'a qu'un socket. RAID 0 sur deux cartes n'apporterait donc pas de debit
+double. Voir `reports/2026-12-18-sd-experts/README.md`.
+
 ## 8. Plan d'action
 
 1. Implementer le runtime C avec triple buffering DMA.
