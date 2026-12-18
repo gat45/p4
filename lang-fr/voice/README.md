@@ -42,6 +42,19 @@ Le test réel charge Whisper tiny + MMS-TTS-fra, synthétise « Bonjour, je suis
 Orbe. », relit le WAV et vérifie la transcription. Il a été exécuté avec succès
 sur l'hôte le 18/12/2026.
 
+## Candidats embarqués (étude du 18/12/2026)
+
+- **Kroko-FR** (`esp32-pie-asr-kroko-fr`, 26,66 Mo, 2/4 bits, WER FLEURS
+  français 13,11 %) exige un ESP32-P4 rev v3 (P4X) et ESP-IDF 6.1. Il ne
+  tourne pas sur la LilyGO rev 1.0 ni dans l'émulateur v1.0.
+- **PicoTTS français** (`jmattsson/picotts`, Apache-2.0) : ~175 Ko de code,
+  1,22 Mo de ressources en flash, 1,1 Mo de RAM, PCM 16 kHz ; compatible
+  rev 1.0 / IDF 5.5. Voix par formants, moins naturelle.
+- **tiny-voca-fr** (4,5 M, 21,4 Mo ONNX fp32, Apache-2.0) : TTS neuronal
+  français très petit, mais runtime ONNX et `espeak-ng` à porter.
+- Détails, budget PSRAM et architecture de fusion :
+  `reports/2026-12-18-local-voice-p4/README.md`.
+
 ## Limites
 
 - Pas d'intégration firmware, pas de build ESP-IDF, pas de flash.
