@@ -1,0 +1,10 @@
+PASS cut=3
+old_sha256=a88dc8089e6730b2f13c2feab8541b66083068be323b6a48f7c65b7bc2ce90ae
+new_sha256=30c6bc43a463857e44a926e709511df344e15eee1d8d83c2271d5128b430bddf
+old_bytes=7965984
+new_bytes=810992
+old_backup=byte-exact
+rollback=verified
+new_install=not run; interrupted install rolled back
+outside_active_and_journal=unchanged
+journal=erased

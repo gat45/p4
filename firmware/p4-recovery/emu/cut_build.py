@@ -17,7 +17,9 @@ change(root/'storage.hpp',[
     ('  if (esp_ota_begin(part,size,&handle)', '  pause_at(1);\n  if (esp_ota_begin(part,size,&handle)'),
     ('  for (size_t offset=0; offset<size;)', '  pause_at(2);\n  for (size_t offset=0; offset<size;)'),
     ('    if (offset%65536==0)', '    if (offset==65536) pause_at(3);\n    if (offset==size) pause_at(4);\n    if (offset%65536==0)'),
-    ('  const auto *journal=Journal();','  pause_at(5);\n  const auto *journal=Journal();')])
+    ('  const auto *journal=Journal();','  pause_at(5);\n  const auto *journal=Journal();'),
+    ('  SetProgress("Image verifiee. Demarrage manuel.",100);',
+     '  pause_at(10);\n  SetProgress("Image verifiee. Demarrage manuel.",100);')])
 change(root/'main.cpp',[
     ('  _lock_acquire(&g_lvgl_lock);\n  lv_label_set_text(g_progress_label, text);',
      '  printf("TEST progress %s %d\\n",text,pct); return;\n  lv_label_set_text(g_progress_label, text);'),
@@ -30,6 +32,7 @@ void pause_at(int n) {
     for (;;) vTaskDelay(pdMS_TO_TICKS(100));
 }
 #include "storage.hpp"
+bool Output(cpp_bus_driver::Xl95x5::Pin pin,uint8_t level);
 void test_install(int point) {
     requested=point;
     const auto *src=esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_ANY, "mesh_fs");
@@ -42,10 +45,25 @@ void test_install(int point) {
     free(data);
     esp_image_metadata_t meta{};
     uint8_t digest[32];
-    puts(Inspect(Active(),meta,digest) ? "TEST verified" : "TEST corrupt");
+    bool ok=Inspect(Active(),meta,digest);
+    printf("TEST install %s bytes=%lu\\n",ok ? "verified" : "corrupt",
+           (unsigned long)meta.image_len);
+}
+void test_resume() {
+    using namespace lilygo_device_driver::t_display_p4::gpio::xl9535;
+    auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
+    bool mounted=Output(kSdPowerEn,0);
+    if (mounted) {
+        vTaskDelay(pdMS_TO_TICKS(50));
+        mounted=driver.InitSdmmc("/sdcard");
+    }
+    auto result=mounted ? ResumePartial() : ResumeResult::Blocked;
+    printf("TEST resume mounted=%d result=%d\\n",int(mounted),int(result));
 }
 '''.replace('GUEST_BYTES',str(size))),
-    ('      if (strcmp(line, "list")', '''      if (strncmp(line, "cut",3)==0) {
+    ('      if (strcmp(line, "list")', '''      if (!strcmp(line,"resume")) {
+        test_resume();
+      } else if (strncmp(line, "cut",3)==0) {
         test_install(atoi(line+3));
       } else if (strcmp(line, "list")'''),
 ])
@@ -55,7 +73,13 @@ if sys.argv[3:]==['--sd']:
     source=main.read_text(encoding="utf8")
     a=source.index('    const auto *src=esp_partition_find_first')
     b=source.index('    esp_image_metadata_t meta{};',a)
-    main.write_text(source[:a]+'''    if (!lilygo_device_driver::TDisplayP4Driver::GetInstance().InitSdmmc("/sdcard")) {
+    main.write_text(source[:a]+'''    using namespace lilygo_device_driver::t_display_p4::gpio::xl9535;
+    auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
+    if (!Output(kSdPowerEn,0)) {
+        puts("SD power failed"); return;
+    }
+    vTaskDelay(pdMS_TO_TICKS(50));
+    if (!driver.InitSdmmc("/sdcard")) {
         puts("SD mount failed"); return;
     }
     puts("SD mounted");

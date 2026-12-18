@@ -1,0 +1,183 @@
+
+    ╻ ╻ ╻ ╻
+   ┏┻━┻━┻━┻┓    ┏━╸┏━┓┏━┓   ┏━╸┏┳┓╻ ╻
+  ━┫       ┣━   ┣╸ ┗━┓┣━┛╺━╸┣╸ ┃┃┃┃ ┃
+  ━┫ ESP32 ┣━   ┗━╸┗━┛╹     ┗━╸╹ ╹┗━┛
+  ━┫       ┣━
+   ┗┳━┳━┳━┳┛    ESP32 series emulator · v1.6.0
+    ╹ ╹ ╹ ╹     https://github.com/espressif/esp-emulator
+
+[INFO  cli::run] Loaded firmware: 16777216 bytes
+[INFO  machine] WiFi SoftAP: WPA2/WPA3 transition enabled (PWE Both) for SSID 'myssid'
+[INFO  cli::run] SD card: /mnt/e/P4-1217/emu-P4/r27-cut-3-1cmlx94t/card.img (256 MiB)
+[INFO  cli::run] I2C device: port 0 address 0x20
+[INFO  cli::run] I2C device: port 1 address 0x28
+[INFO  cli::run] I2C device: port 0 address 0x68
+[INFO  host::net_user] user-net: DNS forwarder upstream [10.255.255.254:53], restrict=false
+[INFO  host::net_user] user-net: backend ready (192.168.4.0/24 (gateway 192.168.4.1, firmware 192.168.4.2), 0 hostfwd rules)
+[INFO  cli::run] Network backend: user-mode (smoltcp NAT, 192.168.4.0/24 (gateway 192.168.4.1, firmware 192.168.4.2); the gateway is host loopback)
+[WARN  cli::run] the emulator's network defaults to 192.168.4.0/24, the subnet ESP-IDF gives a firmware's own soft AP; a future release changes the default to 10.0.2.0/24. Add net=192.168.4.0/24 to --net to keep it, or net=10.0.2.0/24 to switch now
+[INFO  cli::run] Loaded ROM ELF: /mnt/e/P4-1217/emu-P4/esp32p4_rev0_rom.elf (243316 bytes)
+[INFO  cli::run] Booting from real ROM reset vector (use --skip-rom to bypass)
+[INFO  machine] ROM ELF: 2083 symbols loaded
+[INFO  machine] ROM ELF loaded, 14 functions patched for interception
+[INFO  cli::run] Loaded eFuse file: 336 bytes
+[INFO  machine] PSRAM configured as 32768 KB
+[INFO  machine] CPU reset at ROM entry: PC=0x4FC00000, SP=0x4FF3CFC0
+[INFO  cli::run] Starting emulation (chip=esp32p4, batch_size=50000)
+ESP-ROM:esp32p4-20230811
+Build:Aug 11 2023
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ff33ce0,len:0x15cc
+load:0x4ff29ed0,len:0xff8
+load:0x4ff2cbd0,len:0x36bc
+entry 0x4ff29eda
+I (6) boot: ESP-IDF a45de8cc-dirty 2nd stage bootloader
+I (6) boot: compile time Dec 17 2026 22:05:08
+I (6) boot: chip revision: v1.0
+I (6) boot.esp32p4: SPI Speed      : 80MHz
+I (6) boot.esp32p4: SPI Mode       : DIO
+I (6) boot.esp32p4: SPI Flash Size : 16MB
+I (6) boot: Partition Table:
+I (6) boot: ## Label            Usage          Type ST Offset   Length
+I (6) boot:  0              nvs        WiFi data 01 02 00009000 00006000
+I (6) boot:  1          otadata         OTA data 01 00 0000f000 00002000
+I (6) boot:  2         phy_init          RF data 01 01 00011000 00001000
+I (6) boot:  3          factory      factory app 00 00 00020000 000e0000
+I (6) boot:  4            slot0          OTA app 00 10 00100000 00680000
+I (6) boot:  5       meshtastic          OTA app 00 11 00780000 007e0000
+I (6) boot:  6         mesh_nvs        WiFi data 01 02 00f60000 00010000
+I (6) boot:  7          mesh_fs     Unknown data 01 82 00f70000 00090000
+I (7) boot: Defaulting to factory image
+R2 live select=-1 count=2 f=20000/e0000 a0=100000/680000 a1=780000/7e0000
+R2: factory only
+I (7) esp_image: segment 0: paddr=00020020 vaddr=40090020 size=30914h (198932) map
+I (20) esp_image: segment 1: paddr=0005093c vaddr=30100000 size=00070h (   112) load
+I (20) esp_image: segment 2: paddr=000509b4 vaddr=4ff00000 size=0f664h ( 63076) load
+I (26) esp_image: segment 3: paddr=00060020 vaddr=40000020 size=8db08h (580360) map
+I (63) esp_image: segment 4: paddr=000edb30 vaddr=4ff0f664 size=05568h ( 21864) load
+I (65) esp_image: segment 5: paddr=000f30a0 vaddr=4ff14c00 size=02f8ch ( 12172) load
+I (66) esp_image: segment 6: paddr=000f6034 vaddr=50108080 size=00020h (    32) load
+I (70) boot: Loaded app from partition at offset 0x20000
+W (70) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
+I (71) hex_psram: vendor id    : 0x0d (AP)
+I (71) hex_psram: Latency      : 0x01 (Fixed)
+I (71) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (71) hex_psram: dev id       : 0x01 (generation 2)
+I (71) hex_psram: density      : 0x07 (256 Mbit)
+I (71) hex_psram: good-die     : 0x06 (Pass)
+I (71) hex_psram: SRF          : 0x00 (Slow Refresh)
+I (71) hex_psram: BurstType    : 0x00 ( Wrap)
+I (71) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (71) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (71) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+I (71) hex_psram: DriveStrength: 0x00 (1/1)
+I (71) MSPI Timing: Enter psram timing tuning
+I (158) esp_psram: Found 32MB PSRAM device
+I (158) esp_psram: Speed: 200MHz
+I (158) hex_psram: psram CS IO is dedicated
+I (158) cpu_start: Multicore app
+I (333) esp_psram: SPI SRAM memory test OK
+I (307) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (307) cpu_start: Pro cpu start user code
+I (307) cpu_start: cpu freq: 360000000 Hz
+I (307) app_init: Application information:
+I (307) app_init: Project name:     p4-recovery
+I (307) app_init: App version:      0.2.5-tft
+I (307) app_init: Compile time:     Dec 18 2026 07:02:35
+I (307) app_init: ELF file SHA256:  5868b7281...
+I (307) app_init: ESP-IDF:          a45de8cc-dirty
+I (307) efuse_init: Min chip rev:     v1.0
+I (307) efuse_init: Max chip rev:     v1.99 
+I (307) efuse_init: Chip rev:         v1.0
+I (307) heap_init: Initializing. RAM available for dynamic allocation:
+I (307) heap_init: At 4FF19BF0 len 000213D0 (132 KiB): RETENT_RAM
+I (307) heap_init: At 4FF3AFC0 len 00004BE4 (18 KiB): RAM
+I (307) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+I (307) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+I (307) heap_init: At 30100070 len 00001F90 (7 KiB): SPM
+I (307) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+I (307) spi_flash: detected chip: gd
+I (307) spi_flash: flash io: dio
+I (307) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (308) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (308) main_task: Started on CPU0
+I (308) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (308) main_task: Calling app_main()
+R2: recovery entered
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][93 line]: HardwareI2c1 config address: 0X20
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/xl95x5.cpp][38 line]: Get xl95x5 id success (id: 0)
+[lilygo_device_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1048 line]: InitXl9535 success
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][93 line]: HardwareI2c1 config address: 0X28
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 1
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 20
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 21
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/sgm38121.cpp][38 line]: Get sgm38121 id success (id: 0X80)
+[lilygo_device_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1215 line]: InitSgm38121 success
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][93 line]: HardwareI2c1 config address: 0X5D
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][95 line]: HardwareI2c1 config port_: 0
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][97 line]: HardwareI2c1 config sda_: 7
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][99 line]: HardwareI2c1 config scl_: 8
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/i2c/hardware_i2c_1.cpp][101 line]: HardwareI2c1 config freq_hz: 100000 hz
+[cpp_bus_driver log][Error]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/chip/chip_guide.cpp][48 line]: Probe failed (not found address: 0X5D)
+[cpp_bus_driver log][Error]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/chip/i2c/gt9895.cpp][28 line]: Init failed
+[lilygo_device_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][357 line]: Auto detected T-Display-P4 screen: hi8561
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][32 line]: HardwareMipi config freq_mhz: 60.000000
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][34 line]: HardwareMipi config lane_bit_rate_mbps: 1000.000000
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][36 line]: HardwareMipi config init_sequence_format: 3
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][39 line]: HardwareMipi config width_: 540
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][41 line]: HardwareMipi config height_: 1168
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][43 line]: HardwareMipi config hsync_: 28
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][45 line]: HardwareMipi config hbp_: 26
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][47 line]: HardwareMipi config hfp_: 20
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][49 line]: HardwareMipi config vsync_: 2
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][51 line]: HardwareMipi config vbp_: 22
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][53 line]: HardwareMipi config vfp_: 200
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][55 line]: HardwareMipi config num_data_lane_: 2
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][57 line]: HardwareMipi config color_format_: 0
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][59 line]: HardwareMipi config num_frame_buffer_: 0
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/bus/mipi/hardware_mipi.cpp][61 line]: HardwareMipi config port_: 0
+[WARN  periph::video::mipi_dsi] MIPI-DSI: read request dt=0x06 answered with zeros -- the emulator answers DSI reads itself
+[cpp_bus_driver log][Info]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/cpp_bus_driver/src/chip/mipi/hi8561.cpp][34 line]: Get hi8561 id failed (error id: 0)
+[lilygo_device_driver log][Error]->[E:/P4-1217/audit-git-1712/p4/firmware/T-Display-P4/libraries/lilygo_device_driver/src/device/t_display_p4/t_display_p4_driver.cpp][1234 line]: InitHi8561 failed
+TFT unavailable - serial only
+I (375) main_task: Returned from app_main()
+[INFO  cli::run] Inject trigger 'Returned from app_main' found, injecting 5 bytes
+Name: EMUSD
+Type: SDHC
+Speed: 20.00 MHz (limit: 20.00 MHz)
+Size: 256MB
+CSD: ver=2, sector_size=512, capacity=524288 read_bl_len=9
+SSR: bus_width=4
+SD mounted
+I (605) esp_image: segment 0: paddr=00780020 vaddr=48180020 size=5f3f5ch (6242140) map
+I (726) esp_image: segment 1: paddr=00d73f84 vaddr=30100000 size=00524h (  1316) 
+I (726) esp_image: segment 2: paddr=00d744b0 vaddr=30100528 size=00050h (    80) 
+I (726) esp_image: segment 3: paddr=00d74508 vaddr=4ff00000 size=0bb10h ( 47888) 
+I (727) esp_image: segment 4: paddr=00d80020 vaddr=48000020 size=1776e0h (1537760) map
+I (757) esp_image: segment 5: paddr=00ef7708 vaddr=4ff0bb10 size=0f254h ( 62036) 
+I (759) esp_image: segment 6: paddr=00f06964 vaddr=4ff1ad80 size=0f924h ( 63780) 
+I (760) esp_image: segment 7: paddr=00f16290 vaddr=4ff40000 size=02a38h ( 10808) 
+I (760) esp_image: segment 8: paddr=00f18cd0 vaddr=50108088 size=00020h (    32) 
+I (761) esp_image: segment 0: paddr=00780020 vaddr=48180020 size=5f3f5ch (6242140) map
+I (882) esp_image: segment 1: paddr=00d73f84 vaddr=30100000 size=00524h (  1316) 
+I (882) esp_image: segment 2: paddr=00d744b0 vaddr=30100528 size=00050h (    80) 
+I (882) esp_image: segment 3: paddr=00d74508 vaddr=4ff00000 size=0bb10h ( 47888) 
+I (883) esp_image: segment 4: paddr=00d80020 vaddr=48000020 size=1776e0h (1537760) map
+I (913) esp_image: segment 5: paddr=00ef7708 vaddr=4ff0bb10 size=0f254h ( 62036) 
+I (914) esp_image: segment 6: paddr=00f06964 vaddr=4ff1ad80 size=0f924h ( 63780) 
+I (916) esp_image: segment 7: paddr=00f16290 vaddr=4ff40000 size=02a38h ( 10808) 
+I (916) esp_image: segment 8: paddr=00f18cd0 vaddr=50108088 size=00020h (    32) 
+Inspect bytes=7965984 idf_catalog_us=155718 readback_sha_us=216134
+TEST progress Sauvegarde SD... 0
+TEST progress Installation... 0
+CUT READY 3
+[INFO  cli::run] Exit-on string 'CUT READY 3' found in output
+[INFO  cli::run] eFuse state saved to '/mnt/e/P4-1217/emu-P4/r27-cut-3-1cmlx94t/p4.efuse'
+[INFO  cli::run] Flash state saved to '/mnt/e/P4-1217/emu-P4/r27-cut-3-1cmlx94t/flash.virtual'
