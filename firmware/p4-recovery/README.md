@@ -1,5 +1,10 @@
 # P4 Recovery TFT
 
+## [R2.11 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.11-live/README.md)
+
+Reprise SDIO sur erreur 0x107, horloge de 400 kHz. Tests sur PC uniquement.
+Sur carte, R2.10 charge l'accueil sans erreur DMA mais le Wi-Fi reste indisponible.
+
 ## [R2.10 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.10-live/README.md)
 
 Compilation et tests sur PC terminés. Validation sur carte en attente.

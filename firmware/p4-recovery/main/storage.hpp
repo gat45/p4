@@ -87,6 +87,7 @@ const esp_partition_t *Active() {
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
 #if defined(P4_LIVE_TABLE) || defined(P4_PREVIEW_LIVE)
+    {7840240, "4f601740fd21a0235da2773d75eb16d965ff7c58efbbe990deec5625d6b2f175"}, // R2.11 SDIO probe
     {7840096, "4587d160691f56ad7c27d5e85d532e84b6aefbedb862682420dd28bc57f07ba0"}, // R2.10 PSRAM
     {7839920, "9346cbe5002f0cc43a86b5316e3e256ce7e920255123fc4c9054649e9196a3c9"}, // R2.9 TFT ESP-AT only
     {7965984, "c39d291bdae6858414fe75e0da67f9e541034d209d9731a5024a448641264a7f"}, // Meck 0.9.2 TFT ESP-AT, mesh_nvs 0xf60000
