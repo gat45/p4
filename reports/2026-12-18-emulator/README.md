@@ -34,7 +34,9 @@ Aucune carte physique, aucun port série, aucun reflash C6. Journal complet :
 ## Ce que l'émulateur ne démontre pas
 
 - Pas de mesure de latence, de débit ni d'énergie sur P4 réel.
-- Pas de STT/TTS dans le firmware : les poids hôtes (Whisper 151,1 Mo,
-  MMS-TTS 145,2 Mo) dépassent les 32 Mo de PSRAM.
+- Pas de STT dans ce run, et pas de sortie audio I2S. Un TTS français
+  PicoTTS a été ajouté ensuite : voir `../2026-12-18-p4-tts/`. Les poids
+  hôtes (Whisper 151,1 Mo, MMS-TTS 145,2 Mo) dépassent toujours les 32 Mo
+  de PSRAM.
 - Pas de flash C6, pas de SDIO, pas de réponse sur la reprise après coupure.
 - L'émulateur ne remplace pas la carte pour les périphériques audio/I2S.

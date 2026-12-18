@@ -179,8 +179,21 @@ Points d'intégration :
 - Chemin raisonnable : valider d'abord la cascade (niveau 1), puis un
   adaptateur audio (niveau 2) sur le PC si la qualité le justifie.
 
+## Mise à jour du 18/12/2026 — PicoTTS branché dans le firmware
+
+- PicoTTS fr-FR est maintenant intégré au firmware (`-DORBE_TTS=1`) avec un
+  détokeniseur C du vocabulaire BPE 1024. Le diagnostic décode le prompt et
+  les 16 tokens générés par le Transformer Q8, puis synthétise le texte.
+- Essai ESP-EMU rev 1.0 réussi : 70 144 échantillons PCM 16 kHz (4,384 s),
+  crête 14 266, 1 240 ms de temps émulé. Aucun son réel : pas d'I2S/ES8311.
+  Voir `reports/2026-12-18-p4-tts/README.md`.
+- Le reste du projet entraîné n'est pas modifié : Engram, SNN, MoE, PLE et
+  JEPA restent des prototypes Python, pas des blocs du firmware. Le STT
+  (Kroko-FR) et l'audio I2S restent à faire.
+
 ## Limites
 
 Aucun test matériel : pas de carte P4 connectée, émulateur rev 1.0 sans
-Kroko-FR ni audio I2S. Les tailles, WER et licences viennent des sources
-citées ; le budget PSRAM est un calcul, pas une mesure sur carte.
+Kroko-FR ni audio I2S (seul le PCM PicoTTS est compté). Les tailles, WER et
+licences viennent des sources citées ; le budget PSRAM est un calcul, pas une
+mesure sur carte.

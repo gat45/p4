@@ -10,6 +10,10 @@
 #include "p4_algo_protocol.h"
 #include <string.h>
 #endif
+#ifdef ORBE_TTS
+#include "orbe_text.h"
+#include "orbe_tts.h"
+#endif
 static const char *TAG="lang_main";
 void app_main(void) {
 #ifdef ORBE_ALGO_PROTOCOL
@@ -44,7 +48,32 @@ void app_main(void) {
             int n=lang_model_generate(prompt,3,out,16);
             if(n<0){ESP_LOGW(TAG,"generation interrupted: %d",n);}
             else {ESP_LOGI(TAG,"generated %d tokens",n);
-                for(int i=0;i<n;i++)ESP_LOGI(TAG,"tok=%d",out[i]);}
+                for(int i=0;i<n;i++)ESP_LOGI(TAG,"tok=%d",out[i]);
+#ifdef ORBE_TTS
+                /* Diagnostic unique : décode le prompt + la suite, puis synthétise
+                   en PCM 16 kHz sans haut-parleur (pas d'I2S dans l'émulateur). */
+                static bool tts_done=false;
+                if(!tts_done){
+                    int all[19];
+                    char text[256];
+                    if(n>16)n=16;
+                    for(int i=0;i<3;i++)all[i]=prompt[i];
+                    for(int i=0;i<n;i++)all[3+i]=out[i];
+                    if(orbe_detokenize(all,n+3,text,sizeof text)==(size_t)-1)
+                        ESP_LOGE(TAG,"detokenize failed");
+                    else{
+                        ESP_LOGI(TAG,"text: %s",text);
+                        if(orbe_tts_init()){
+                            bool ok=orbe_tts_speak(text);
+                            orbe_tts_shutdown();
+                            if(ok)ESP_LOGI(TAG,"tts: ok");
+                            else ESP_LOGE(TAG,"tts: failed");
+                        }else ESP_LOGE(TAG,"tts init failed");
+                    }
+                    tts_done=true;
+                }
+#endif
+            }
             lang_model_reset();
         }else ESP_LOGW(TAG,"resources low, skip inference");
         vTaskDelay(pdMS_TO_TICKS(5000));

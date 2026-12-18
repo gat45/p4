@@ -13,3 +13,6 @@ CONFIG_IDF_EXPERIMENTAL_FEATURES=y
 CONFIG_LV_CONF_SKIP=y
 # Transformer stack budget; verify high-water mark on target.
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# PicoTTS fr-FR : ressources lues depuis le flash de l'application (pas de PSRAM).
+CONFIG_PICOTTS_LANGUAGE_FR_FR=y
+CONFIG_PICOTTS_RESOURCE_MODE_EMBED=y

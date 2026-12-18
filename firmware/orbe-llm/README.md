@@ -4,7 +4,8 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - 327 840 paramètres, vocabulaire 1024, d=96, 3 couches, contexte 64.
 - État singleton à propriétaire unique, allocation PSRAM à l'initialisation (151 556 octets avec logits sur hôte). Poids constants; vérifier leur placement par la carte des sections du build IDF.
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
-- API int IDs, pas de tokenizer C; exemple de diagnostic [527,374,795]. Aucun SNN/audio/radio/outil branché dans cette démo.
+- API int IDs; `orbe_text.c` décode les IDs en UTF-8 avec la table BPE 1024 (`orbe_tokens.h`, sans encodeur BPE). Exemple de diagnostic [527,374,795]. Aucun SNN/radio/outil branché dans cette démo.
+- **TTS français optionnel** : `-DORBE_TTS=1` ajoute `orbe_tts.c` et le composant local `components/picotts` (PicoTTS fr-FR, Apache-2.0). Le diagnostic décode le prompt + les 16 tokens, synthétise une fois en PCM 16 kHz et vérifie le signal sans haut-parleur (pas d'I2S). Ressources 1 215 172 o en flash, 1,1 Mo de tas PSRAM. Preuve émulateur : `reports/2026-12-18-p4-tts/` (70 144 échantillons = 4,384 s de PCM, pas une mesure silicium). Test hôte : `tests/test_orbe_text.py`. Engram/SNN/MoE/PLE/JEPA restent hors firmware.
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
 - **Test emule** (ESP-EMU 1.6.0, ROM P4 v1.0) : boot OK, 32 Mo PSRAM, outils
   executes (`fit131072=1`), generation 16 tokens (env. 29 ms/token en temps
@@ -24,6 +25,10 @@ idf.py set-target esp32p4
 idf.py build
 # Option format bas bits, chemin absolu généré par quant_transformer.py
 idf.py -DORBE_QUANT_HEADER=/chemin/absolu/INT3.h build
+# Variante avec TTS français et diagnostic outils (build émulé rev 1.0)
+idf.py -B build/emu_tts -D SDKCONFIG=build/emu_tts/sdkconfig \
+  -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.emu" \
+  -D ORBE_AGENT_TOOLS=1 -D ORBE_TTS=1 build
 ```
 Le build IDF et la mesure d'énergie/débit P4 nécessitent la cible; ne pas assimiler aux tests hôte.
 ## Reproduire sur hôte
