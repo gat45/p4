@@ -39,12 +39,13 @@ class Tests(unittest.TestCase):
     def test_fixed_scales_roundtrip(self):
         rng=np.random.default_rng(1)
         P={"m":rng.normal(size=(7,5)).astype(np.float32),"b":np.ones(3,np.float32)}
-        profile={"m":(3,8)}
-        q=r.fixed_quantizer(P,profile)
-        self.assertTrue(np.array_equal(q(P)["m"],r.mixed.quantize(P,profile)["m"]))
-        v=r.copy(P);v["m"]*=1.1
-        self.assertEqual(q(v)["m"].shape,P["m"].shape)
-        self.assertTrue(np.array_equal(q(v)["b"],P["b"]))
+        for bits in (2,3):
+            profile={"m":(bits,8)}
+            q=r.fixed_quantizer(P,profile)
+            self.assertTrue(np.array_equal(q(P)["m"],r.mixed.quantize(P,profile)["m"]))
+            v=r.copy(P);v["m"]*=1.1
+            self.assertEqual(q(v)["m"].shape,P["m"].shape)
+            self.assertTrue(np.array_equal(q(v)["b"],P["b"]))
     def test_guard(self):
         initial={"nll":3.,"top1":.3,"kl":.1}
         self.assertTrue(r.guard_ok(initial,initial))

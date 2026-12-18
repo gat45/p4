@@ -1,5 +1,5 @@
 """Diagnostic and guarded QAT experiment; no runtime/inference changes.
-Run from lang-fr with the exact INT3 G32 master. All generated weights stay local.
+Run from lang-fr with the exact INT3 or ternary G32 master. All generated weights stay local.
 """
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
@@ -127,7 +127,7 @@ def fixed_quantizer(parent,profile):
 
 def run(args):
     source,dim,teacher,matrices,total=legacy.read_header();cfg=tuple(dim[k] for k in ("T","D","L","H","F"));T=cfg[0]
-    profile={v[0]:(3,32) for v in matrices.values()};vector_bytes=total-sum(q.nbytes+sc.nbytes for _,_,q,sc in matrices.values())
+    profile={v[0]:(args.bits,32) for v in matrices.values()};vector_bytes=total-sum(q.nbytes+sc.nbytes for _,_,q,sc in matrices.values())
     with np.load(args.master,allow_pickle=False) as f:parent={k:f[k] for k in f.files}
     if set(parent)!=set(teacher) or any(parent[k].shape!=teacher[k].shape or parent[k].dtype!=np.float32 or not np.isfinite(parent[k]).all() or (k not in profile and not np.array_equal(parent[k],teacher[k])) for k in teacher):raise ValueError("invalid master")
     args.out.mkdir(parents=True,exist_ok=True)
@@ -151,7 +151,7 @@ def run(args):
         return dict(dev=d,anchor=a,master_anchor=fp,quant_gap_nll=a["nll"]-fp["nll"])
     base=assessment(parent)
     base["fresh"]=richer(parent_q,audit,cfg,tok,proto,ip);base["locked_story"]=qmetrics(parent_q,locked)
-    result=dict(base=base,payload_bytes=payload,source_sha256=old.sha(legacy.HEADER),parent_header_sha256=args.parent_header_sha256,corpus_sha256=corpus_sha,fresh_fixture_sha256=hashlib.sha256(json.dumps(FRESH,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),arms=[],evaluation="new synthetic formulations locked before training, old story audit aggregate used historically; no external evaluation corpus")
+    result=dict(base=base,bits=args.bits,payload_bytes=payload,source_sha256=old.sha(legacy.HEADER),parent_header_sha256=args.parent_header_sha256,corpus_sha256=corpus_sha,fresh_fixture_sha256=hashlib.sha256(json.dumps(FRESH,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),arms=[],evaluation="new synthetic formulations locked before training, old story audit aggregate used historically; no external evaluation corpus")
     plans=[]
     fixed=fixed_quantizer(parent,profile)
     assert all(np.array_equal(w,parent_q[k]) for k,w in fixed(parent).items()),"fixed scale round-trip changed parent"
@@ -181,6 +181,6 @@ def run(args):
     (args.out/"results.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     return result
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--master",type=Path,required=True);p.add_argument("--parent-header-sha256",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--steps",type=int,default=48);p.add_argument("--cycle",choices=["diagnostic","fixed"],default="diagnostic");p.add_argument("--seeds",type=int,nargs="+",default=[42,43]);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--master",type=Path,required=True);p.add_argument("--parent-header-sha256",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--bits",type=int,choices=[2,3],default=3);p.add_argument("--steps",type=int,default=48);p.add_argument("--cycle",choices=["diagnostic","fixed"],default="diagnostic");p.add_argument("--seeds",type=int,nargs="+",default=[42,43]);a=p.parse_args()
     if not 4<=a.steps<=128 or a.steps%4 or not 1<=len(a.seeds)<=5 or len(set(a.seeds))!=len(a.seeds):p.error("bounded steps multiple of 4 and unique seeds")
     run(a)
