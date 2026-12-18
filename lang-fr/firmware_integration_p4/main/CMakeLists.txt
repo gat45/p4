@@ -3,3 +3,11 @@ idf_component_register(SRCS "main.c" "lang_model.c" "transformer_step.c" INCLUDE
 if(ORBE_QUANT_HEADER)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE TR_QUANT_HEADER="${ORBE_QUANT_HEADER}")
 endif()
+
+# Off by default. Compile only the bounded ALGO diagnostic, not neural tool execution.
+if(ORBE_ALGO_PROTOCOL)
+    set(ALGO_DIR "${CMAKE_CURRENT_LIST_DIR}/../../precision_lab")
+    target_sources(${COMPONENT_LIB} PRIVATE "${ALGO_DIR}/p4_algo_protocol.c" "${ALGO_DIR}/p4_algo.c")
+    target_include_directories(${COMPONENT_LIB} PRIVATE "${ALGO_DIR}")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_ALGO_PROTOCOL=1)
+endif()
