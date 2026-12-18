@@ -83,6 +83,7 @@ sort que des IDs de tokens, sans tokenizer ni détokeniseur.
 |---|---|---|---|---|
 | `Cornebidouil/moonshine-tiny-fr` | STT FR | 27,1 M ; 108,4 Mo fp32 ; ~14-16 Mo en 4 bits (estimé) | MIT (carte) | nécessite un moteur C et une quantification ; WER MLS-FR 21,8 % ; pas de port P4 |
 | `DanielSuncost/tiny-voca-fr` | TTS FR | 4,5 M ; 18,2 Mo PyTorch / 21,4 Mo ONNX fp32 | Apache-2.0 | sortie 24 kHz, 2 voix ; nécessite `espeak-ng` et un runtime ONNX (absent du P4) ; quantification ~5 Mo à faire |
+| sanoTTS français (`Ampixa/sanoTTS`, `sanotts_fr_orig`) | TTS FR neuronal | 1,57 M params ; ~2 Mo en int8 (estimé) ; runtime C int8 | projet GPL-3.0 (runtime MIT) | distillé de Piper `fr_FR-siwis-medium` ; BOARDS.md compile pour ESP32-P4 (vitesse mesurée seulement sur S3) ; bien plus petit que PicoTTS en RAM ; licence à vérifier pour le dépôt |
 | Piper `fr_FR-siwis-low` | TTS FR | 28,1 Mo ONNX ; medium 63,2 Mo | CC-BY 4.0 (voix) | trop lourd brut pour 32 Mo avec ORBE |
 
 Si la qualité PicoTTS déçoit, `tiny-voca-fr` est le meilleur candidat neural
@@ -132,6 +133,49 @@ Points d'intégration :
 3. **Si on reste sur rev 1.0 avec STT embarqué** : explorer un port C de
    Moonshine-tiny-fr quantifié 4 bits ; aucun résultat de vitesse P4 à ce
    jour, à mesurer avant promesse.
+
+## 6. Évaluation du plan « trois niveaux » (ORBE multimodal)
+
+### Niveau 1 — Cascade STT → ORBE → TTS : faisable maintenant
+
+- C'est le seul niveau réalisable sans réentraînement et sans GPU.
+- Sur la **LilyGO rev 1.0** : TTS PicoTTS ou sanoTTS français possible ;
+  STT local Kroko-FR impossible (rev 3 / IDF 6.1 requis). Le STT reste sur
+  l'hôte (Whisper déjà validé) ou sur une carte P4X.
+- Il manque dans le firmware ORBE : le détokeniseur BPE (sortie actuelle =
+  IDs de tokens), le driver I2S/ES8311 et le lien vers un agent texte.
+- Le modèle ORBE Fusion permet de tenir dans 32 Mo de PSRAM avec PicoTTS
+  (0,42 + 1,1 Mo) ; sanoTTS est encore plus léger en RAM (~2 Mo estimé) et
+  sa voix française est probablement plus naturelle, mais son poids
+  GPL-3.0 doit être accepté.
+
+### Niveau 2 — Encodeur audio branché sur les embeddings ORBE : recherche
+
+- Exige d'entraîner une projection audio → espace ORBE (d = 32/128 selon
+  le modèle), un nouveau jeu de données audio-texte étiqueté, et un
+  réentraînement partiel. Rien de cela n'existe aujourd'hui.
+- Les briques SNN, MoE, PLE, Engram et JEPA existent surtout en **Python**
+  (`orbe_fusion.py`, `engram.py`, `jepa.py`, etc.) ; le firmware
+  `firmware/orbe-llm` contient le Transformer Q8, les N-grams et les outils,
+  sans SNN ni audio. Il ne faut pas surestimer l'état du firmware.
+- Injecter du PCM brut est exclu (le plan le dit déjà) ; même des tokens
+  audio compressés ajoutent beaucoup d'étapes au contexte T=16/32/64.
+- « Kroko-FR comme professeur acoustique » : séduisant, mais Kroko-FR est
+  un transducteur ASR (texte), pas un simple encodeur ; il faudrait extraire
+  ses états, entraîner un élève, et vérifier la licence CC-BY-SA 4.0 des
+  poids et des sorties dérivées.
+- Les kernels PIE de Kroko-FR sont pour la rev 3 : pas de réutilisation
+  directe sur la rev 1.0.
+
+### Niveau 3 — ORBE multimodal natif : pas maintenant
+
+- Exige un corpus audio-texte français conséquent, un tokenizer audio
+  discret ou continu, un entraînement multi-étapes sur GPU et une
+  validation de qualité. Rien n'est mesurable sur la P4 seule.
+- Vouloir fusionner les poids de Kroko-FR, ORBE et PicoTTS n'a pas de sens
+  directement : architectures, vocabulaires et sorties différents.
+- Chemin raisonnable : valider d'abord la cascade (niveau 1), puis un
+  adaptateur audio (niveau 2) sur le PC si la qualité le justifie.
 
 ## Limites
 
