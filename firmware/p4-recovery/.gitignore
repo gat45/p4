@@ -5,3 +5,6 @@
 /sdkconfig.old
 /dependencies.lock
 /__pycache__/
+**/__pycache__/
+emu/live-freeze/build/
+emu/live-freeze/sdkconfig

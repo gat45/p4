@@ -67,7 +67,19 @@ const esp_partition_t *Active() {
 #else
       1
 #endif
-      ) return nullptr;
+      ) {
+#ifdef P4_LIVE_TEST
+    printf("TEST Active reject run=%p/%x/%lx launch=%p journal=%p app=%p/%x/%lx ota=%p/%x/%lx count=%u\n",
+           (void*)running, running ? (unsigned)running->address : 0u,
+           running ? (unsigned long)running->size : 0ul,
+           (void*)LaunchSector(), (void*)Journal(), (void*)app,
+           app ? (unsigned)app->address : 0u, app ? (unsigned long)app->size : 0ul,
+           (void*)ota, ota ? (unsigned)ota->address : 0u,
+           ota ? (unsigned long)ota->size : 0ul,
+           (unsigned)esp_ota_get_app_partition_count());
+#endif
+    return nullptr;
+  }
   return app;
 }
 
@@ -79,6 +91,12 @@ const esp_partition_t *Active() {
     {7965552, "a27b38c769eeb74938825ec63fd6008764c9a19947b65c747a2b752e197e931b"}, // Meck 0.9.2 TFT WiFi + progress watchdog
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
     {810992, "86dbce3edea14ee94aee768ffdba03746e5c04d670775f2995b7cf81180b5f94"},
+#ifdef P4_LIVE_TEST
+    // Synthetic no-yield guest. This entry exists only in the test build
+    // consumed by live_watchdog_check.py and is deliberately absent from
+    // every production image.
+    {150320, "fd5fb0f2920ac9875a18c4ecde2d1a5452b61ff277802449dcd6131ca025130b"},
+#endif
   };
 bool Allowed(const uint8_t *digest, size_t size) {
   const char *digits = "0123456789abcdef";
@@ -116,10 +134,18 @@ bool Inspect(const esp_partition_t *part, esp_image_metadata_t &meta, uint8_t di
 #ifdef ESP_PLATFORM
   const auto started=esp_timer_get_time();
 #endif
-  if (esp_image_verify(ESP_IMAGE_VERIFY, &pos, &meta)!=ESP_OK ||
-      !meta.image.hash_appended || meta.image_len<32 || meta.image_len>part->size ||
+  const esp_err_t verify = esp_image_verify(ESP_IMAGE_VERIFY, &pos, &meta);
+  if (verify!=ESP_OK || !meta.image.hash_appended || meta.image_len<32 ||
+      meta.image_len>part->size ||
       esp_partition_read(part,meta.image_len-32,digest,32)!=ESP_OK ||
-      !Allowed(digest,meta.image_len)) return false;
+      !Allowed(digest,meta.image_len)) {
+#ifdef P4_LIVE_TEST
+    printf("TEST Inspect reject verify=%d len=%lu hash=%d digest=%02x%02x%02x%02x\n",
+           (int)verify,(unsigned long)meta.image_len,meta.image.hash_appended,
+           digest[0],digest[1],digest[2],digest[3]);
+#endif
+    return false;
+  }
 #ifdef ESP_PLATFORM
   const auto validated=esp_timer_get_time();
 #endif
@@ -146,11 +172,16 @@ bool Boot() {
   // OTA provides the guest its normal pending/valid state. The independent
   // launch record is committed last, only after the payload is read back.
   constexpr size_t body=offsetof(r2_ticket_t,commit);
-  if (esp_partition_erase_range(sector,0,sector->size)!=ESP_OK ||
-      esp_partition_write(sector,0,&t,body)!=ESP_OK ||
-      esp_partition_read(sector,0,&readback,sizeof(readback))!=ESP_OK ||
-      memcmp(&t,&readback,body) || readback.commit!=UINT32_MAX ||
-      esp_ota_set_boot_partition(part)!=ESP_OK) return false;
+  const esp_err_t erased=esp_partition_erase_range(sector,0,sector->size);
+  const esp_err_t written=erased==ESP_OK ? esp_partition_write(sector,0,&t,body) : erased;
+  const esp_err_t read=written==ESP_OK ? esp_partition_read(sector,0,&readback,sizeof(readback)) : written;
+  const bool header_ok=read==ESP_OK && !memcmp(&t,&readback,body) && readback.commit==UINT32_MAX;
+  const esp_err_t ota_set=header_ok ? esp_ota_set_boot_partition(part) : ESP_FAIL;
+#ifdef P4_LIVE_TEST
+  printf("TEST Boot stage erase=%d write=%d read=%d header=%d ota=%d\n",
+         (int)erased,(int)written,(int)read,int(header_ok),(int)ota_set);
+#endif
+  if (ota_set!=ESP_OK) return false;
   if (esp_partition_write(sector,body,&t.commit,sizeof(t.commit))==ESP_OK &&
       esp_partition_read(sector,0,&readback,sizeof(readback))==ESP_OK &&
       !memcmp(&t,&readback,sizeof(t))) return true;
