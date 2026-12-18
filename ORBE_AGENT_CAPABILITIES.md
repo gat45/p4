@@ -1,6 +1,8 @@
 # ORBE — capacités de l'agent (état vérifié au 18/12/2026)
 
-Ce document synthétise les exigences agent : culture française et personnalité,
+Build ESP-IDF 5.5 pour `esp32p4` vérifié le 18/12/2026 (`lang_p4.bin`
+570 288 octets, image 569 914 octets). Aucune carte P4 connectée : pas de flash
+ni de mesure sur carte. Ce document synthétise les exigences agent : culture française et personnalité,
 données MemLLM privées, Engram et déport C6, outils, STT/TTS et quantification
 dynamique. Il distingue ce qui est intégré et testé côté hôte de ce qui reste
 une exigence ou une piste non déployée. Aucun flash ni build ESP-IDF n'a été fait.
@@ -42,7 +44,14 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
   dans `lang-fr/orbe_v3.py`. Ce n'est pas un composant firmware validé.
 - **N-gram statistique** : distinct de l'Engram neuronal et de la spéculation
   (voir `N_GRAM_ENGRAM.md`). Les gains top-1/b-o concernent un corpus répétitif
-  et ne prouvent pas une qualité conversationnelle.
+  et ne prouvent pas une qualité conversationnelle. `ngram_lookup.c` et
+  `ngram_safe.c` (recherche binaire + mélange de logits) sont dans
+  `firmware/orbe-llm/main/` et compilent ; test hôte C OK. Aucune table binaire
+  n'est flashée par défaut.
+- **Correction Engram** : `lang-fr/engram.py` utilisait un gradient numérique
+  sur seulement ~10 coordonnées par tenseur. Remplacé par un gradient
+  analytique (table, gate, projection) vérifié par différences finies
+  (`tests/test_engram_grad.py`).
 - **C6 stock = radio et événements** (Wi-Fi 6/BLE via ESP-Hosted). Le C6 ne
   reçoit ni le LLM ni les poids par défaut ; aucun reflash C6 n'est autorisé ici.
   Un mini-expert/SNN asynchrone (1–10 Hz) n'est envisageable qu'après un nouveau
@@ -86,9 +95,9 @@ SHA-256 : `3e671bcbe314554ce0b5e02ce79d9f76710355580def8999c4627ceeb826fc2a`.
 - État : **banc hôte intégré et vérifié** dans `lang-fr/voice/` (Whisper tiny
   pour le STT français, MMS-TTS-fra pour le TTS, pipeline audio → texte →
   agent → audio, CLI). Round-trip réel TTS→STT exécuté avec succès.
-- État firmware : **toujours non intégré** dans `orbe-llm` ; les modèles hôtes
-  (plusieurs centaines de Mo) ne tiennent pas dans la PSRAM P4. Aucune mesure
-  PSRAM/latence P4.
+- État firmware : **toujours non intégré** dans `orbe-llm` ; poids mesurés :
+  Whisper tiny 151,1 Mo, MMS-TTS-fra 145,2 Mo, pour une PSRAM P4 maximale de
+  32 Mo. Aucune mesure PSRAM/latence P4 sur carte.
 - Ce que disent les rapports :
   - `reports/2026-12-18-model-first/README.md` signale l'ASR `esp32-pie-asr`
     (65,7 M, ~26,65 Mo de poids, 0,90/1,28 s rapportés, version française v1.2

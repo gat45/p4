@@ -6,6 +6,12 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
 - API int IDs, pas de tokenizer C; exemple de diagnostic [527,374,795]. Aucun SNN/audio/radio/outil branché dans cette démo.
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
+- Build ESP-IDF 5.5 verifie le 18/12/2026 pour `esp32p4` : `idf.py build` OK,
+  `lang_p4.bin` 570 288 octets, image totale 569 914 octets. `sdkconfig.defaults`
+  ajoute `CONFIG_BOOTLOADER_FLASH_DC_AWARE=y` requis pour le flash 120 MHz.
+  Aucune carte P4 connectee (COM4/COM6 sont des ESP32-S3) : pas de flash.
+- `ngram_safe.c` / `ngram_lookup.c` : table N-gram triee et melange de logits
+  (test hote C OK, aucune table binaire flashee par defaut).
 - `agent_tools.c` : registre d'outils en lecture seule (3 outils, 4 appels max, validation avant exécution, sans allocation). Diagnostic optionnel `-DORBE_AGENT_TOOLS=1` dans `main.c` ; test hôte C dans `lang-fr/tests/test_agent_tools_c.py`. Aucun I/O, aucun réseau, pas d'appel par le modèle P4.
 
 ## Construire (à valider sur carte)

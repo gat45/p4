@@ -1,7 +1,11 @@
-idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "transformer_step.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log)
+idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log)
 # Off by default. Compile only the read-only tool registry diagnostic.
 if(ORBE_AGENT_TOOLS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_AGENT_TOOLS=1)
+endif()
+# N-gram lookup + logits blending are built; no binary table is flashed by default.
+if(ORBE_NGRAM)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_NGRAM=1)
 endif()
 # Optional generated low-bit weights: -DORBE_QUANT_HEADER=/absolute/path/to/header.h
 if(ORBE_QUANT_HEADER)

@@ -46,8 +46,9 @@ sur l'hôte le 18/12/2026.
 
 - Pas d'intégration firmware, pas de build ESP-IDF, pas de flash.
 - Aucune mesure PSRAM, latence ou énergie sur P4.
-- Les tailles des modèles (plusieurs centaines de Mo) dépassent largement la
-  PSRAM P4 ; un déploiement embarqué exige un autre backend ou un serveur
-  (C6/réseau) avec consentement et fallback local.
+- Tailles mesurées des poids (`model.safetensors`) : Whisper tiny 151,1 Mo,
+  MMS-TTS-fra 145,2 Mo. La variante P4 maximale annoncée a 32 Mo de PSRAM : ces
+  modèles ne tiennent pas dedans. Un déploiement embarqué exige un autre backend
+  ou un serveur (C6/réseau) avec consentement et fallback local.
 - Qualité française de Whisper tiny non évaluée sur corpus ; MMS-TTS n'est pas
   une voix clonée ni validée perceptivement.

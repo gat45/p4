@@ -61,9 +61,31 @@ Aucun test avec le Transformer P4 (token IDs) : il ne génère pas de JSON.
 
 ## 5. Engram / C6
 
-Inchangé : LLM, Engram/N-gram et experts partagés restent sur P4 ; C6 reste
-radio/événements. Aucun reflash C6. La mesure SDIO p50/p95/p99 reste requise
-avant toute déportation d'expert.
+- **Corrigé** : l'entraînement `engram.py` faisait un gradient numérique sur
+  ~10 coordonnées par tenseur seulement. Remplacé par un gradient analytique
+  (table, gate, projection) vérifié par différences finies
+  (`tests/test_engram_grad.py`, 3 tests OK).
+- **Récupéré** depuis le clone MemLLM et intégré : `ngram_lookup.c/h` et
+  `ngram_safe.c/h` dans `firmware/orbe-llm/main/` (recherche binaire + mélange
+  de logits), test hôte C OK (`tests_c/test_ngram_safe_c.py`). Ils compilent
+  dans le build ESP-IDF. Aucune table binaire n'est flashée par défaut.
+- C6 inchangé : radio/événements, aucun reflash C6 ; mesure SDIO p50/p95/p99
+  toujours requise avant déportation d'expert.
+
+## 6. Build ESP-IDF réel (18/12/2026)
+
+- Chaîne : ESP-IDF 5.5 (`E:\esp\esp-idf`), cible `esp32p4`.
+- `idf.py build` : **réussi** (exit 0). `lang_p4.bin` = 570 288 octets ; image
+  totale 569 914 octets ; DIRAM 91 618 / 454 592 octets (20,15 %).
+- Correction nécessaire : `CONFIG_BOOTLOADER_FLASH_DC_AWARE=y` ajouté à
+  `sdkconfig.defaults` (sinon `spi_flash_hpm_dummy_adjust` non défini avec le
+  flash 120 MHz en IDF 5.5).
+- Cartes : COM4 et COM6 sont des **ESP32-S3** (erreur esptool « This chip is
+  ESP32-S3, not ESP32-P4 »), COM1 ne répond pas. **Aucun flash et aucun test
+  carte effectués.**
+- Tailles de poids mesurées (`model.safetensors`) : Whisper tiny 151,1 Mo ;
+  MMS-TTS-fra 145,2 Mo ; Qwen2.5-0.5B 988,1 Mo. La PSRAM P4 maximale annoncée
+  est 32 Mo : les modèles voix hôtes n'y tiennent pas.
 
 ## Commandes de vérification
 

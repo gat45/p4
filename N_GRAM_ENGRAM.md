@@ -72,10 +72,16 @@ Plus experts deportes sur C6 (asynchrone, mini-experts 768 MAC).
 - Test de deduplication et corpus FR distinct.
 - Mesurer RTT p50/p95/p99 SDIO.
 - Comparer a augmentation parametres dense/MoE iso stockage/compute.
-- Pas de C melange logits test ; a integrer.
+- Melange de logits C (ngram_safe.c) : compile et teste sur hote (assertions
+  de `lang-fr/tests/c/test_ngram_safe.c`) ; integre aux sources du firmware.
+- Entrainement Engram (`lang-fr/engram.py`) : gradient analytique verifie par
+  differences finies (`tests/test_engram_grad.py`).
 
 ## 7. Sources
 
-- ngram_lookup.c/h, bench_ngram_lookup.py : dans lang-fr/.
+- ngram_lookup.c/h, ngram_safe.c/h : dans firmware/orbe-llm/main/ (test hote :
+  lang-fr/tests/test_ngram_safe_c.py). bench_ngram_lookup.py et
+  test_ngram_corpus.py restent dans le clone MemLLM : ils dependent des modules
+  de fusion absents de ce depot.
 - C6_DISTRIBUTED_ENGRAM.md : dans orbe-optimise/.
 - gat45/memellm : commit 76defa7 (ngram lookup + C6 distributed experts).
