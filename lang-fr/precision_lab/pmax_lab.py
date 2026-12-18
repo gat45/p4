@@ -22,7 +22,7 @@ def stat(h):
     return dict(std=float(np.sqrt(np.mean(z**2))),rank=float(s.sum()**2/max(np.sum(s*s),1e-20)))
 def pred_init(d):return {"W":np.eye(d,dtype=np.float32),"b":np.zeros(d,np.float32)}
 
-def gradients(P,Y,W,ids,cfg,mask_id,seed,mode,reg=.3,var=20.,quant=None,both_quantized=False):
+def gradients(P,Y,W,ids,cfg,mask_id,seed,mode,reg=.3,var=20.,quant=None,both_quantized=False,regularizer=None):
     if mode not in ALL_MODES:raise ValueError("invalid mode")
     T,d,L,H=cfg;ctx,mask=j.masked_block(ids,mask_id,.3,seed)
     S=quant(P) if quant else P
@@ -35,11 +35,12 @@ def gradients(P,Y,W,ids,cfg,mask_id,seed,mode,reg=.3,var=20.,quant=None,both_qua
     dx=delta@W["W"].T;dy=-delta
     pg={"W":x.T@delta,"b":delta.sum(0)}
     rx=ry=0.
+    reg_fn=(lambda h:j.stability(h,variance_weight=var)) if regularizer is None else (lambda h:regularizer(h,seed))
     # Same variance/covariance penalty; placement is the isolated factor.
     if mode in ("ema","symmetric","shared") and reg:
-        rx,g=j.stability(x,variance_weight=var);dx+=reg*g
+        rx,g=reg_fn(x);dx+=reg*g
     if mode in ("asymmetric","symmetric","shared") and reg:
-        ry,g=j.stability(y,variance_weight=var);dy+=reg*g
+        ry,g=reg_fn(y);dy+=reg*g
     def backward(p,seq,dh):
         def obj(h):
             out=np.zeros_like(h);out[mask]=dh
@@ -49,7 +50,7 @@ def gradients(P,Y,W,ids,cfg,mask_id,seed,mode,reg=.3,var=20.,quant=None,both_qua
     gy=backward(U,ids,dy) if mode!="ema" else None
     return mse+reg*(rx+ry),gx,gy,pg,dict(mse=mse,d2_context=float(rx),d2_target=float(ry))
 
-def fit(P,Y,W,train,cfg,mask_id,seed,mode,steps,lr=.001,reg=.3,var=20.,bits=0,both_quantized=False):
+def fit(P,Y,W,train,cfg,mask_id,seed,mode,steps,lr=.001,reg=.3,var=20.,bits=0,both_quantized=False,regularizer=None):
     P,Y,W=cp(P),cp(Y),cp(W)
     if mode=="shared":Y=P
     profile=qprofile(P,bits) if bits else None
@@ -61,7 +62,7 @@ def fit(P,Y,W,train,cfg,mask_id,seed,mode,steps,lr=.001,reg=.3,var=20.,bits=0,bo
     for step in range(1,steps+1):
         if pos+16>len(order):order=rng.permutation(len(train));pos=0
         ids=train[order[pos:pos+16]];pos+=16
-        loss,gx,gy,pg,row=gradients(P,Y,W,ids,cfg,mask_id,seed+step-1,mode,reg,var,q,both_quantized)
+        loss,gx,gy,pg,row=gradients(P,Y,W,ids,cfg,mask_id,seed+step-1,mode,reg,var,q,both_quantized,regularizer)
         if mode=="shared":
             gx={k:gx[k]+gy[k] for k in gx};gy=None
         gs=[gx,pg]+([gy] if gy is not None else [])
