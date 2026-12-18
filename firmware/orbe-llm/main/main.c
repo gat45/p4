@@ -24,15 +24,16 @@
 #endif
 static const char *TAG="lang_main";
 #ifdef ORBE_MINGRU
-/* Sonde minGRU : 3 tokens du prompt + 8 tokens gloutons, 11 pas. */
-static int mingru_probe(int int8, int out[8], float *final_logits, int64_t *us) {
+/* Sonde minGRU : 3 tokens du prompt + 61 tokens gloutons, 64 pas au total. */
+#define MINGRU_PROBE_GEN 61
+static int mingru_probe(int int8, int out[MINGRU_PROBE_GEN], float *final_logits, int64_t *us) {
     if(orbe_mingru_init()!=0)return -1;
     orbe_mingru_set_int8(int8);
     static const int mq[3]={527,374,795};
     int ok=1;
     int64_t t0=esp_timer_get_time();
     for(int i=0;i<3;i++)if(orbe_mingru_step(mq[i])!=0)ok=0;
-    for(int i=0;i<8;i++){
+    for(int i=0;i<MINGRU_PROBE_GEN;i++){
         const float*lg=orbe_mingru_logits();
         int best=0;
         for(unsigned v=1;v<orbe_mingru_vocab_size();v++)if(lg[v]>lg[best])best=(int)v;
@@ -71,13 +72,13 @@ void app_main(void) {
     /* Diagnostic minGRU borné d224 : chemin flottant vs int8 + accumulate int32. */
     if(orbe_mingru_init()==0){
         static float ref_logits[1024];
-        int of[8],oi[8];
+        static int of[MINGRU_PROBE_GEN],oi[MINGRU_PROBE_GEN];
         int64_t tf=0,ti=0;
         int rf=mingru_probe(0,of,ref_logits,&tf);
         int ri=mingru_probe(1,oi,NULL,&ti);
         if(rf==0&&ri==0){
             int same=1;
-            for(int i=0;i<8;i++)if(of[i]!=oi[i])same=0;
+            for(int i=0;i<MINGRU_PROBE_GEN;i++)if(of[i]!=oi[i])same=0;
             const float*lg=orbe_mingru_logits();
             float maxd=0.0f;
             for(unsigned v=0;v<orbe_mingru_vocab_size();v++){
@@ -85,9 +86,9 @@ void app_main(void) {
                 if(d<0.0f)d=-d;
                 if(d>maxd)maxd=d;
             }
-            ESP_LOGI(TAG,"mingru float: ok tokens=11 us=%lld tok0=%d tok1=%d tok2=%d",
+            ESP_LOGI(TAG,"mingru float: ok steps=64 us=%lld tok0=%d tok1=%d tok2=%d",
                      (long long)tf,of[0],of[1],of[2]);
-            ESP_LOGI(TAG,"mingru int8: ok tokens=11 us=%lld same=%d maxd=%.5g tok0=%d tok1=%d tok2=%d",
+            ESP_LOGI(TAG,"mingru int8: ok steps=64 us=%lld same=%d maxd=%.5g tok0=%d tok1=%d tok2=%d",
                      (long long)ti,same,maxd,oi[0],oi[1],oi[2]);
         }else ESP_LOGE(TAG,"mingru: failed float=%d int8=%d",rf,ri);
     }else ESP_LOGE(TAG,"mingru init failed");

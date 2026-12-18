@@ -1,0 +1,29 @@
+Executing action: all (aliases: build)
+Running ninja in directory H:\memllm\projects\p4\firmware\orbe-llm\build\emu_engram
+Executing "ninja all"...
+[1/9] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D H:\memllm\projects\p4\firmware\orbe-llm\build\emu_engram\bootloader\esp-idf\esptool_py && C:\Users\videl\.espressif\python_env\idf5.5_py3.14_env\Scripts\python.exe E:/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x2000 H:/memllm/projects/p4/firmware/orbe-llm/build/emu_engram/bootloader/bootloader.bin"
+Bootloader binary size 0x5a10 bytes. 0x5f0 bytes (6%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/orbe_engram.c.obj
+[5/9] Linking C static library esp-idf\main\libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+[7/9] Linking CXX executable lang_p4.elf
+[8/9] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32p4 image...
+Merged 3 ELF sections
+Successfully created esp32p4 image.
+Generated H:/memllm/projects/p4/firmware/orbe-llm/build/emu_engram/lang_p4.bin
+[9/9] C:\WINDOWS\system32\cmd.exe /C "cd /D H:\memllm\projects\p4\firmware\orbe-llm\build\emu_engram\esp-idf\esptool_py && C:\Users\videl\.espressif\python_env\idf5.5_py3.14_env\Scripts\python.exe E:/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app H:/memllm/projects/p4/firmware/orbe-llm/build/emu_engram/partition_table/partition-table.bin H:/memllm/projects/p4/firmware/orbe-llm/build/emu_engram/lang_p4.bin"
+lang_p4.bin binary size 0xf08e0 bytes. Smallest app partition is 0xa00000 bytes. 0x90f720 bytes (91%) free.
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32p4 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dout --flash_size 16MB --flash_freq 80m 0x2000 build\emu_engram\bootloader\bootloader.bin 0x8000 build\emu_engram\partition_table\partition-table.bin 0x10000 build\emu_engram\lang_p4.bin
+or from the "H:\memllm\projects\p4\firmware\orbe-llm\build\emu_engram" directory
+ python -m esptool --chip esp32p4 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"

@@ -44,9 +44,9 @@ I (6) boot:  3            model     Unknown data 01 82 00a10000 0050c000
 I (6) esp_image: segment 0: paddr=00010020 vaddr=40060020 size=242704h (2369284) map
 I (160) esp_image: segment 1: paddr=0025272c vaddr=30100000 size=0007ch (   124) load
 I (160) esp_image: segment 2: paddr=002527b0 vaddr=4ff00000 size=0d868h ( 55400) load
-I (165) esp_image: segment 3: paddr=00260020 vaddr=40000020 size=56458h (353368) map
-I (188) esp_image: segment 4: paddr=002b6480 vaddr=4ff0d868 size=064a4h ( 25764) load
-I (191) esp_image: segment 5: paddr=002bc92c vaddr=4ff13d80 size=02eb8h ( 11960) load
+I (165) esp_image: segment 3: paddr=00260020 vaddr=40000020 size=56488h (353416) map
+I (188) esp_image: segment 4: paddr=002b64b0 vaddr=4ff0d868 size=064a4h ( 25764) load
+I (191) esp_image: segment 5: paddr=002bc95c vaddr=4ff13d80 size=02eb8h ( 11960) load
 I (195) boot: Loaded app from partition at offset 0x10000
 W (195) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
 W (196) flash HPM: HPM mode is optional feature that depends on flash model. Read Docs First!
@@ -76,15 +76,15 @@ I (501) cpu_start: Pro cpu start user code
 I (501) cpu_start: cpu freq: 360000000 Hz
 I (501) app_init: Application information:
 I (501) app_init: Project name:     lang_p4
-I (501) app_init: App version:      000e813-dirty
-I (501) app_init: Compile time:     Dec 18 2026 21:50:56
-I (501) app_init: ELF file SHA256:  610133fd8...
+I (501) app_init: App version:      203e135-dirty
+I (501) app_init: Compile time:     Dec 18 2026 22:00:51
+I (501) app_init: ELF file SHA256:  50466e142...
 I (501) app_init: ESP-IDF:          a45de8cc-dirty
 I (501) efuse_init: Min chip rev:     v1.0
 I (501) efuse_init: Max chip rev:     v1.99 
 I (501) efuse_init: Chip rev:         v1.0
 I (501) heap_init: Initializing. RAM available for dynamic allocation:
-I (501) heap_init: At 4FF1A890 len 00020730 (129 KiB): RETENT_RAM
+I (501) heap_init: At 4FF1AA70 len 00020550 (129 KiB): RETENT_RAM
 I (501) heap_init: At 4FF3AFC0 len 00004BE4 (18 KiB): RAM
 I (501) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
 I (501) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
@@ -99,72 +99,55 @@ I (502) esp_psram: Reserving pool of 32K of internal memory for DMA/internal all
 I (502) main_task: Calling app_main()
 I (502) lang_main: bpe encode: ok
 I (502) lang_main: engram: d=96 vocab=1024
-I (792) lang_main: mingru float: ok tokens=11 us=174835 tok0=46 tok1=10 tok2=10
-I (792) lang_main: mingru int8: ok tokens=11 us=110309 same=1 maxd=0.011903 tok0=46 tok1=10 tok2=10
-I (792) lang_main: agent tools: free=33264992 reserve=131072 fit131072=1
-I (1272) lang_main: generated 16 tokens
-I (1272) lang_main: tok=305
-I (1272) lang_main: tok=402
-I (1272) lang_main: tok=286
-I (1272) lang_main: tok=108
-I (1272) lang_main: tok=346
-I (1272) lang_main: tok=46
-I (1272) lang_main: tok=10
-I (1272) lang_main: tok=10
-I (1272) lang_main: tok=290
-I (1272) lang_main: tok=305
-I (1272) lang_main: tok=312
-I (1272) lang_main: tok=411
-I (1272) lang_main: tok=44
-I (1272) lang_main: tok=323
-I (1272) lang_main: tok=431
-I (1272) lang_main: tok=354
-I (1272) lang_main: text: Le petit chat était très flée.
+I (2162) lang_main: mingru float: ok steps=64 us=1017774 tok0=46 tok1=10 tok2=10
+I (2162) lang_main: mingru int8: ok steps=64 us=642357 same=1 maxd=0.015236 tok0=46 tok1=10 tok2=10
+I (2162) lang_main: agent tools: free=33264992 reserve=131072 fit131072=1
+I (2652) lang_main: generated 16 tokens
+I (2652) lang_main: tok=305
+I (2652) lang_main: tok=402
+I (2652) lang_main: tok=286
+I (2652) lang_main: tok=927
+I (2652) lang_main: tok=749
+I (2652) lang_main: tok=258
+I (2652) lang_main: tok=46
+I (2652) lang_main: tok=10
+I (2652) lang_main: tok=10
+I (2652) lang_main: tok=290
+I (2652) lang_main: tok=305
+I (2652) lang_main: tok=312
+I (2652) lang_main: tok=411
+I (2652) lang_main: tok=44
+I (2652) lang_main: tok=323
+I (2652) lang_main: tok=431
+I (2652) lang_main: text: Le petit chat était très fatigué.
 
-Il était une fois, il y avait
-I (1272) picotts: Loading text analysis resource from 0x40177320
-I (1272) picotts: Loading signal generator resource from 0x401d4714
-I (1272) picotts: Task started
-W (1272) orbe_audio: XL9535 not present; power rails unchanged
-W (1292) orbe_audio: ES8311 init failed: ESP_ERR_INVALID_STATE
-I (1292) orbe_tts: PicoTTS fr-FR initialized
-I (2512) orbe_tts: pcm ok: blocks=2192 samples=70144 ms=1220 peak=14266 mean_abs=1558 nonzero=49519
-I (2512) orbe_tts: i2s out: off rejected=0
-I (2612) picotts: Exiting task
-I (2612) lang_main: tts: ok
-I (8092) lang_main: generated 16 tokens
-I (8092) lang_main: tok=305
-I (8092) lang_main: tok=402
-I (8092) lang_main: tok=286
-I (8092) lang_main: tok=108
-I (8092) lang_main: tok=346
-I (8092) lang_main: tok=46
-I (8092) lang_main: tok=10
-I (8092) lang_main: tok=10
-I (8092) lang_main: tok=290
-I (8092) lang_main: tok=305
-I (8092) lang_main: tok=312
-I (8092) lang_main: tok=411
-I (8092) lang_main: tok=44
-I (8092) lang_main: tok=323
-I (8092) lang_main: tok=431
-I (8092) lang_main: tok=354
-I (13572) lang_main: generated 16 tokens
-I (13572) lang_main: tok=305
-I (13572) lang_main: tok=402
-I (13572) lang_main: tok=286
-I (13572) lang_main: tok=108
-I (13572) lang_main: tok=346
-I (13572) lang_main: tok=46
-I (13572) lang_main: tok=10
-I (13572) lang_main: tok=10
-I (13572) lang_main: tok=290
-I (13572) lang_main: tok=305
-I (13572) lang_main: tok=312
-I (13572) lang_main: tok=411
-I (13572) lang_main: tok=44
-I (13572) lang_main: tok=323
-I (13572) lang_main: tok=431
-I (13572) lang_main: tok=354
-[INFO  cli::run] Timeout reached after 25.010342505s
+Il était une fois, il y
+I (2652) picotts: Loading text analysis resource from 0x40177320
+I (2652) picotts: Loading signal generator resource from 0x401d4714
+I (2652) picotts: Task started
+W (2652) orbe_audio: XL9535 not present; power rails unchanged
+W (2672) orbe_audio: ES8311 init failed: ESP_ERR_INVALID_STATE
+I (2672) orbe_tts: PicoTTS fr-FR initialized
+I (3872) orbe_tts: pcm ok: blocks=2174 samples=69568 ms=1200 peak=13644 mean_abs=1442 nonzero=45429
+I (3872) orbe_tts: i2s out: off rejected=0
+I (3972) picotts: Exiting task
+I (3972) lang_main: tts: ok
+I (9452) lang_main: generated 16 tokens
+I (9452) lang_main: tok=305
+I (9452) lang_main: tok=402
+I (9452) lang_main: tok=286
+I (9452) lang_main: tok=927
+I (9452) lang_main: tok=749
+I (9452) lang_main: tok=258
+I (9452) lang_main: tok=46
+I (9452) lang_main: tok=10
+I (9452) lang_main: tok=10
+I (9452) lang_main: tok=290
+I (9452) lang_main: tok=305
+I (9452) lang_main: tok=312
+I (9452) lang_main: tok=411
+I (9452) lang_main: tok=44
+I (9452) lang_main: tok=323
+I (9452) lang_main: tok=431
+[INFO  cli::run] Timeout reached after 25.033063338s
 [INFO  cli::run] eFuse state saved to 'rev1.virtual.efuse'
