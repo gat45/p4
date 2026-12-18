@@ -5,7 +5,14 @@ application invitée et sélection depuis microSD. Le Recovery reste dans la
 partition `factory`; les images invitées sont vérifiées puis remplacées dans
 la partition `meshtastic` (OTA_1). Le coprocesseur ESP32-C6 n'est pas modifié.
 
-## État au 18 décembre 2026
+## R2.9 sur carte · 18 décembre 2026
+
+[Essais et journaux matériels](artifacts/R2.9-live/hardware/README.md).
+Le retour au Recovery est confirmé. Meck 0.9.2 TFT Wi-Fi plante pendant
+la création de ses écrans. La carte a été laissée sur le menu du Recovery.
+Le paquet microSD R2.7 plus bas est historique et cible une autre adresse NVS.
+
+## Historique R2.6 et R2.7
 
 - **R2.6-live** correspond à la table lue en lecture seule sur le P4 : ESP32-P4
   rev. 1.0, flash 16 MiB. L'application Recovery fait 874 848 octets et tient
@@ -61,13 +68,27 @@ LILYGO présents dans le dossier voisin `T-Display-P4`.
 
 ```powershell
 python dependencies.py
-idf.py -D IDF_TARGET=esp32p4 build
-python tests/verify.py build
-python releases/R2.7-sd/verify_bundle.py
+# Dans un clone propre, depuis firmware/p4-recovery, avec ESP-IDF activé.
+# Employer un dossier de sortie neuf et un sdkconfig distinct.
+idf.py -B brlive-r29 -D IDF_TARGET=esp32p4 -D P4_LIVE_TABLE=ON -D P4_LIVE_TEST=OFF -D "SDKCONFIG=$PWD/brlive-r29/sdkconfig" -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.live.defaults" build
+python tests/verify_live.py brlive-r29
+# Contrôles des images et traces archivées, indépendants du nouveau build
+python tests/check_at29.py
+python tests/check_r29_hardware.py
 ```
 
-La compilation dépend de correctifs locaux IDF; voir le rapport pour les
-limites de reproductibilité. Pour les tests ESP-EMU, suivre `emu/README.md`,
+Le profil par défaut utilise partitions.csv. Le profil de la carte testée
+requiert partitions-live.csv et P4_LIVE_TABLE. Ne pas flasher un projet
+entier sur une carte existante. Contrôler la table avant toute installation.
+
+Sources du Recovery dans main/ et bootloader_components/r2/. Les six
+pilotes externes sont épinglés dans dependencies.py. Leurs révisions locales
+correspondent à celles du script. LVGL 9.4.0 est déclaré dans main/idf_component.yml.
+ESP-IDF local 5.5.6, a45de8ccca14543ede6e6342f1e16931a9c601ac, marqué dirty.
+Le contrôle Git des fichiers suivis de components/ et tools/ hors sous-modules
+ne montre aucun écart. Des exemples et un sous-module NimBLE sont modifiés.
+La compilation archivée a réutilisé des objets ESP-IDF. La reproduction
+à l'identique depuis un clone vierge reste à vérifier. Pour les tests ESP-EMU, suivre `emu/README.md`,
 `emu/R2.6-live.md` et `emu/R2.7-live-sd.md`.
 
 ## Sources et licences

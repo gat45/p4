@@ -3,9 +3,10 @@
 ## Recovery TFT R2.9 · Meck 0.9.2 Wi-Fi
 
 [Sources, diagnostic et binaires](firmware/p4-recovery/artifacts/R2.9-live/README.md)
-pour la table existante du P4. R2.8 a bien repris la main après le plantage
-de Meck et après un reset matériel. R2.9 est compilé et testé sur simulateur
-pour le menu. Le démarrage de Meck corrigé reste à valider sur la carte.
+pour la table existante du P4. **R2.9 testé sur carte le 18 décembre 2026.**
+Le Recovery a repris la main après deux plantages de Meck et un reset matériel.
+Meck échoue avant l'accueil. Wi-Fi indisponible et échanges LoRa non validés.
+[Mesures, erreurs et journaux des trois essais](firmware/p4-recovery/artifacts/R2.9-live/hardware/README.md).
 
 <p align="center">
   <img src="firmware/p4-recovery/sim/recovery-r29.png" width="270" alt="Menu Recovery R2.9 sur TFT avec Meck 0.9.2 sélectionné">

@@ -1,0 +1,19 @@
+bootloader.bin OK f0f1941f00316da6b133e0da54ad12c06b750920772aff220764a1ad2e0dc8e2
+flash.cmd OK 71c51f1c76767c41770f2198da84e38b034f7b7d8a2eae6de1dcc5a800bbe551
+lang_p4.bin OK c9c07e60d42e08e03ad592c170012c4895941a12a7feb1b72f44916164ff115b
+orbe_voice_merged.bin OK c84ca338316dbff8729332560226a20258198f01badbd811c5edc2675c0c4fd0
+partition-table.bin OK 86dd197d0352d02e343b69444ea0dea809f82ea6d493a56973061fec60c6f62b
+README.md OK 915bd360b59d176aba6e07897a6b83fa7c17637e0a6ad97e3fc22634098864eb
+bootloader.bin at 0x2000 matches merged: True
+partition-table.bin at 0x8000 matches merged: True
+lang_p4.bin at 0x10000 matches merged: True
+App length 2816064 embedded digest 7db07db7f35dcce9757465df55f797e750597f8b13d7755701a9815847dc1a06
+Standalone layout matches live: False
+Standalone app overlaps otadata by 4096 bytes
+Standalone app overlaps phy_init by 4096 bytes
+Standalone app overlaps factory by 917504 bytes
+Standalone app overlaps slot0 by 1833024 bytes
+slot0 size margin if used alone: 3999680 bytes
+meshtastic size margin if used alone: 5441472 bytes
+App digest text present in R2.9 catalog: False
+Size alone does not establish bootability. No image was installed.

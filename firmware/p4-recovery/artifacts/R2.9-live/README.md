@@ -1,6 +1,9 @@
 # R2.9-live • LILYGO T-Display P4 TFT HI8561
 
-**Candidate compiled for the 16 MiB live layout. Hardware validation pending.**
+**Hardware tested on 18 December 2026. Recovery returned on all three runs.
+Meck crashes during UI creation and the SDIO link times out.**
+See the [hardware report and serial evidence](hardware/README.md).
+The original build notes follow.
 Only two application images are included. Keep the existing R2 bootloader,
 partition table and C6 firmware. Never concatenate these files.
 R2.8 Recovery does not recognize this new Meck digest. R2.9 accepts both
