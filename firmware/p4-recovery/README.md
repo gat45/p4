@@ -23,6 +23,9 @@ Le binaire et les sommes SHA-256 sont dans `artifacts/R2.6-live/`. La table
 exacte est documentée dans `emu/R2.6-live.md`; les images `live26*.virtual`
 sont des simulations de 16 MiB, pas des dumps du P4.
 
+L'index des fonctions, responsabilités par fichier, firmwares invités et
+sources amont est dans [`docs/recovery/SOURCES_AND_FUNCTIONS.md`](../../docs/recovery/SOURCES_AND_FUNCTIONS.md).
+
 ## Fonctions
 
 - Menu de Recovery permanent et console série de diagnostic.
