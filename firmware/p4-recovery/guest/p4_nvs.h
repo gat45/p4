@@ -9,7 +9,7 @@ static constexpr char kMeckStore[] = "mesh_nvs";
 extern "C" esp_err_t __wrap_nvs_flash_init(void) {
     auto part = esp_partition_find_first(ESP_PARTITION_TYPE_DATA,
                                          ESP_PARTITION_SUBTYPE_DATA_NVS, kMeckStore);
-    if (!part || part->address != 0xf20000 || part->size != 0x10000) {
+    if (!part || part->address != 0xf60000 || part->size != 0x10000) {
         puts("Meck NVS layout refused");
         return ESP_ERR_NOT_FOUND;
     }
