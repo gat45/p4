@@ -60,6 +60,10 @@ def build_prompt_prefix() -> str:
         lines.append(f"  - {p}")
     lines.append("")
     lines.append(PROFILE["abstention"])
+    lines.append("")
+    lines.append("References culturelles francaises (philosophie, litterature, musique,")
+    lines.append("cinema, humour, argumentation, biais cognitifs, expressions, culture populaire) :")
+    lines.append("  voir CULTURE_FRANCAISE.md pour la liste complete.")
     return "\n".join(lines)
 
 

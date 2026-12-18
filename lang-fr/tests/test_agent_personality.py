@@ -28,3 +28,28 @@ def test_format_response():
 def test_profile_constraints():
     assert len(ap.PROFILE["constraints"]) >= 3
     assert len(ap.RULES) == 4
+
+
+def test_prompt_prefix_references_french_culture():
+    p = ap.build_prompt_prefix()
+    assert "CULTURE_FRANCAISE.md" in p
+    assert "References culturelles francaises" in p
+    for theme in ("philosophie", "litterature", "musique", "cinema",
+                  "humour", "biais cognitifs", "culture populaire"):
+        assert theme in p
+
+
+def test_culture_file_has_all_sections():
+    text = (ROOT.parent / "CULTURE_FRANCAISE.md").read_text(encoding="utf-8")
+    for section in (
+        "## Philosophie",
+        "## Littérature",
+        "## Musique",
+        "## Cinéma",
+        "## Humour / Sketches",
+        "## Argumentation et rhétorique",
+        "## Biais cognitifs",
+        "## Expressions françaises / second degré",
+        "## Culture populaire",
+    ):
+        assert section in text

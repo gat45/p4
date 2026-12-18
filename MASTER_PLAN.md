@@ -148,3 +148,18 @@ Objectif : 10–15 tok/s en inférence optimisée, 5 tok/s avec tout actif.
 4. JEPA critique (encodeur EMA).
 5. Pruning + facteurs de rang sur le Transformer.
 6. Valider l'environnement ESP-IDF (idf_tools install) + build.
+
+## 7. Mise à jour 18/12/2026 — agent, culture, outils, voix, quantification
+
+- Culture française : `CULTURE_FRANCAISE.md` + préfixe `agent_personality.py`
+  et prompt C (`firmware/orbe-llm/agent_personality.h`).
+- Engram et C6 : `C6_DISTRIBUTED_ENGRAM.md` ; LLM/Engram restent sur P4, le C6
+  stock reste radio/événements ; pas de reflash ni de chemin chaud token C6.
+- Outils : prototype hôte borné importé dans `lang-fr/tool_calling/` (lecture
+  seule, sans shell/réseau/matériel) ; le routeur ne fait que suggérer.
+- Voix STT/TTS : non intégrée dans le firmware ; voir le plan et les limites
+  dans `ORBE_AGENT_CAPABILITIES.md`.
+- Quantification : `precision_lab/auto_train.py` et rapports
+  `reports/2026-12-18/` et `reports/2026-12-18-auto-quant/` ; Q8 reste la
+  production, les variantes basses précisions sont expérimentales.
+- Synthèse complète : `ORBE_AGENT_CAPABILITIES.md`.

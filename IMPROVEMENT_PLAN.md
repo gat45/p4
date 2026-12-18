@@ -104,3 +104,17 @@ Date : 17 decembre 2026
 8. Facteurs de rang + pruning.
 9. Speculative decoding.
 10. Build + flash + mesure.
+
+## 5. Mise à jour 18/12/2026
+
+- Culture française et personnalité : `CULTURE_FRANCAISE.md`,
+  `lang-fr/agent_personality.py`, `firmware/orbe-llm/agent_personality.h`.
+- Engram et déport C6 : voir `C6_DISTRIBUTED_ENGRAM.md` ; le C6 stock reste
+  radio/événements, le LLM et l'Engram restent sur P4.
+- Outils : `lang-fr/tool_calling/` (prototype hôte lecture seule, 9 tests) ;
+  aucune exécution d'outil depuis le firmware ou le routeur pour l'instant.
+- STT/TTS : exigence non implémentée ; rapport `reports/2026-12-18-model-first`
+  (ASR esp32-pie-asr non intégré) et limites PSRAM/TTS français.
+- Quantification dynamique : `lang-fr/precision_lab/auto_train.py`,
+  `reports/2026-12-18/` et `reports/2026-12-18-auto-quant/` ; Q8 reste défaut.
+- Détail : `ORBE_AGENT_CAPABILITIES.md`.
