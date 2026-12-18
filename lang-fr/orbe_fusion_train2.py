@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -50,9 +51,10 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
         rexp = np.exp(rl - rmx)
         rprob = rexp / rexp.sum(axis=-1, keepdims=True)
         experts = P[f"experts_{l}"]
+        shared_base = P.get(f"moe_base_{l}")
         expert_outs = []
         for e in range(E):
-            base = experts[e]["base"]
+            base = shared_base if shared_base is not None else experts[e]["base"]
             delta = xflat @ experts[e]["delta_a"] @ experts[e]["delta_b"]
             eo = xflat @ base + delta + experts[e]["bias"]
             expert_outs.append(eo)
@@ -67,7 +69,7 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
                        "moe_out": moe_out, "x2": x2})
         x = x2
     xf, xhf, invf = of.layernorm(x, P["lnfg"], P["lnfb"])
-    logits = xf @ P["wte"].T
+    logits = xf @ of.output_head(P).T
     # loss
     flat = logits.reshape(-1, V)
     mx = flat.max(axis=1, keepdims=True)
@@ -82,8 +84,13 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
     dlogits /= ntok
     dlogits = dlogits.reshape(B, Tn, V)
     # final ln backward
-    grads_wte = (xf.reshape(-1, d).T @ dlogits.reshape(-1, V)).T
-    dh = dlogits @ P["wte"]
+    if "lm_head" in P:
+        grads_lm_head = (xf.reshape(-1, d).T @ dlogits.reshape(-1, V)).T
+        dh = dlogits @ P["lm_head"]
+    else:
+        grads_lm_head = None
+        grads_wte = (xf.reshape(-1, d).T @ dlogits.reshape(-1, V)).T
+        dh = dlogits @ P["wte"]
     g = P["lnfg"]
     d_xhat = dh * g[None, None, :]
     inv = invf
@@ -97,15 +104,19 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
     grads = {}
     for k in P:
         if isinstance(P[k], list):
-            for l in range(L):
-                for e in range(E):
-                    for kk in ["base", "delta_a", "delta_b", "bias"]:
-                        grads[f"experts_{l}_{e}_{kk}"] = np.zeros_like(P[f"experts_{l}"][e][kk])
+            l = int(k.split("_")[1])
+            for e, exp in enumerate(P[k]):
+                for kk, vv in exp.items():
+                    grads[f"experts_{l}_{e}_{kk}"] = np.zeros_like(vv)
         else:
             grads[k] = np.zeros_like(P[k])
     grads["lnfg"] = grads_lnfg
     grads["lnfb"] = grads_lnfb
-    grads["wte"] = grads_wte
+    if grads_lm_head is not None:
+        grads["lm_head"] = grads_lm_head
+        grads["wte"] = np.zeros_like(P["wte"])
+    else:
+        grads["wte"] = grads_wte
     grads["wpe"] = np.zeros_like(P["wpe"])
     grads["snn_proj"] = np.zeros_like(P["snn_proj"])
     for l in range(L):
@@ -121,6 +132,7 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
         grads[f"b2_{l}"] = np.zeros_like(P[f"b2_{l}"])
         grads[f"router_{l}"] = np.zeros_like(P[f"router_{l}"])
     # backprop layers (simplified: only dense attention + router, MoE weights via soft routing grad)
+    BT = B * Tn
     for l in range(L - 1, -1, -1):
         c = caches[l]
         # FFN residual
@@ -136,26 +148,25 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
         drl = rprob * (drprob - (drprob * rprob).sum(axis=-1, keepdims=True))
         grads[f"router_{l}"] += c["xflat"].T @ drl
         d_expert_outs = dmoe_flat[:, None, :] * rprob[:, :, None]
-        for e in range(E):
-            exp = P[f"experts_{l}"][e]
-            base = exp["base"]
-            da = exp["delta_a"]
-            db = exp["delta_b"]
-            d_expert = d_expert_outs[:, e, :]
-            grads[f"experts_{l}_{e}_base"] += c["xflat"].T @ (d_expert * rprob[:, e:e+1])
-            grads[f"experts_{l}_{e}_delta_a"] += c["xflat"].T @ (d_expert * rprob[:, e:e+1] @ db.T)
-            grads[f"experts_{l}_{e}_delta_b"] += da.T @ c["xflat"].T @ (d_expert * rprob[:, e:e+1])
-            grads[f"experts_{l}_{e}_bias"] += (d_expert * rprob[:, e:e+1]).sum(axis=0)
-        # gradient wrt xhat2
         dxhat2_flat = np.zeros((BT, d), np.float32)
+        shared_key = f"moe_base_{l}"
+        shared_base = P.get(shared_key)
         for e in range(E):
             exp = P[f"experts_{l}"][e]
-            base = exp["base"]
+            base = shared_base if shared_base is not None else exp["base"]
             da = exp["delta_a"]
             db = exp["delta_b"]
             d_expert = d_expert_outs[:, e, :]
-            dxhat2_flat += d_expert @ base.T * rprob[:, e:e+1]
-            dxhat2_flat += d_expert @ (da @ db).T * rprob[:, e:e+1]  # approximate
+            xh = c["xflat"] @ da
+            if shared_key in P:
+                grads[shared_key] += c["xflat"].T @ d_expert
+            else:
+                grads[f"experts_{l}_{e}_base"] += c["xflat"].T @ d_expert
+            grads[f"experts_{l}_{e}_delta_a"] += c["xflat"].T @ (d_expert @ db.T)
+            grads[f"experts_{l}_{e}_delta_b"] += xh.T @ d_expert
+            grads[f"experts_{l}_{e}_bias"] += d_expert.sum(axis=0)
+            dxhat2_flat += d_expert @ base.T
+            dxhat2_flat += (d_expert @ db.T) @ da.T
         dxhat2 = dxhat2_flat.reshape(B, Tn, d)
         # ln2 backward
         g2 = P[f"ln2g_{l}"]
@@ -204,18 +215,18 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
     # update params (Adam, simplified: no bias correction for speed)
     for k in P:
         if isinstance(P[k], list):
-            for l in range(L):
-                for e in range(E):
-                    for kk in ["base", "delta_a", "delta_b", "bias"]:
-                        key = f"experts_{l}_{e}_{kk}"
-                        g = grads[key]
-                        if key not in M:
-                            M[key] = np.zeros_like(g)
-                            Vv[key] = np.zeros_like(g)
-                        M[key] = 0.9 * M[key] + 0.1 * g
-                        Vv[key] = 0.999 * Vv[key] + 0.001 * g * g
-                        upd = lr * M[key] / (np.sqrt(Vv[key]) + 1e-8)
-                        P[f"experts_{l}"][e][kk] -= upd
+            l = int(k.split("_")[1])
+            for e, exp in enumerate(P[k]):
+                for kk in list(exp.keys()):
+                    key = f"experts_{l}_{e}_{kk}"
+                    g = grads[key]
+                    if key not in M:
+                        M[key] = np.zeros_like(g)
+                        Vv[key] = np.zeros_like(g)
+                    M[key] = 0.9 * M[key] + 0.1 * g
+                    Vv[key] = 0.999 * Vv[key] + 0.001 * g * g
+                    upd = lr * M[key] / (np.sqrt(Vv[key]) + 1e-8)
+                    P[k][e][kk] -= upd
         else:
             g = grads[k]
             M[k] = 0.9 * M[k] + 0.1 * g
@@ -228,7 +239,7 @@ def train_step(P, xb, yb, snn_b, T, d, L, H, Fe, r, E, lr, M, Vv, step):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=2)
-    ap.add_argument("--vocab", type=int, default=256)
+    ap.add_argument("--vocab", type=int, default=257)
     ap.add_argument("--T", type=int, default=16)
     ap.add_argument("--d", type=int, default=32)
     ap.add_argument("--layers", type=int, default=2)
@@ -239,12 +250,18 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path, default=Path("artifacts/orbe_fusion.npz"))
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--untied-head", action="store_true", help="matrice lm_head separee de wte")
+    ap.add_argument("--shared-base", action="store_true", help="base MoE partagee entre experts (DeaMoE)")
+    ap.add_argument("--train-stories", type=int, default=100)
+    ap.add_argument("--test-stories", type=int, default=20)
+    ap.add_argument("--report", type=Path, default=None)
     args = ap.parse_args()
+    t0 = time.time()
 
     stories, digest = cf.load_full()
     train_s, test_s = cf.split_full(stories)
-    train_s = train_s[:100]
-    test_s = test_s[:20]
+    train_s = train_s[:args.train_stories]
+    test_s = test_s[:args.test_stories]
     tok = bpe.train_bpe(train_s, vocab_size=args.vocab)
     bpe.save(tok, Path("artifacts") / f"bpe_fusion_{args.vocab}.json")
     stream = np.asarray([], np.int64)
@@ -269,7 +286,8 @@ def main():
     test_chunks = of.make_chunks(test_stream, T)
     print(f"corpus sha256={digest} vocab={V} train_tokens={len(stream)} "
           f"chunks={len(chunks)} test_tokens={len(test_stream)}")
-    P = of.init_params(V, T, d, L, H, Fe, r, E, seed=args.seed)
+    P = of.init_params(V, T, d, L, H, Fe, r, E, seed=args.seed,
+                       tied_head=not args.untied_head, shared_base=args.shared_base)
     pc = sum(int(v.size) for v in P.values() if not isinstance(v, list))
     for l in range(L):
         for e in P[f"experts_{l}"]:
@@ -280,11 +298,11 @@ def main():
     Vv = {}
     for k in P:
         if isinstance(P[k], list):
-            for l in range(L):
-                for e in range(E):
-                    for kk in ["base", "delta_a", "delta_b", "bias"]:
-                        M[f"experts_{l}_{e}_{kk}"] = np.zeros_like(P[f"experts_{l}"][e][kk])
-                        Vv[f"experts_{l}_{e}_{kk}"] = np.zeros_like(P[f"experts_{l}"][e][kk])
+            l = int(k.split("_")[1])
+            for e, exp in enumerate(P[k]):
+                for kk, vv in exp.items():
+                    M[f"experts_{l}_{e}_{kk}"] = np.zeros_like(vv)
+                    Vv[f"experts_{l}_{e}_{kk}"] = np.zeros_like(vv)
         else:
             M[k] = np.zeros_like(P[k])
             Vv[k] = np.zeros_like(P[k])
@@ -306,6 +324,17 @@ def main():
     bpt = of.bits_per_token(P, test_chunks[:, :-1], test_chunks[:, 1:], snn_test, T, d, L, H, Fe, r, E)
     acc = of.accuracy(P, test_chunks[:, :-1], test_chunks[:, 1:], snn_test, T, d, L, H, Fe, r, E)
     print(f"trained MoE test bpt={bpt:.4f} acc={acc:.4f}")
+    if args.report:
+        meta = {
+            "seed": args.seed, "untied_head": bool(args.untied_head),
+            "shared_base": bool(args.shared_base), "params": int(pc),
+            "vocab": int(V), "T": T, "d": d, "L": L, "H": H, "Fe": Fe, "r": r, "E": E,
+            "epochs": epochs, "train_stories": len(train_s), "test_stories": len(test_s),
+            "test_bpt": float(bpt), "test_acc": float(acc),
+            "seconds": round(time.time() - t0, 3),
+        }
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     arrays = {}
     for k, v in P.items():
         if k.startswith("experts_"):

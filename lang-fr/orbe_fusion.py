@@ -56,19 +56,25 @@ def snn_rates(inputs, n=8, tau=0.9, threshold=0.5):
 
 # ---------- MoE avec poids partages (DeaMoE simplifie) ----------
 
-def init_moe_expert(d, ff_expert, r, seed):
+def init_moe_expert(d, ff_expert, r, seed, with_base=True):
     rng = np.random.default_rng(seed)
     sc = 1.0 / math.sqrt(d)
-    return {
-        "base": rng.normal(0, sc, (d, ff_expert)).astype(np.float32),  # partage
+    exp = {
         "delta_a": rng.normal(0, sc, (d, r)).astype(np.float32),        # low-rank
         "delta_b": rng.normal(0, sc, (r, ff_expert)).astype(np.float32),
         "bias": np.zeros(ff_expert, np.float32),
     }
+    if with_base:
+        exp["base"] = rng.normal(0, sc, (d, ff_expert)).astype(np.float32)
+    return exp
 
 
-def moe_forward(experts, router, x, topk=1):
-    """x: (B*T, d). Retourne (B*T, ff_expert) et le masque d'experts actifs."""
+def moe_forward(experts, router, x, topk=1, base=None):
+    """x: (B*T, d). Retourne (B*T, ff_expert) et le masque d'experts actifs.
+
+    Si `base` est fourni, il est partage par tous les experts (DeaMoE).
+    Sinon chaque expert utilise son propre poids `base`.
+    """
     BT, d = x.shape
     E = len(experts)
     # router logits
@@ -76,20 +82,26 @@ def moe_forward(experts, router, x, topk=1):
     # top-1
     top_idx = rl.argmax(axis=-1)  # (BT,)
     # gather
-    out = np.zeros((BT, experts[0]["base"].shape[1]), np.float32)
+    ff = base.shape[1] if base is not None else experts[0]["base"].shape[1]
+    out = np.zeros((BT, ff), np.float32)
     for e in range(E):
         mask = top_idx == e
         if not mask.any():
             continue
         xe = x[mask]
-        base = experts[e]["base"]
+        eb = base if base is not None else experts[e]["base"]
         delta = xe @ experts[e]["delta_a"] @ experts[e]["delta_b"]
-        out[mask] = xe @ base + delta + experts[e]["bias"]
+        out[mask] = xe @ eb + delta + experts[e]["bias"]
     return out, top_idx
 
 
+def output_head(P):
+    """Tete de sortie : liee a wte (defaut) ou matrice lm_head separee."""
+    return P.get("lm_head", P["wte"])
+
+
 def init_params(V, T, d=128, L=4, H=4, F_expert=64, r=8, n_experts=4,
-               snn_dim=4, seed=0):
+               snn_dim=4, seed=0, tied_head=True, shared_base=False):
     rng = np.random.default_rng(seed)
     sc = 1.0 / math.sqrt(d)
     P = {
@@ -97,6 +109,8 @@ def init_params(V, T, d=128, L=4, H=4, F_expert=64, r=8, n_experts=4,
         "wpe": rng.normal(0, 0.08, (T, d)).astype(np.float32),
         "snn_proj": rng.normal(0, sc, (snn_dim, d)).astype(np.float32),
     }
+    if not tied_head:
+        P["lm_head"] = rng.normal(0, 0.08, (V, d)).astype(np.float32)
     for l in range(L):
         P[f"ln1g_{l}"] = np.ones(d, np.float32)
         P[f"ln1b_{l}"] = np.zeros(d, np.float32)
@@ -108,8 +122,11 @@ def init_params(V, T, d=128, L=4, H=4, F_expert=64, r=8, n_experts=4,
         P[f"ln2b_{l}"] = np.zeros(d, np.float32)
         # MoE experts
         experts = []
+        if shared_base:
+            P[f"moe_base_{l}"] = rng.normal(0, sc, (d, F_expert)).astype(np.float32)
         for e in range(n_experts):
-            experts.append(init_moe_expert(d, F_expert, r, seed + l * 100 + e))
+            experts.append(init_moe_expert(d, F_expert, r, seed + l * 100 + e,
+                                           with_base=not shared_base))
         P[f"experts_{l}"] = experts
         P[f"router_{l}"] = rng.normal(0, sc, (d, n_experts)).astype(np.float32)
         P[f"b2_{l}"] = np.zeros(d, np.float32)
@@ -149,12 +166,13 @@ def forward(P, ids, snn, T, d, L, H, F_expert, r, n_experts, want_cache=False):
         xhat2, _, _ = layernorm(x1, P[f"ln2g_{l}"], P[f"ln2b_{l}"])
         BT = B * Tn
         xflat = xhat2.reshape(BT, d)
-        moe_out, _ = moe_forward(P[f"experts_{l}"], P[f"router_{l}"], xflat, topk=1)
+        moe_out, _ = moe_forward(P[f"experts_{l}"], P[f"router_{l}"], xflat, topk=1,
+                                 base=P.get(f"moe_base_{l}"))
         moe_out = moe_out.reshape(B, Tn, F_expert)
         y = moe_out @ P[f"W2_{l}"] + P[f"b2_{l}"]
         x = x1 + y
     xf, _, _ = layernorm(x, P["lnfg"], P["lnfb"])
-    logits = xf @ P["wte"].T
+    logits = xf @ output_head(P).T
     return logits
 
 
@@ -192,9 +210,10 @@ def forward_soft(P, ids, snn, T, d, L, H, F_expert, r, n_experts):
         rexp = np.exp(rl - rmx)
         rprob = rexp / rexp.sum(axis=-1, keepdims=True)  # (BT, E)
         moe_out = np.zeros((BT, F_expert), np.float32)
+        shared_base = P.get(f"moe_base_{l}")
         for e in range(n_experts):
             exp = P[f"experts_{l}"][e]
-            base = exp["base"]
+            base = shared_base if shared_base is not None else exp["base"]
             delta = xflat @ exp["delta_a"] @ exp["delta_b"]
             expert_out = xflat @ base + delta + exp["bias"]
             moe_out += rprob[:, e:e+1] * expert_out
@@ -202,7 +221,7 @@ def forward_soft(P, ids, snn, T, d, L, H, F_expert, r, n_experts):
         y = moe_out @ P[f"W2_{l}"] + P[f"b2_{l}"]
         x = x1 + y
     xf, _, _ = layernorm(x, P["lnfg"], P["lnfb"])
-    logits = xf @ P["wte"].T
+    logits = xf @ output_head(P).T
     return logits
 
 
