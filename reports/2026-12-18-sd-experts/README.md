@@ -3,6 +3,11 @@
 Question : avec une carte SD, peut-on mettre les experts MoE en parallèle
 ou en RAID, et y loger STT/TTS (151,1 Mo et 145,2 Mo) pour gagner ?
 
+Périmètre : la LilyGO T-Display P4 rev 1.0 du projet et l'émulateur (rev 1.0).
+La conclusion vaut aussi pour une carte P4X (rev 3) : le contrôleur SDMMC et
+ses 2 slots qui basculent sont les mêmes dans le silicium. Ce qui change entre
+les cartes, c'est la révision du CPU et l'écran, pas le RAID SD.
+
 ## Verdict court
 
 - **RAID impossible sur la carte actuelle** : un seul emplacement microSD.

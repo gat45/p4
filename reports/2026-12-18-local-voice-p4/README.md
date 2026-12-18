@@ -43,7 +43,9 @@ framebuffer écran 1,2 Mo (1024×600) = il reste **~0,5 Mo** au minimum en
 écoute. Sans grand écran, il reste ~1,7 Mo.
 
 Ajouts ORBE : modèle Fusion Q8 ~0,42 Mo ; PicoTTS 1,1 Mo = **1,52 Mo**.
-- Avec écran 1024×600 : ne rentre pas (~1 Mo de trop).
+- Avec l'écran 1024×600 de la carte P4X Function-EV utilisée par
+  `esp32-pie-asr` (ce n'est pas la LilyGO T-Display P4 rev 1.0) : ne rentre
+  pas (~1 Mo de trop).
 - Sans écran : très serré (~0,2 Mo de marge), à mesurer sur carte.
 
 ### Blocages pour le projet actuel
