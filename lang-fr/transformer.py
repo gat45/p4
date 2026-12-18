@@ -114,7 +114,7 @@ def forward(P, ids, T, d, L, H, F, want_cache=False):
     return logits
 
 
-def loss_and_grad(P, ids, targets, T, d, L, H, F, *, teacher_probs=None, kd_weight=0.0, target_mask=None):
+def loss_and_grad(P, ids, targets, T, d, L, H, F, *, teacher_probs=None, kd_weight=0.0, target_mask=None, language_weight=1.0, hidden_objective=None):
     B, Tn = ids.shape
     hd = d // H
     logits, xf, caches, xfh, invf = forward(P, ids, T, d, L, H, F, want_cache=True)
@@ -146,11 +146,25 @@ def loss_and_grad(P, ids, targets, T, d, L, H, F, *, teacher_probs=None, kd_weig
     dlogits *= weights[:,None]
     dlogits = dlogits.reshape(B, Tn, V)
 
+    if not np.isfinite(language_weight) or language_weight < 0:
+        raise ValueError("invalid language weight")
+    if language_weight != 1.0:
+        loss *= language_weight
+        dlogits *= language_weight
+    hidden_d = None
+    if hidden_objective is not None:
+        aux, hidden_d = hidden_objective(xf)
+        hidden_d = np.asarray(hidden_d, np.float32)
+        if not np.isfinite(aux) or hidden_d.shape != xf.shape or not np.isfinite(hidden_d).all():
+            raise ValueError("invalid hidden objective")
+        loss += float(aux)
     grads = {k: np.zeros_like(v) for k, v in P.items()}
     # final ln backward
     # logits = xf @ wte.T ; xf (B,T,d)
     grads["wte"] += (xf.reshape(-1, d).T @ dlogits.reshape(-1, V)).T  # (V,d)
     dh = dlogits @ P["wte"]  # (B,T,d)
+    if hidden_d is not None:
+        dh += hidden_d  # training-only derivative at final representation
     # lnf backward
     # y = g*xhat + b ; xhat = (x-mean)*inv
     g = P["lnfg"]

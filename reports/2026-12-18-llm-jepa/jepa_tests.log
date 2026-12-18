@@ -1,0 +1,9 @@
+test_causal_padding_invariant (__main__.Tests.test_causal_padding_invariant) ... ok
+test_fixture_partition (__main__.Tests.test_fixture_partition) ... ok
+test_hidden_objective_invalid (__main__.Tests.test_hidden_objective_invalid) ... ok
+test_tied_gradient (__main__.Tests.test_tied_gradient) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "task_id": "p4-llm-jepa",
+  "scope_id": "p4-llm-jepa-v1",
+  "base_commit": "c4b09c865519d705756aebb3e18c513774a5a000",
+  "requirements": [
+    {
+      "id": "R1",
+      "status": "PASS",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "Sources primaires et base validée."
+    },
+    {
+      "id": "R2",
+      "status": "PASS",
+      "evidence_ids": [
+        "E3",
+        "E1"
+      ],
+      "note": "Gradient symétrique, pas de modification du forward."
+    },
+    {
+      "id": "R3",
+      "status": "PASS",
+      "evidence_ids": [
+        "E6",
+        "E7"
+      ],
+      "note": "Deux graines, refus des deux bras."
+    },
+    {
+      "id": "R4",
+      "status": "PASS",
+      "evidence_ids": [
+        "E2"
+      ],
+      "note": "Garde corrigée par hyperparamètres plus prudents; aucune supériorité JEPA robuste."
+    },
+    {
+      "id": "R5",
+      "status": "PASS",
+      "evidence_ids": [
+        "E5",
+        "E4",
+        "E3"
+      ],
+      "note": "Tests hôte et fichiers d’inférence inchangés."
+    },
+    {
+      "id": "R6",
+      "status": "OPEN",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "Publication à confirmer dans reçu séparé."
+    },
+    {
+      "id": "R7",
+      "status": "OPEN",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "Matériel, corpus indépendant, SOUP externe et encodeur autonome non validés."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Le terme latent améliore le cosinus observé; il ne domine pas CE+KD sur l’ancre ni sur la NLL réponse.",
+      "status": "OBSERVED",
+      "evidence_ids": [
+        "E6",
+        "E7",
+        "E2"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Gains matériels et généralisation externe.",
+      "status": "UNVERIFIED",
+      "evidence_ids": [],
+      "note": "Hôte et fixtures seulement."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "path": "README.md",
+      "sha256": "393884a7dd58dab616375ed5e6c737247c4edb7a141845d13e8220b6c9d137ab"
+    },
+    {
+      "id": "E2",
+      "path": "corrective_seed42.json",
+      "sha256": "d68e0fe0df12c0f92d3115d61e3341f0012c222c8f0cdf65c95241198069f099"
+    },
+    {
+      "id": "E3",
+      "path": "jepa_tests.log",
+      "sha256": "200d592dc8fa32473ec8f4c2c4b848720147bc1e795827ed3b4c009fa42a41f3"
+    },
+    {
+      "id": "E4",
+      "path": "precision_tests.log",
+      "sha256": "25c090ec9b1ca1fca87c5ade020c312ce4f1c5ab871f25a20f924319c2cb5307"
+    },
+    {
+      "id": "E5",
+      "path": "regression.log",
+      "sha256": "bfd52e8b04e7c9f3e60331edc8f96408c0658a8b3b191bc57367c37c074ba6e8"
+    },
+    {
+      "id": "E6",
+      "path": "seed42.json",
+      "sha256": "414be73c71eab26c3c01b86372f5471c624bb1d372be0dbe34854c2458ac631c"
+    },
+    {
+      "id": "E7",
+      "path": "seed43.json",
+      "sha256": "20aa233d5fc981741d94f21cc1f25ac62d4c4457fdb6589eaa9aa2ea4d9ac8a0"
+    }
+  ]
+}
