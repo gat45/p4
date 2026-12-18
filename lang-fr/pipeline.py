@@ -58,7 +58,8 @@ def step_train_transformer(args):
     fp_te = tr.bits_per_token(P, test_chunks[:, :-1], test_chunks[:, 1:], T, args.d, args.layers, args.heads, args.ff)
     acc_te = tr.accuracy(P, test_chunks[:, :-1], test_chunks[:, 1:], T, args.d, args.layers, args.heads, args.ff)
     print(f"Transformer: bpt={fp_te:.5f} acc={acc_te:.4f} params={sum(v.size for v in P.values())}")
-    tr.save_npz(P, tok, Path("artifacts/transformer.npz"), T, args.d, args.layers, args.heads, args.ff)
+    # Ne pas ecraser artifacts/transformer.npz (modele de reference, vocab 1024).
+    tr.save_npz(P, tok, Path("artifacts/transformer_pipeline_stage1.npz"), T, args.d, args.layers, args.heads, args.ff)
     return P, tok, {"T": T, "d": args.d, "L": args.layers, "H": args.heads, "F": args.ff, "V": V}, fp_te, acc_te
 
 
