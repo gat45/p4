@@ -1,5 +1,17 @@
 # p4
 
+## Recovery TFT R2.9 · Meck 0.9.2 Wi-Fi
+
+[Sources, diagnostic et binaires](firmware/p4-recovery/artifacts/R2.9-live/README.md)
+pour la table existante du P4. R2.8 a bien repris la main après le plantage
+de Meck et après un reset matériel. R2.9 est compilé et testé sur simulateur
+pour le menu. Le démarrage de Meck corrigé reste à valider sur la carte.
+
+<p align="center">
+  <img src="firmware/p4-recovery/sim/recovery-r29.png" width="270" alt="Menu Recovery R2.9 sur TFT avec Meck 0.9.2 sélectionné">
+  <br><em>Capture LVGL du simulateur avec le binaire TFT Wi-Fi et une microSD virtuelle.</em>
+</p>
+
 📊 **Meck-P4 Repository: Complete Analysis**
 
 Based on the comprehensive cross-referenced data and your request, here's what I've discovered about pelgraine/Meck-P4 that wasn't captured in the previous analysis:

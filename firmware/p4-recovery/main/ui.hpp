@@ -99,7 +99,7 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_font(eyebrow,&lv_font_montserrat_16,0);
   lv_obj_set_style_text_color(eyebrow,lv_color_hex(0x65D9CC),0);
   lv_obj_t *title = lv_label_create(scr);
-  lv_label_set_text(title, "Recovery   R2.5");
+  lv_label_set_text(title, "Recovery   R2.9");
   lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
   lv_obj_set_style_text_color(title, lv_color_hex(0xE8EDF2), 0);
 
@@ -116,7 +116,7 @@ void BuildUi(lv_display_t *display) {
   });
   scan_btn=Button(scr,"Ouvrir / relire la microSD",0x23599A,LV_EVENT_CLICKED,ScanCard);
   g_file_list = lv_list_create(scr);
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) || defined(P4_PREVIEW_LIVE)
   lv_obj_set_size(g_file_list, lv_pct(100), 298);
 #else
   lv_obj_set_size(g_file_list, lv_pct(100), 392);
@@ -135,7 +135,7 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_align(g_selected_label,LV_TEXT_ALIGN_CENTER,0);
   install_btn=Button(scr,"Maintenir pour installer / restaurer",0x904119,
                      LV_EVENT_LONG_PRESSED,[](lv_event_t *){StartInstall();});
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) || defined(P4_PREVIEW_LIVE)
   Button(scr,"Maintenir pour migrer les donnees Meck",0x315773,
          LV_EVENT_LONG_PRESSED,RequestMigration);
 #endif
@@ -151,7 +151,11 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_color(g_progress_label, lv_color_hex(0x8FD18C), 0);
 
   auto *foot=lv_label_create(scr);
+#if defined(P4_LIVE_TABLE) || defined(P4_PREVIEW_LIVE)
+  lv_label_set_text(foot,"1 emplacement   /   7,875 Mio");
+#else
   lv_label_set_text(foot,"1 emplacement   /   13,5 Mio");
+#endif
   lv_obj_set_style_text_color(foot,lv_color_hex(0x94A9BC),0);
   lv_obj_set_style_text_font(foot,&lv_font_montserrat_16,0);
   RefreshApp();
