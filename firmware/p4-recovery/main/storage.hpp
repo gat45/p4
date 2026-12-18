@@ -86,7 +86,11 @@ const esp_partition_t *Active() {
 // Only the reference build identities are candidates. Compare the digest
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
+#ifdef P4_LIVE_TABLE
+    {7965984, "c39d291bdae6858414fe75e0da67f9e541034d209d9731a5024a448641264a7f"}, // Meck 0.9.2 TFT ESP-AT, mesh_nvs 0xf60000
+#else
     {7965984, "3dbead56a8c9e48b2fee6272823eca6cca05070a45ac254f052c228175790b9f"}, // Meck TFT WDT, isolated mesh_nvs
+#endif
     {7965728, "eeb792ac151d46bd9405772c6c5d835758b5a4cd1394e7d6ab7bd58f02febc8b"}, // Meck TFT WDT, early P4 DFS guard
     {7965552, "a27b38c769eeb74938825ec63fd6008764c9a19947b65c747a2b752e197e931b"}, // Meck 0.9.2 TFT WiFi + progress watchdog
     {7965664, "d337fda6010fdb75833f948f4ed27d4e6051d2b09cda1e3ae463587e1a3c310f"},
