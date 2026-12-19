@@ -1,0 +1,16 @@
+PASS linked Meck ELF uses __wrap_nvs_flash_init, __wrap_nvs_open, nvs_flash_init_partition, nvs_open_from_partition
+PASS 4097 CMD53 lengths: aligned storage, exact payload and counters
+PASS rx213
+PASS 154 combined and split streams
+PASS async join, wrap, 64 RX/TX, no credit, timeout, disconnect, send failures
+PASS async213
+PASS 100 failed probes, fallback, PM/clock/DMA cleanup, shared slot guard
+PASS slot212_host
+PASS F1/IOR, bounded fallback, verified blocks, read-only BQ, invalid samples
+PASS at212_host
+PASS 10 R2.14 probes: early/late IOR, IOE-only, same-rate retry, fallback, bad AT, clock mismatch, cleanup
+PASS probe214
+PASS: 100 replacements, 111 mock erases, 106 boot selections
+PASS: unknown data, torn marker, journal bounds, wrong restore, existing temporary backup
+PASS: layout guards, empty slot, identical install, wrong app, truncated, modified and rehashed files
+PASS: interrupted OTA, restore, corrupt backup, flash corruption, write boundaries

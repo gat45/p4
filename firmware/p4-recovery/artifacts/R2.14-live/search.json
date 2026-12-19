@@ -1,0 +1,137 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "GH1",
+      "url": "https://github.com/esphome/esp-hosted-firmware/issues/26",
+      "canonical_url": "https://github.com/esphome/esp-hosted-firmware/issues/26",
+      "state": "open",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/esphome/esp-hosted-firmware/issues/26",
+        "https://github.com/esphome/esp-hosted-firmware/issues/26#issuecomment-6021186582"
+      ],
+      "comments_returned": 2
+    },
+    {
+      "evidence_id": "GH2",
+      "url": "https://github.com/schreibfaul1/ESP32-MiniWebRadio/issues/852",
+      "canonical_url": "https://github.com/schreibfaul1/ESP32-MiniWebRadio/issues/852",
+      "state": "closed",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/schreibfaul1/ESP32-MiniWebRadio/issues/852#issuecomment-5159602978",
+        "https://github.com/schreibfaul1/ESP32-MiniWebRadio/issues/852#issuecomment-5191755972",
+        "https://github.com/schreibfaul1/ESP32-MiniWebRadio/issues/852#issuecomment-5228542986"
+      ],
+      "comments_returned": 33
+    },
+    {
+      "evidence_id": "GH3",
+      "url": "https://github.com/esphome/esphome/issues/16574",
+      "canonical_url": "https://github.com/esphome/esphome/issues/16574",
+      "state": "closed",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/esphome/esphome/issues/16574#issuecomment-4534465905",
+        "https://github.com/esphome/esphome/issues/16574#issuecomment-4534578363"
+      ],
+      "comments_returned": 30
+    },
+    {
+      "evidence_id": "GH4",
+      "url": "https://github.com/espressif/esp-at/issues/754",
+      "canonical_url": "https://github.com/espressif/esp-at/issues/754",
+      "state": "closed",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/espressif/esp-at/issues/754"
+      ],
+      "comments_returned": 3
+    },
+    {
+      "evidence_id": "GH5",
+      "url": "https://github.com/espressif/esp-idf/issues/14538",
+      "canonical_url": "https://github.com/espressif/esp-idf/issues/14538",
+      "state": "closed",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [],
+      "comments_returned": 2
+    },
+    {
+      "evidence_id": "GH6",
+      "url": "https://github.com/espressif/esp-hosted-mcu/issues/92",
+      "canonical_url": "https://github.com/espressif/esp-hosted-mcu/issues/92",
+      "state": "closed",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/espressif/esp-hosted-mcu/issues/92",
+        "https://github.com/espressif/esp-hosted-mcu/issues/92#issuecomment-3173995065",
+        "https://github.com/espressif/esp-hosted-mcu/issues/92#issuecomment-3213411205"
+      ],
+      "comments_returned": 13
+    },
+    {
+      "evidence_id": "GH7",
+      "url": "https://github.com/Xinyuan-LilyGO/T-Display-P4/issues/39",
+      "canonical_url": "https://github.com/Xinyuan-LilyGO/T-Display-P4/issues/39",
+      "state": "open",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [],
+      "comments_returned": 4
+    },
+    {
+      "evidence_id": "GH8",
+      "url": "https://github.com/espressif/esp-hosted-mcu/issues/108",
+      "canonical_url": "https://github.com/espressif/esp-hosted-mcu/issues/108",
+      "state": "open",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/espressif/esp-hosted-mcu/issues/108#issuecomment-3410962712",
+        "https://github.com/espressif/esp-hosted-mcu/issues/108#issuecomment-3411628383",
+        "https://github.com/espressif/esp-hosted-mcu/issues/108#issuecomment-3550935334"
+      ],
+      "comments_returned": 20
+    },
+    {
+      "evidence_id": "GH9",
+      "url": "https://github.com/espressif/esp-hosted-mcu/issues/167",
+      "canonical_url": "https://github.com/espressif/esp-hosted-mcu/issues/167",
+      "state": "open",
+      "access": "GitHub connector",
+      "date": "2026-12-19",
+      "matches": [
+        "https://github.com/espressif/esp-hosted-mcu/issues/167",
+        "https://github.com/espressif/esp-hosted-mcu/issues/167#issuecomment-4044092331",
+        "https://github.com/espressif/esp-hosted-mcu/issues/167#issuecomment-4044191162",
+        "https://github.com/espressif/esp-hosted-mcu/issues/167#issuecomment-4044214659",
+        "https://github.com/espressif/esp-hosted-mcu/issues/167#issuecomment-4044313405"
+      ],
+      "comments_returned": 37
+    }
+  ],
+  "engines": [
+    "web.run",
+    "GitHub connector",
+    "GitHub public REST"
+  ],
+  "queries": [
+    "ESP32 P4 C6 SDIO CMD52 0x107 timeout IOR IOE 20MHz ESP hosted github",
+    "\"sdmmc_io_rw_direct (read 0x3)\" \"0x107\"",
+    "repo:pelgraine/Meck-P4 SDIO",
+    "repo:Xinyuan-LilyGO/T-Display-P4 SDIO",
+    "repo:espressif/esp-idf SDIO CMD52 P4",
+    "repo:espressif/esp-hosted-mcu sdio timeout p4",
+    "\"0x107\" \"SDIO\" repo:espressif/esp-at",
+    "\"IOE\" \"IOR\" SDIO repo:espressif/esp-idf"
+  ],
+  "pr_reviewed": "https://github.com/espressif/idf-extra-components/pull/584",
+  "scope": "Focused public issue results, not exhaustive. PR 584 concerns Hosted provisioning, not a fix for Meck ESP-AT."
+}

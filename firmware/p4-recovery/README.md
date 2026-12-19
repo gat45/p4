@@ -1,5 +1,11 @@
 # P4 Recovery TFT
 
+## [R2.14 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.14-live/README.md)
+
+Le P4 vérifie la disponibilité SDIO avant l'activation et peut réessayer
+à 20 MHz avant le repli à 400 kHz. Tests sur ordinateur réussis.
+La validation sur carte reste à faire.
+
 ## [R2.13 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.13-live/README.md)
 
 Connexion Wi-Fi asynchrone, files circulaires et correction des lectures SDIO.

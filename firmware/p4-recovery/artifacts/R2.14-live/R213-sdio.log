@@ -1,0 +1,32 @@
+16.62 R2.13 sdio internal=204211 dma=165935 largest=86016 min=132876 psram=22735292
+17.75 R2.13 SDIO enumerate width=4 IDSTS=0x00000000
+17.78 R2.13 SDIO requested_khz=20000 actual_khz=20000 width=4 funcs=2
+17.78 R2.13 SDIO pre IOE=00 IOR=00
+17.78 R2.13 SDIO IOE echo=02
+17.8 E (6047) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+17.8 R2.13 SDIO CMD52 read failed reg=0x3
+17.81 R2.13 SDIO done=0 IDSTS=0x00000000
+17.81 R2.13 SDIO enumerate width=1 IDSTS=0x00000000
+17.83 R2.13 SDIO requested_khz=400 actual_khz=400 width=1 funcs=2
+17.83 R2.13 SDIO pre IOE=00 IOR=02
+17.83 R2.13 SDIO IOE echo=02
+17.85 R2.13 SDIO F1 ready=1 poll=1
+17.87 R2.13 SDIO banner=1 AT_OK=1
+17.87 R2.13 SDIO done=1 IDSTS=0x00000000
+23.24 C6WiFi: R2.13 WiFi server=1 ip_assigned=1
+16.55 R2.13 sdio internal=204211 dma=165935 largest=86016 min=132876 psram=22735292
+17.67 R2.13 SDIO enumerate width=4 IDSTS=0x00000000
+17.71 R2.13 SDIO requested_khz=20000 actual_khz=20000 width=4 funcs=2
+17.71 R2.13 SDIO pre IOE=00 IOR=00
+17.71 R2.13 SDIO IOE echo=02
+17.72 E (6052) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+17.73 R2.13 SDIO CMD52 read failed reg=0x3
+17.73 R2.13 SDIO done=0 IDSTS=0x00000000
+17.73 R2.13 SDIO enumerate width=1 IDSTS=0x00000000
+17.75 R2.13 SDIO requested_khz=400 actual_khz=400 width=1 funcs=2
+17.75 R2.13 SDIO pre IOE=00 IOR=02
+17.76 R2.13 SDIO IOE echo=02
+17.77 R2.13 SDIO F1 ready=1 poll=1
+17.79 R2.13 SDIO banner=1 AT_OK=1
+17.79 R2.13 SDIO done=1 IDSTS=0x00000000
+27.66 C6WiFi: R2.13 WiFi server=1 ip_assigned=1

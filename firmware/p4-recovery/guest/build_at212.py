@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, re, subprocess as sp, sys, hashlib
 here=Path(__file__).resolve().parent
-if sys.argv[4:] not in ([], ['--stream-test'], ['--r213']):
+if sys.argv[4:] not in ([], ['--stream-test'], ['--r213'], ['--r214']):
     raise ValueError('unexpected build option')
 src,build,out=map(lambda x:Path(x).resolve(),sys.argv[1:4])
 def once(s,a,b):
@@ -10,7 +10,8 @@ def once(s,a,b):
     return s.replace(a,b)
 sp.run([sys.executable,here/'meck.py',src,out],check=True)
 (out/'r212.hpp').write_bytes((here/'r212.hpp').read_bytes())
-r213 = '--r213' in sys.argv[4:]
+r214 = '--r214' in sys.argv[4:]
+r213 = r214 or '--r213' in sys.argv[4:]
 if r213:
     import async213
     h=src/'components/meshcore/SerialC6WiFiInterface.h'
@@ -18,6 +19,13 @@ if r213:
     path=out/'r212.hpp'
     text=path.read_text().replace('R2.12','R2.13')
     text=once(text,'    for (unsigned poll=0;', '    // Allow F1 to settle after IOE before the first CMD52 read.\n    if (!(ioe & 2)) wait(10);\n    for (unsigned poll=0;')
+    if r214:
+        (out/'probe214.hpp').write_bytes((here/'probe214.hpp').read_bytes())
+        text='#include "probe214.hpp"\n'+text.replace('R2.13','R2.14')
+        text=once(text,'    if (!(ioe & 2)) {','''    if (!r214::settle(read,wait,ioe,ior)) return false;
+    if (!(ioe & 2)) {''')
+        text=once(text,'        if (bus.read(0,reg,&value))', '''        value=0; // IDF also copies this byte into the CMD52 read argument.
+        if (bus.read(0,reg,&value))''')
     path.write_text(text)
 commands=json.loads((build/'compile_commands.json').read_text())
 def compile_one(name,s):
@@ -27,6 +35,22 @@ def compile_one(name,s):
         if name=='esp_at.cpp': s=async213.driver(s)
         if name=='meck_app.cpp': s=async213.app(s)
         if name=='SerialC6WiFiInterface.cpp': s=async213.wifi(s)
+    if r214:
+        s=s.replace('R2.13','R2.14')
+        if name=='esp_at.cpp':
+            s=once(s,'r212::link([this](unsigned pass){','r214::probe([this](bool pass){')
+            s=once(s,'if (!init_esp_at()) return false;', 'return init_esp_at();\n        }, [this](){')
+            s=once(s,'return answered;\n        });','return answered;\n        }, [this](unsigned ms){delay_ms(ms);});')
+        if name=='hardware_sdio.cpp':
+            s=once(s,'    _freq_hz=freq_hz;', '''    if (at_card->real_freq_khz!=freq_hz || at_card->log_bus_width!=(narrow?0:2)) {
+        printf("R2.14 SDIO unexpected actual_khz=%d log_width=%u\\n",
+               (int)at_card->real_freq_khz,(unsigned)at_card->log_bus_width);
+        return false;
+    }
+    _freq_hz=freq_hz;''')
+            a=s.index('// Inserted inside Cpp_Bus_Driver')
+            b=s.index('    bool Hardware_Sdio::wait_interrupt(',a)
+            (out/'slot214.inc').write_text(s[a:b],encoding='utf8')
     p=out/name
     p.write_text(s,encoding='utf8')
     obj=p.with_suffix('.obj')

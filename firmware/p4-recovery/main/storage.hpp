@@ -87,6 +87,7 @@ const esp_partition_t *Active() {
 // embedded by esptool (not the hash of the complete file) before any erase.
   static const struct { size_t bytes; const char *hex; } catalog[] = {
 #if defined(P4_LIVE_TABLE) || defined(P4_PREVIEW_LIVE)
+    {7837360, "781423836fe603dd8ee6342b2fd81109838da02e5726becbd3bf9ad22313980a"}, // R2.14 SDIO readiness and same-rate re-probe
     {7836624, "e9f3a8cc446283a7320afe1cbd127935b78daa8996a3b9725ccedc77b5f0cad8"}, // R2.13 asynchronous WiFi
     {7836752, "1181607094516c0400ba9e09dbb3d3407e77b81d0a8a56c85c507df08e71f0c7"}, // R2.12 SDIO and gauge
     {7840240, "4f601740fd21a0235da2773d75eb16d965ff7c58efbbe990deec5625d6b2f175"}, // R2.11 SDIO probe
