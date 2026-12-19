@@ -1,4 +1,4 @@
-idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" "orbe_bpe.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log esp_timer picotts esp_driver_i2s esp_driver_i2c)
+idf_component_register(SRCS "main.c" "lang_model.c" "agent_tools.c" "ngram_lookup.c" "ngram_safe.c" "transformer_step.c" "orbe_text.c" "orbe_bpe.c" INCLUDE_DIRS "." ".." REQUIRES esp_hw_support heap freertos log esp_timer picotts esp_driver_i2s esp_driver_i2c esp_driver_uart)
 # Off by default. Compile only the read-only tool registry diagnostic.
 if(ORBE_AGENT_TOOLS)
     target_compile_definitions(${COMPONENT_LIB} PRIVATE ORBE_AGENT_TOOLS=1)

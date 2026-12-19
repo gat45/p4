@@ -1,0 +1,5 @@
+orbe-board: attached
+orbe-board: i2s tx format 16000 Hz 2ch 16bit
+orbe-board: es8311 writes=45 acks=0 xu00=80 x31=00 x32=c0
+orbe-board: xl9535 writes=2 out0=fe 5v=1
+orbe-board: wav=/mnt/e/P4-1217/emu-P4/orbe_cosim_final.wav format=(16000, 2, 16) bytes=1627200 frames=406800 ms=25425 peak=16391 nonzero=371262

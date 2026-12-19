@@ -6,7 +6,8 @@ Cible ESP32-P4, PSRAM et flash. Le code est un runtime Transformer causal, pas u
 - Garde de ressources avant chaque token, reset en cas d'interruption, entrées et capacité contrôlées. La garde ne réserve pas de temps CPU et ne garantit pas les échéances audio.
 - API int IDs; `orbe_text.c` décode les IDs en UTF-8 avec la table BPE 1024 (`orbe_tokens.h`). `orbe_bpe.c` encode le texte UTF-8 dans l'autre sens (mêmes fusions que `lang-fr/bpe.py`, table `orbe_bpe_merges.h` générée par `gen_bpe_header.py`). Diagnostic firmware : `bpe encode: ok` pour "Le petit chat" → [527,374,795]. Test hôte : `tests/test_orbe_bpe.py`. Aucun SNN/radio/outil branché dans cette démo.
 - **TTS français optionnel** : `-DORBE_TTS=1` ajoute `orbe_tts.c` et le composant local `components/picotts` (PicoTTS fr-FR, Apache-2.0). Le diagnostic décode le prompt + les 16 tokens, synthétise une fois en PCM 16 kHz et vérifie le signal sans haut-parleur (pas d'I2S). Ressources 1 215 172 o en flash, 1,1 Mo de tas PSRAM. Preuve émulateur : `reports/2026-12-18-p4-tts/` (70 144 échantillons = 4,384 s de PCM, pas une mesure silicium). Test hôte : `tests/test_orbe_text.py`. SNN/MoE/PLE/JEPA restent hors firmware ; l'Engram P4 est optionnel (`-DORBE_ENGRAM=1`).
-- **Sortie haut-parleur optionnelle** : `-DORBE_TTS_I2S=1` (avec `-DORBE_TTS=1`) ajoute `orbe_audio_out.c` : I2S maître 16 kHz stéréo 16 bits + codec ES8311 (esclave, MCLK 256×) + alim 5 V via XL9535, broches LilyGO T-Display P4 (MCLK 13, BCLK 12, WS 9, DOUT 10, I2C 20/21, XL9535 7/8). Séquence de registres ES8311 reprise de `espressif/esp_codec_dev` (Apache-2.0). **Compilé seulement** : `lang_p4.bin` 2 064 560 o (0x1f80b0), pas testé sur carte. Dans l'émulateur, XL9535/ES8311 absents = avertissement et PCM toujours compté (`i2s out: off`).
+- **Sortie haut-parleur optionnelle** : `-DORBE_TTS_I2S=1` (avec `-DORBE_TTS=1`) ajoute `orbe_audio_out.c` : I2S maître 16 kHz stéréo 16 bits + codec ES8311 (esclave, MCLK 256×) + alim 5 V via XL9535, broches LilyGO T-Display P4 (MCLK 13, BCLK 12, WS 9, DOUT 10, I2C 20/21, XL9535 7/8). Séquence de registres ES8311 reprise de `espressif/esp_codec_dev` (Apache-2.0). Testé dans ESP-EMU contre la carte co-simulée `emu/cosim_orbe_board.py` (XL9535/ES8311/I2S WAV) : `XL9535 power enabled`, `ES8311 ready: 16000 Hz`, `i2s out: on rejected=0`, WAV 25 s. Repli sans codec : avertissements, `i2s out: off`, PicoTTS continue. Pas testé sur carte réelle.
+- **Console UART optionnelle** : l'ESP32-P4 démarre par un tour auto « Le petit chat » puis écoute l'UART 115200 (`prompt>`). Commandes : `<texte>` (prompt libre, conversation conservée dans 64 tokens avec reset automatique si plein), `/reset`, `/sample <temp> <topk> <texte>`, `/mingru <texte>` (minGRU int8 + TTS), `/tools`, `/help`. Le TTS découpe et synthétise phrase par phrase pendant la génération. Détails et journaux : `reports/2026-12-18-emu-features/`.
 - Q8 par défaut. Ternaire (2 bits stockés, 3 valeurs), INT3 et INT4 sélectionnables via en-têtes générés.
 - **Test emule** (ESP-EMU 1.6.0, ROM P4 v1.0) : boot OK, 32 Mo PSRAM, outils
   executes (`fit131072=1`), generation 16 tokens (env. 29 ms/token en temps
@@ -49,7 +50,17 @@ idf.py -B build/emu_tts_i2s -D SDKCONFIG=build/emu_tts_i2s/sdkconfig \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.emu" \
   -D ORBE_AGENT_TOOLS=1 -D ORBE_TTS=1 -D ORBE_TTS_I2S=1 \
   -D ORBE_MINGRU=1 -D ORBE_ENGRAM=1 build
+# Carte co-simulée ESP-EMU (XL9535 + ES8311 + I2S WAV) : voir emu/cosim_orbe_board.py
+#   bash emu/run_emu_cosim.sh <firmware.virtual> <prefixe_sortie>
 ```
 Le build IDF et la mesure d'énergie/débit P4 nécessitent la cible; ne pas assimiler aux tests hôte.
+## Compatibilité Recovery (P4)
+- Orbe est accepté comme firmware invité par le Recovery P4 après ajout de son image au catalogue (`firmware/p4-recovery/main/storage.hpp`).
+- Image de référence : `dist/orbe_voice_p4_2026-12-18/lang_p4.bin`, 2 853 568 octets, digest `7dd860568b92a68cf93714113dbcfe5ef76602ea5b52e9b6246c48bf3cc9d0ca`.
+- Build pour Recovery : utiliser `partitions-recovery.csv` (table live) au lieu de `partitions.csv` :
+  `idf.py -B build/orbe_recovery -D SDKCONFIG=build/orbe_recovery/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.emu" -D PARTITION_TABLE_CSV_PATH=partitions-recovery.csv -D ORBE_AGENT_TOOLS=1 -D ORBE_TTS=1 -D ORBE_TTS_I2S=1 -D ORBE_MINGRU=1 -D ORBE_ENGRAM=1 build`
+  (l'application est installée par le Recovery dans `meshtastic` à `0x780000`).
+- Le binaire Orbe ne doit pas être flashé à `0x0` ni écraser `factory` (Recovery).
+
 ## Reproduire sur hôte
 Depuis lang-fr, exécuter `python quant_transformer.py --out /tmp/quant_p4` (NumPy et cc). Le banc reconstruit le BPE sur le corpus vérifié, teste le split de 100 récits et vérifie la parité C/Python de quatre variantes. Voir reports/2026-12-18/README.md. Les poids FP32 d'origine ne sont pas inclus; la requantification part du Q8. Le tokenizer original n'est pas archivé, la reconstruction est contrôlée par le prompt et le résultat Q8 de référence.

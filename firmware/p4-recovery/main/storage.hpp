@@ -88,6 +88,7 @@ const esp_partition_t *Active() {
   static const struct { size_t bytes; const char *hex; } catalog[] = {
 #ifdef P4_LIVE_TABLE
     {7965984, "c39d291bdae6858414fe75e0da67f9e541034d209d9731a5024a448641264a7f"}, // Meck 0.9.2 TFT ESP-AT, mesh_nvs 0xf60000
+    {2853568, "7dd860568b92a68cf93714113dbcfe5ef76602ea5b52e9b6246c48bf3cc9d0ca"}, // Orbe voice P4 (TTS/I2S/minGRU/Engram) dist 2026-12-18
 #else
     {7965984, "3dbead56a8c9e48b2fee6272823eca6cca05070a45ac254f052c228175790b9f"}, // Meck TFT WDT, isolated mesh_nvs
 #endif

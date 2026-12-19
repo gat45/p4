@@ -1,0 +1,5 @@
+orbe-board: attached
+orbe-board: i2s tx format 16000 Hz 2ch 16bit
+orbe-board: es8311 writes=0 acks=0 xu00=00 x31=00 x32=00
+orbe-board: xl9535 writes=0 out0=ff 5v=1
+orbe-board: wav=/mnt/e/P4-1217/emu-P4/orbe_absent.wav format=(16000, 2, 16) bytes=0 frames=0 ms=0 peak=0 nonzero=0

@@ -96,14 +96,21 @@ Aucun avertissement sur nos fichiers (seuls deux avertissements Kconfig
   (séquence avec Engram ci-dessus), puis génération suivante identique.
   Aucune ligne `E (`.
 
-### 4.2 Build `emu_tts_i2s` (TTS + I2S + minGRU + Engram)
+### 4.2 Build `emu_tts_i2s` (TTS + I2S + minGRU + Engram + console UART)
 
 - Options : `ORBE_AGENT_TOOLS=1 ORBE_TTS=1 ORBE_TTS_I2S=1 ORBE_MINGRU=1
   ORBE_ENGRAM=1`. Journal : [build_emu_tts_i2s.log](build_emu_tts_i2s.log).
-- `lang_p4.bin` : **2 816 064 octets** (0x2af840), 73 % de la partition app de
-  10 Mo libre. Image virtuelle : `/e/P4-1217/emu-P4/orbe_i2s_engram_mingru_1218b.virtual`,
-  SHA-256 `87c4f8cce72a8faf7336caa9c47f26ef2001b98588fa7b08984c484a586718d6`.
-- Essai ESP-EMU 1.6.0, journal complet :
+- `lang_p4.bin` : **2 853 568 octets** (0x2b8ac0), 73 % de la partition app de
+  10 Mo libre. Image virtuelle : `/e/P4-1217/emu-P4/orbe_features_1218d.virtual`,
+  SHA-256 `f63789ddd765bf174482af8435589a684f98a1159d62eefcd8002a02a3c7aacc`.
+- Essai ESP-EMU 1.6.0 avec carte co-simulée XL9535 + ES8311 + I2S : détail et
+  journaux dans `reports/2026-12-18-emu-features/`. Console UART : prompt
+  libre, multi-tours (contexte 64), `/sample`, `/mingru`, `/tools`, `/help`,
+  `/reset` ; phrases découpées et synthétisées pendant la génération.
+  Co-sim : `XL9535 power enabled (5V on)`, `ES8311 ready: 16000 Hz, 16 bits,
+  stereo, i2c=0x18`, 9× `i2s out: on rejected=0`, WAV 25,4 s (pic 16 391).
+  Repli sans codec : avertissements XL9535/ES8311, PicoTTS OK, `i2s out: off`.
+- Essai antérieur sans co-sim (codec absent de l'émulateur) :
   [emu_tts_i2s_engram_mingru.log](emu_tts_i2s_engram_mingru.log) :
   - `bpe encode: ok`
   - `engram: d=96 vocab=1024`
@@ -150,7 +157,8 @@ temps ESP-EMU, pas une mesure sur silicium P4.
   LayerNorm finale (pas dans l'attention ni dans les FFN internes). Le gain
   de qualité est mesuré sur le corpus de test en bits/token hôte, pas sur
   carte.
-- `emu_tts_i2s` : chemin codec présent (XL9535/ES8311) toujours non exécuté
-  (matériel absent de l'émulateur).
+- `emu_tts_i2s` : chemin codec XL9535/ES8311 et I2S exécuté seulement contre
+  la carte co-simulée ESP-EMU ; toujours pas d'audio ni de registres sur
+  silicium réel.
 - Encodeur BPE : classement Unicode simplifié hors lettres latines/ponctuation
   courante ; validé sur le corpus français présent et 30 textes de test.
