@@ -99,7 +99,7 @@ void BuildUi(lv_display_t *display) {
   lv_obj_set_style_text_font(eyebrow,&lv_font_montserrat_16,0);
   lv_obj_set_style_text_color(eyebrow,lv_color_hex(0x65D9CC),0);
   lv_obj_t *title = lv_label_create(scr);
-  lv_label_set_text(title, "Recovery   R2.11");
+  lv_label_set_text(title, "Recovery   R2.12");
   lv_obj_set_style_text_font(title, &lv_font_montserrat_28, 0);
   lv_obj_set_style_text_color(title, lv_color_hex(0xE8EDF2), 0);
 

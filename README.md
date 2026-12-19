@@ -1,5 +1,10 @@
 # p4
 
+## [R2.12 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.12-live/README.md)
+
+Le pilote SDIO teste la liaison AT avant d'activer le Wi-Fi. Le BQ27220
+conserve ses paramètres au démarrage. Tests sur PC réussis, validation sur carte en attente.
+
 ## [R2.11 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.11-live/README.md)
 
 Reprise SDIO sur erreur 0x107, horloge de 400 kHz. Tests sur PC uniquement.
