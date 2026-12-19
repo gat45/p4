@@ -2,15 +2,31 @@
 from pathlib import Path
 import json, re, subprocess as sp, sys, hashlib
 here=Path(__file__).resolve().parent
-src,build,out=map(lambda x:Path(x).resolve(),sys.argv[1:])
+if sys.argv[4:] not in ([], ['--stream-test'], ['--r213']):
+    raise ValueError('unexpected build option')
+src,build,out=map(lambda x:Path(x).resolve(),sys.argv[1:4])
 def once(s,a,b):
     if s.count(a)!=1: raise ValueError(a)
     return s.replace(a,b)
 sp.run([sys.executable,here/'meck.py',src,out],check=True)
 (out/'r212.hpp').write_bytes((here/'r212.hpp').read_bytes())
+r213 = '--r213' in sys.argv[4:]
+if r213:
+    import async213
+    h=src/'components/meshcore/SerialC6WiFiInterface.h'
+    (out/h.name).write_text(async213.header(h.read_text(encoding='utf8')),encoding='utf8')
+    path=out/'r212.hpp'
+    text=path.read_text().replace('R2.12','R2.13')
+    text=once(text,'    for (unsigned poll=0;', '    // Allow F1 to settle after IOE before the first CMD52 read.\n    if (!(ioe & 2)) wait(10);\n    for (unsigned poll=0;')
+    path.write_text(text)
 commands=json.loads((build/'compile_commands.json').read_text())
 def compile_one(name,s):
     item,=[c for c in commands if Path(c['file']).name==name]
+    if r213:
+        s=s.replace('R2.12','R2.13')
+        if name=='esp_at.cpp': s=async213.driver(s)
+        if name=='meck_app.cpp': s=async213.app(s)
+        if name=='SerialC6WiFiInterface.cpp': s=async213.wifi(s)
     p=out/name
     p.write_text(s,encoding='utf8')
     obj=p.with_suffix('.obj')
@@ -102,6 +118,9 @@ s=once(s,'C6WIFI_LOG("AT timeout: %s", cmd);','C6WIFI_LOG("AT timeout");')
 s=once(s,'if (_at->send_packet(buf, n) == false)', 'if (n < 0 || (size_t)n >= sizeof(buf)) return false;\n    if (_at->send_packet(buf, n) == false)')
 s=once(s,'C6WIFI_LOG(">> %s", cmd);','C6WIFI_LOG("AT sent");')
 s=once(s,'C6WIFI_LOG("[C6] %s", line);','C6WIFI_LOG("unparsed response");')
+if '--stream-test' in sys.argv[4:]:
+    from wifi_stream import optimize
+    s=optimize(s)
 objects+=compile_one('SerialC6WiFiInterface.cpp',s)
 
 bus=src/'components/cpp_bus_driver/src'

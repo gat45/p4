@@ -1,5 +1,10 @@
 # P4 Recovery TFT
 
+## [R2.13 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.13-live/README.md)
+
+Connexion Wi-Fi asynchrone, files circulaires et correction des lectures SDIO.
+Images testées sur ordinateur. Validation physique en attente.
+
 ## [R2.12 TFT et Meck 0.9.2 Wi-Fi](artifacts/R2.12-live/README.md)
 
 Le pilote SDIO teste la liaison AT avant d'activer le Wi-Fi. Le BQ27220
