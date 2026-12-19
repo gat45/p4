@@ -1,0 +1,9 @@
+ELF SHA256 (matches Meck app descriptor): 3e863bd544ac6740f4f5b470e8532405436137a4df82b03b9f5a5d0dfe6d3e60
+Selected PC candidates from r29-repro.log, symbolized with riscv32-esp-elf-addr2line -pfiaC
+0x4ff0371d: lock_init_generic at esp-idf/components/newlib/src/locks.c:77
+0x4814b0fa: __sfp at ??:?
+0x4814b23a: _fopen_r at ??:?
+0x480a7256: voice_inbox_load() at components/meshcore/MeckUI.cpp:13500
+0x480a7b54: meck_ui_build_screens() at components/meshcore/MeckUI.cpp:22764
+0x480b11ce: meck_ui_init at components/meshcore/MeckUI.cpp:22943
+0x48003190: app_main at generated/main.cpp:6643

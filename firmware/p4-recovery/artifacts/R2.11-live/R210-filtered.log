@@ -1,0 +1,16 @@
+ 14.88 R2.10 SDIO requested_khz=10000 actual_khz=10000
+ 14.90 E (6039) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 14.92 E (6059) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 14.94 E (6079) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 14.96 E (6099) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 14.98 E (6119) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 15.00 E (6139) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 15.02 E (6159) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 15.05 E (6179) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 15.05 R2.10 SDIO F1 ready=0 read_errors=8
+ 15.06 esp32c6 init fail
+ 23.96 sx1262 begin success
+ 24.98 MeckUI: home screen loaded
+ 24.99 R2.10 after-home internal=131599 dma=93323 largest=31744 min=59608 psram=15670208
+ 66.64 R2: factory only
+RETURN_OK

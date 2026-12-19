@@ -1,5 +1,38 @@
 # p4
 
+## [R2.13 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.13-live/README.md)
+
+Connexion Wi-Fi asynchrone, files circulaires et correction des lectures SDIO.
+Images testées sur ordinateur. Validation physique en attente.
+
+## [R2.12 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.12-live/README.md)
+
+Le pilote SDIO teste la liaison AT avant d'activer le Wi-Fi. Le BQ27220
+conserve ses paramètres au démarrage. Tests sur PC réussis, validation sur carte en attente.
+
+## [R2.11 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.11-live/README.md)
+
+Reprise SDIO sur erreur 0x107, horloge de 400 kHz. Tests sur PC uniquement.
+Sur carte, R2.10 charge l'accueil sans erreur DMA mais le Wi-Fi reste indisponible.
+
+## [R2.10 TFT et Meck 0.9.2 Wi-Fi](firmware/p4-recovery/artifacts/R2.10-live/README.md)
+
+Compilation et tests sur PC terminés. Validation sur carte en attente.
+Pilote SDIO ESP-AT corrigé, allocations LVGL de Meck en PSRAM et suivi de la RAM DMA.
+
+## Recovery TFT R2.9 · Meck 0.9.2 Wi-Fi
+
+[Sources, diagnostic et binaires](firmware/p4-recovery/artifacts/R2.9-live/README.md)
+pour la table existante du P4. **R2.9 testé sur carte le 18 décembre 2026.**
+Le Recovery a repris la main après deux plantages de Meck et un reset matériel.
+Meck échoue avant l'accueil. Wi-Fi indisponible et échanges LoRa non validés.
+[Mesures, erreurs et journaux des trois essais](firmware/p4-recovery/artifacts/R2.9-live/hardware/README.md).
+
+<p align="center">
+  <img src="firmware/p4-recovery/sim/recovery-r29.png" width="270" alt="Menu Recovery R2.9 sur TFT avec Meck 0.9.2 sélectionné">
+  <br><em>Capture LVGL du simulateur avec le binaire TFT Wi-Fi et une microSD virtuelle.</em>
+</p>
+
 📊 **Meck-P4 Repository: Complete Analysis**
 
 Based on the comprehensive cross-referenced data and your request, here's what I've discovered about pelgraine/Meck-P4 that wasn't captured in the previous analysis:

@@ -90,7 +90,7 @@ void BootLocked(bool screen) {
          (unsigned long)uxTaskGetStackHighWaterMark(nullptr));
   if (granted) esp_restart();
   puts(pending ? "MIG pending - boot refused" : "Boot refused by recovery");
-  if (screen) SetProgress(pending ? "Reprendre la migration Meck" : "Demarrage refuse",-1);
+  if (screen) SetProgress(pending ? "Reprendre sauvegarde ou migration Meck" : "Demarrage refuse",-1);
   installing.store(false);
 }
 void StartBoot() {
@@ -226,7 +226,7 @@ void SerialTask(void *arg) {
         uint8_t digest[32];
         const auto *app=Active();
         esp_app_desc_t desc{};
-        puts("P4 Recovery R2.5 | list | boot | nvs-backup | nvs-migrate");
+        puts("P4 Recovery R2.13 | list | boot | nvs-backup | nvs-migrate");
         if (Inspect(app,meta,digest) && esp_ota_get_partition_description(app,&desc)==ESP_OK)
           printf("%.31s %.31s %lu bytes\n",desc.project_name,desc.version,(unsigned long)meta.image_len);
         else puts("No verified application");
@@ -256,8 +256,8 @@ extern "C" void app_main(void) {
   // Clear a stale selection only if the bootloader actually selected an OTA image.
   const auto *target=esp_ota_get_boot_partition();
   if (!target || (target->subtype!=ESP_PARTITION_SUBTYPE_APP_FACTORY &&
-      esp_ota_set_boot_partition(esp_ota_get_running_partition())!=ESP_OK)) return;
-  xTaskCreate(SerialTask,"serial",24576,nullptr,3,nullptr);
+      esp_ota_set_boot_partition(esp_ota_get_running_partition())!=ESP_OK)) { puts("Recovery OTA selection failed"); return; }
+  if (xTaskCreate(SerialTask,"serial",24576,nullptr,3,nullptr)!=pdPASS) puts("UART task unavailable");
   auto &driver=lilygo_device_driver::TDisplayP4Driver::GetInstance();
   driver.CreateDrivers();
   if (!driver.InitPower() || !driver.InitXl9535() || !PreparePanel() ||
@@ -276,11 +276,11 @@ extern "C" void app_main(void) {
   lv_tick_set_cb([]() -> uint32_t { return (uint32_t)(esp_timer_get_time() / 1000); });
 
   lv_display_t *display = lv_display_create(info.width, info.height);
-  if (!display) return;
+  if (!display) { puts("LVGL display unavailable"); return; }
   lv_display_set_color_format(display, LV_COLOR_FORMAT_RGB565);
 
   size_t buf_size = (size_t)info.width * info.height * sizeof(uint16_t);
-  void *buf = heap_caps_malloc(buf_size, MALLOC_CAP_SPIRAM);
+  void *buf = heap_caps_aligned_alloc(128, buf_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
   if (!buf) { puts("Display memory unavailable"); return; }
   lv_display_set_buffers(display, buf, NULL, buf_size, LV_DISPLAY_RENDER_MODE_PARTIAL);
 
@@ -295,6 +295,7 @@ extern "C" void app_main(void) {
   }
   if (touch_ok) {
     lv_indev_t *indev = lv_indev_create();
+    if (!indev) { puts("LVGL touch allocation failed - serial only"); return; }
     lv_indev_set_type(indev, LV_INDEV_TYPE_POINTER);
     lv_indev_set_user_data(indev, (void *)(intptr_t)is_tft);
     lv_indev_set_read_cb(indev, [](lv_indev_t *indev, lv_indev_data_t *data) {
@@ -323,7 +324,7 @@ extern "C" void app_main(void) {
       .on_vsync = NULL,
   };
   if (esp_lcd_dpi_panel_register_event_callbacks(
-      driver.bus().screen_mipi_bus->device_handle(), &cbs, display)!=ESP_OK) return;
+      driver.bus().screen_mipi_bus->device_handle(), &cbs, display)!=ESP_OK) { puts("DPI callback registration failed"); return; }
 
   _lock_acquire(&g_lvgl_lock);
   BuildUi(display);
@@ -332,5 +333,5 @@ extern "C" void app_main(void) {
   if (is_tft) {
     driver.chip().hi8561_backlight->StartGradientTime(100, 500);
   }
-  xTaskCreate(LvglTask,"lvgl",12288,nullptr,5,nullptr);
+  if (xTaskCreate(LvglTask,"lvgl",12288,nullptr,5,nullptr)!=pdPASS) { puts("LVGL task unavailable"); return; }
 }

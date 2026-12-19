@@ -1,4 +1,6 @@
 #pragma once
+using esp_err_t=int;
+constexpr int ESP_FAIL=-1;
 #include <cstdio>
 #include <cstring>
 #include <cstdint>

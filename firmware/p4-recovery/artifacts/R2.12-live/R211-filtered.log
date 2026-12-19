@@ -1,0 +1,64 @@
+test.log
+ 16.77 R2.11 SDIO requested_khz=400 actual_khz=400
+ 16.79 E (6034) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 16.79 R2.11 SDIO IOR failed round=1
+ 16.90 E (6144) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 16.90 R2.11 SDIO IOE failed round=2
+ 17.01 E (6254) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.01 R2.11 SDIO IOE failed round=3
+ 17.12 E (6364) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.12 R2.11 SDIO IOE failed round=4
+ 17.23 E (6474) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.23 R2.11 SDIO IOE failed round=5
+ 17.34 E (6584) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.34 R2.11 SDIO IOE failed round=6
+ 17.45 E (6694) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.45 R2.11 SDIO IOE failed round=7
+ 17.56 E (6804) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.56 R2.11 SDIO IOE failed round=8
+ 17.67 E (6914) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.67 R2.11 SDIO IOE failed round=9
+ 17.78 E (7024) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.78 R2.11 SDIO IOE failed round=10
+ 17.79 R2.11 SDIO F1 ready=0 exhausted
+ 17.79 esp32c6 init fail
+ 18.49 bq27220 init success
+ 19.86 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 21.22 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 22.58 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 26.80 meck_battery_calibrate: start DC=1000 FCC=1000 (target DC=1000 DE=3700 mWh)
+ 26.91 meck_app_init: WiFi companion OFF (pref)
+ 27.71 R2.11 after-home internal=131599 dma=93323 largest=31744 min=59544 psram=15670072
+RETURN_OK
+testB.log
+ 16.79 R2.11 SDIO requested_khz=400 actual_khz=400
+ 16.82 E (6035) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+ 16.82 R2.11 SDIO IOR failed round=1
+ 16.93 E (6145) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 16.93 R2.11 SDIO IOE failed round=2
+ 17.04 E (6255) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.04 R2.11 SDIO IOE failed round=3
+ 17.15 E (6365) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.15 R2.11 SDIO IOE failed round=4
+ 17.26 E (6475) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.26 R2.11 SDIO IOE failed round=5
+ 17.37 E (6585) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.37 R2.11 SDIO IOE failed round=6
+ 17.48 E (6695) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.48 R2.11 SDIO IOE failed round=7
+ 17.59 E (6805) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.59 R2.11 SDIO IOE failed round=8
+ 17.70 E (6915) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.70 R2.11 SDIO IOE failed round=9
+ 17.81 E (7025) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x2) returned 0x107
+ 17.81 R2.11 SDIO IOE failed round=10
+ 17.81 R2.11 SDIO F1 ready=0 exhausted
+ 17.82 esp32c6 init fail
+ 18.52 bq27220 init success
+ 19.89 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 21.25 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 22.61 [cpp_bus_driver][log chip]->[./components/cpp_bus_driver/src/chip/iic/bq27220xxxx.cpp][85 line]: enter config update mode timeout
+ 26.83 meck_battery_calibrate: start DC=1000 FCC=1000 (target DC=1000 DE=3700 mWh)
+ 26.94 meck_app_init: WiFi companion OFF (pref)
+ 27.74 R2.11 after-home internal=131599 dma=93323 largest=31744 min=59544 psram=15670072
+RETURN_OK

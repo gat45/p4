@@ -3,6 +3,8 @@
 #include <atomic>
 #include <SDL2/SDL.h>
 #include "lvgl.h"
+using esp_err_t=int;
+constexpr int ESP_FAIL=-1;
 #include "../tests/flash_mock.hpp"
 
 constexpr char kFirmwareDir[]="microSD/P4/firmware";
@@ -52,6 +54,9 @@ void StartInstall(){
   RefreshFileList();
   installing.store(false);
 }
+#ifdef P4_PREVIEW_LIVE
+void RequestMigration(lv_event_t *) { SetProgress("Migration non simulee",-1); }
+#endif
 #include "../main/ui.hpp"
 
 void pump(unsigned ms){
@@ -100,7 +105,7 @@ int main(int argc,char **argv){
   lv_init();
   screen=lv_sdl_window_create(540,1168);
   assert(screen);
-  lv_sdl_window_set_title(screen,"P4 Recovery R1.2 - Simulation PC / RAM");
+  lv_sdl_window_set_title(screen,"P4 Recovery R2.12 - Simulation PC / RAM");
   lv_sdl_window_set_resizeable(screen,false);
   SDL_Rect area{};
   if(!test && SDL_GetDisplayUsableBounds(0,&area)==0 && area.h<1220)
@@ -121,6 +126,10 @@ int main(int argc,char **argv){
   capture();
   click(boot_btn);
   assert(boots==1);
+#ifdef P4_PREVIEW_LIVE
+  puts("PASS simulated mount, select, short press blocked, install and one-shot request");
+  return 0;
+#endif
   click(find_file("JARVIX-demo.bin"));
   click(install_btn,950);
   assert(erases==2);

@@ -1,0 +1,43 @@
+   2.6 Boot check ok=1 elapsed_us=2552191 lvgl_cycles=226 stack_free=20604
+   2.6 rst:0xc (SW_CPU_RESET),boot:0x30f (SPI_FAST_FLASH_BOOT)
+   3.7 R2: ticket consumed, guest once
+   4.9 I esp_psram: Found 32MB PSRAM device
+   4.9 I esp_psram: Speed: 200MHz
+   5.9 I (3257) esp_psram: SPI SRAM memory test OK
+   5.9 I (3277) app_init: App version:      0.9.2-tft-at
+   5.9 I (3314) heap_init: At 4FF2A7C0 len 00010800 (66 KiB): RETENT_RAM
+   5.9 I (3319) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+   5.9 I (3325) heap_init: At 4FF62010 len 0001DFF0 (119 KiB): RAM
+   5.9 I (3330) heap_init: At 501080A8 len 00007F58 (31 KiB): RTCRAM
+   6.0 I (3335) heap_init: At 30100578 len 00001A88 (6 KiB): SPM
+   6.0 I (3341) esp_psram: Adding pool of 25216K of PSRAM memory to heap allocator
+   6.0 I (3347) esp_psram: Adding pool of 22K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+   6.0 I (3358) esp_psram: Adding pool of 53K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+   6.0 I (3410) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+   6.0 R2.9 AT-only internal=208203 dma=169927 largest=86016 min=137896 psram=23995012
+   7.5 R2.9 sdio internal=204275 dma=165999 largest=86016 min=132940 psram=22731964
+   8.7 E (6050) sdmmc_io: sdmmc_io_read_byte: sdmmc_io_rw_direct (read 0x3) returned 0x107
+   8.7 esp32c6 init fail
+   8.8 I (6150) sdmmc_periph: sdmmc_host_init: SDMMC host already initialized, skipping init flow
+   8.8 filesystem mounted
+   8.8 Meck WDT armed 15000ms
+  12.0 MANUAL HARD RESET
+  12.2 rst:0x1 (POWERON),boot:0x30f (SPI_FAST_FLASH_BOOT)
+  12.3 R2: factory only
+  12.7 I (524) esp_psram: Found 32MB PSRAM device
+  12.7 I (524) esp_psram: Speed: 200MHz
+  13.2 I (1038) esp_psram: SPI SRAM memory test OK
+  13.3 I (1058) app_init: App version:      0.2.9-tft
+  13.3 I (1095) heap_init: At 4FF19BF0 len 000213D0 (132 KiB): RETENT_RAM
+  13.3 I (1101) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+  13.3 I (1106) heap_init: At 4FF40000 len 00040000 (256 KiB): RAM
+  13.3 I (1111) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+  13.3 I (1117) heap_init: At 30100070 len 00001F90 (7 KiB): SPM
+  13.3 I (1122) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+  13.4 I (1172) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+  13.4 R2: recovery entered
+  14.8 Recovery UI initialized, requesting list
+  17.8 I (2645) main_task: Returned from app_main()
+  17.9 P4 Recovery R2.9 | list | boot | nvs-backup | nvs-migrate
+  19.7 Recovery lists verified Meck after reset
+  19.7 final {'lines': 291, 'reset': 2, 'err': 1, 'recovery': 1, 'fail': 2}
